@@ -15,5 +15,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Arial has no Bangla letters, so the browser uses the Bangla font for those */
+  font-family: Arial, Helvetica, var(--font-bangla), sans-serif;
 }

@@ -5,11 +5,12 @@ import { useAuth } from "@/context/AuthContext";
 import QuestionCard from "@/components/questions/QuestionCard";
 import QuestionForm from "@/components/questions/QuestionForm";
 import { useQuestions, saveQuestion, deleteQuestion } from "@/lib/questionStore";
-import { LEVELS, QUESTION_TYPES, LEVEL_SUBJECTS, BOARDS, YEARS, levelOf } from "@/lib/questionMock";
+import { VERSIONS, LEVELS, QUESTION_TYPES, LEVEL_SUBJECTS, BOARDS, YEARS, levelOf } from "@/lib/questionMock";
 import { getDifficulty, DIFFICULTY_FILTERS } from "@/lib/difficulty";
 import { TEACHERS } from "@/lib/routineMock";
 
 // The question bank page. Used by app/admin/questions and app/teacher/questions.
+//   Version:   Bangla Version / English Version (two separate banks)
 //   Section 1: level tabs (SSC / HSC)
 //   Section 2: type tabs (MCQ / CQ)
 //   Section 3: category tabs (All, Board, School, Advanced & Important ...)
@@ -23,6 +24,7 @@ export default function QuestionBank() {
   const allSubjects = [...new Set(Object.values(LEVEL_SUBJECTS).flat())];
   const mySubjects = isAdmin ? allSubjects : TEACHERS.find((t) => t.id === user.id)?.subjects ?? [];
 
+  const [version, setVersion] = useState("bn");
   const [level, setLevel] = useState("ssc");
   const [type, setType] = useState("mcq");
   const [category, setCategory] = useState("all");
@@ -39,8 +41,9 @@ export default function QuestionBank() {
   const setFilter = (field, value) => setFilters((f) => ({ ...f, [field]: value }));
   const resetFilters = () => setFilters({ search: "", subject: "", chapter: "", board: "", year: "", difficulty: "" });
 
-  // Questions of the chosen level + type (+ category, unless "all")
-  const inSection = questions.filter((q) => q.level === level && q.type === type);
+  // Questions of the chosen version + level + type (+ category, unless "all")
+  const inVersion = questions.filter((q) => q.version === version);
+  const inSection = inVersion.filter((q) => q.level === level && q.type === type);
   const inCategory = inSection.filter((q) => category === "all" || q.category === category);
   const chapters = [...new Set(inSection.filter((q) => !filters.subject || q.subject === filters.subject).map((q) => q.chapter))].sort();
 
@@ -64,7 +67,7 @@ export default function QuestionBank() {
   }
 
   function openNew() {
-    setForm({ initial: { level, category: category === "all" ? levelInfo.categories[0].value : category } });
+    setForm({ initial: { version, level, category: category === "all" ? levelInfo.categories[0].value : category } });
   }
 
   return (
@@ -75,6 +78,19 @@ export default function QuestionBank() {
           <p className="text-sm text-slate-500">{questions.length} questions in total</p>
         </div>
         {sectionOpen && <Button onClick={openNew}>+ New {levelInfo.label} MCQ</Button>}
+      </div>
+
+      {/* Version: two separate banks */}
+      <div className="inline-flex rounded-lg bg-slate-100 p-1">
+        {VERSIONS.map((v) => (
+          <button key={v.value} aria-pressed={version === v.value}
+            onClick={() => { setVersion(v.value); setCategory("all"); resetFilters(); }}
+            className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+              version === v.value ? "bg-white text-indigo-700 shadow-sm" : "text-slate-500 hover:text-slate-800"
+            }`}>
+            {v.label} <span className="font-normal text-slate-400">{questions.filter((q) => q.version === v.value).length}</span>
+          </button>
+        ))}
       </div>
 
       {/* Section 1: level */}

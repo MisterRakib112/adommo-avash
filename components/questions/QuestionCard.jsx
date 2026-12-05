@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui";
 import MathText from "@/components/MathText";
-import { CQ_PARTS, sourceLabel, levelOf } from "@/lib/questionMock";
+import { CQ_PARTS, VERSIONS, sourceLabel, levelOf } from "@/lib/questionMock";
 import { teacherName } from "@/lib/routineMock";
 import { getDifficulty } from "@/lib/difficulty";
 
@@ -13,11 +13,12 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
   const author = teacherName(q.createdBy);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4" lang={q.version}>
       {showMeta && (
         <div className="mb-3 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <Badge color="blue">{levelOf(q.level)?.label} {q.type.toUpperCase()}</Badge>
+            <Badge color="gray">{VERSIONS.find((v) => v.value === q.version)?.short}</Badge>
             <Badge color="gray">{sourceLabel(q)}</Badge>
             <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
           </div>

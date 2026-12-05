@@ -1,18 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Modal, Input, Select, Textarea, Button } from "@/components/ui";
 import QuestionCard from "@/components/questions/QuestionCard";
-import { LEVELS, BOARDS, YEARS, LEVEL_SUBJECTS, levelOf } from "@/lib/questionMock";
+import SymbolToolbar from "@/components/math/SymbolToolbar";
+import { insertAtCursor } from "@/lib/insertAtCursor";
+import { LEVELS, VERSIONS, BOARDS, YEARS, LEVEL_SUBJECTS, levelOf } from "@/lib/questionMock";
 import { MIN_ATTEMPTS } from "@/lib/difficulty";
 
 // Add or edit one MCQ.
-// - initial:  the question to edit, or { level, category } from the tab the user is on
+// - initial:  the question to edit, or { version, level, category } from the tab the user is on
 // - subjects: subjects this user may choose (a teacher only gets their own)
 // - chapters: existing chapter names, suggested while typing
 // The parent removes this component when it closes, so each time it opens the form starts fresh.
 export default function QuestionForm({ open, onClose, initial, subjects, chapters, onSave }) {
   const [q, setQ] = useState(() => ({
-    level: "ssc", type: "mcq", category: "board", source: {}, subject: "", chapter: "", text: "", explanation: "",
+    version: "bn", level: "ssc", type: "mcq", category: "board", source: {}, subject: "", chapter: "", text: "", explanation: "",
     options: ["a", "b", "c", "d"].map((id, i) => ({ id, text: "", isCorrect: i === 0 })),
     ...initial,
   }));
@@ -24,6 +26,32 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
   const setSource = (field, value) => setQ((x) => ({ ...x, source: { ...x.source, [field]: value } }));
   const setOption = (i, text) => setQ((x) => ({ ...x, options: x.options.map((o, j) => (j === i ? { ...o, text } : o)) }));
   const setCorrect = (i) => setQ((x) => ({ ...x, options: x.options.map((o, j) => ({ ...o, isCorrect: j === i })) }));
+
+  // ---- Symbol toolbar ----
+  // Every text field has data-field="...". When one gets focus we remember it,
+  // so a symbol click knows where to go.
+  const lastField = useRef(null);
+  const [symbolHint, setSymbolHint] = useState("");
+
+  function rememberField(e) {
+    if (e.target.dataset?.field) {
+      lastField.current = e.target;
+      setSymbolHint("");
+    }
+  }
+
+  function setField(name, value) {
+    if (name.startsWith("option-")) setOption(Number(name.slice(7)), value);
+    else set(name, value);
+  }
+
+  function handleInsert(sym) {
+    const el = lastField.current;
+    if (!el) return setSymbolHint("Click inside the question, an option or the explanation first.");
+    const { value, placeCursor } = insertAtCursor(el, sym);
+    setField(el.dataset.field, value);
+    requestAnimationFrame(placeCursor); // after React has updated the field
+  }
 
   // Changing the category clears source details that belong to the old category
   function changeCategory(category) {
@@ -55,7 +83,9 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
       </>}>
       <div className="space-y-4">
         {/* Where does the question belong? (only levels that are switched on can be chosen) */}
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Select label="Version" name="version" value={q.version} onChange={(e) => set("version", e.target.value)}
+            options={VERSIONS.map((v) => ({ value: v.value, label: v.label }))} />
           <Select label="Level" name="level" value={q.level} onChange={(e) => set("level", e.target.value)}
             options={LEVELS.filter((l) => l.enabled).map((l) => ({ value: l.value, label: l.label }))}
             disabled={isEdit} />
@@ -88,12 +118,17 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
           <datalist id="chapter-list">{chapters.map((c) => <option key={c} value={c} />)}</datalist>
         </div>
 
-        <p className="rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800">
-          Math: write it between dollar signs, e.g. <code>{"$x^2 + \\frac{1}{2}$"}</code> or <code>{"$\\sqrt{3}$"}</code>.
-          The preview below shows how students will see it.
-        </p>
+        {/* Everything inside this box can receive symbols */}
+        <div className="space-y-4" onFocus={rememberField}>
+        <div className="sticky -top-6 z-10 space-y-1 bg-white pb-1 pt-2">
+          <SymbolToolbar onInsert={handleInsert} />
+          <p className={`text-xs ${symbolHint ? "text-red-600" : "text-slate-500"}`}>
+            {symbolHint || "Click in a field, then click a symbol. Advanced math can also be typed between $ signs, e.g. $\\frac{1}{2}$."}
+          </p>
+        </div>
 
-        <Textarea label="Question" name="text" rows={3} value={q.text} onChange={(e) => set("text", e.target.value)} error={errors.text} />
+        <Textarea label="Question" name="text" data-field="text" rows={3} value={q.text}
+          onChange={(e) => set("text", e.target.value)} error={errors.text} lang={q.version} />
 
         <div className="space-y-2">
           <p className="text-sm font-medium text-slate-700">Options (select the correct one)</p>
@@ -103,6 +138,7 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
                 aria-label={`Option ${o.id} is correct`} className="h-4 w-4 accent-green-600" />
               <span className="w-4 text-sm font-semibold">{o.id}.</span>
               <input value={o.text} onChange={(e) => setOption(i, e.target.value)} aria-label={`Option ${o.id}`}
+                data-field={`option-${i}`} lang={q.version}
                 className={`flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
                   o.isCorrect ? "border-green-400" : "border-slate-300"
                 }`} />
@@ -111,8 +147,9 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
           {errors.options && <p className="text-xs text-red-600">{errors.options}</p>}
         </div>
 
-        <Textarea label="Explanation (optional, shown after the exam)" name="explanation" rows={2}
-          value={q.explanation} onChange={(e) => set("explanation", e.target.value)} />
+        <Textarea label="Explanation (optional, shown after the exam)" name="explanation" data-field="explanation" rows={2}
+          value={q.explanation} onChange={(e) => set("explanation", e.target.value)} lang={q.version} />
+        </div>
 
         <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
           Difficulty is not chosen here. After at least {MIN_ATTEMPTS} students answer this question in exams,
