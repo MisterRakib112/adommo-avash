@@ -2,13 +2,15 @@
 import { useAuth } from "@/context/AuthContext";
 import RoutineView from "@/components/routine/RoutineView";
 import { formatDateTime } from "@/lib/time";
-import { getSessionsForUser, batchName, ROUTINE_META } from "@/lib/routineMock";
+import { batchName } from "@/lib/routineMock";
+import { loadPublished, getSessionsForUser } from "@/lib/routineStore";
 
 // URL: /student/routine
 export default function StudentRoutinePage() {
   const { user } = useAuth();
-  const sessions = getSessionsForUser(user);
-  const published = formatDateTime(ROUTINE_META.publishedAt);
+  const routine = loadPublished(); // only the PUBLISHED routine, never the admin's draft
+  const sessions = getSessionsForUser(user, routine.sessions);
+  const published = formatDateTime(routine.publishedAt);
 
   return (
     <div className="space-y-6">

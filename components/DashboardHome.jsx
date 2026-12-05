@@ -3,7 +3,8 @@ import { useAuth } from "@/context/AuthContext";
 import { Card, Table } from "@/components/ui";
 import StatCard from "@/components/StatCard";
 import { STATS } from "@/lib/dashboardMock";
-import { getSessionsForUser, teacherName, roomName, batchName } from "@/lib/routineMock";
+import { teacherName, roomName, batchName } from "@/lib/routineMock";
+import { getSessionsForUser } from "@/lib/routineStore";
 import { todayKey, formatTime, byStartTime } from "@/lib/time";
 
 const columns = [
