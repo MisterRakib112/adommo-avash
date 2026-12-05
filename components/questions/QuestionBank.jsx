@@ -5,41 +5,57 @@ import { useAuth } from "@/context/AuthContext";
 import QuestionCard from "@/components/questions/QuestionCard";
 import QuestionForm from "@/components/questions/QuestionForm";
 import { useQuestions, saveQuestion, deleteQuestion } from "@/lib/questionStore";
-import { DIFFICULTIES } from "@/lib/questionMock";
-import { SUBJECTS, TEACHERS } from "@/lib/routineMock";
+import { LEVELS, QUESTION_TYPES, LEVEL_SUBJECTS, BOARDS, YEARS, levelOf } from "@/lib/questionMock";
+import { getDifficulty, DIFFICULTY_FILTERS } from "@/lib/difficulty";
+import { TEACHERS } from "@/lib/routineMock";
 
 // The question bank page. Used by app/admin/questions and app/teacher/questions.
+//   Section 1: level tabs (SSC / HSC)
+//   Section 2: type tabs (MCQ / CQ)
+//   Section 3: category tabs (All, Board, School, Advanced & Important ...)
 // Admin: all subjects, can edit every question.
-// Teacher: only their own subjects when adding, can edit only their own questions.
+// Teacher: adds questions only for their own subjects, edits only their own questions.
 export default function QuestionBank() {
   const { user } = useAuth();
   const toast = useToast();
   const questions = useQuestions();
   const isAdmin = user.role === "admin";
-  const mySubjects = isAdmin ? SUBJECTS : TEACHERS.find((t) => t.id === user.id)?.subjects ?? [];
+  const allSubjects = [...new Set(Object.values(LEVEL_SUBJECTS).flat())];
+  const mySubjects = isAdmin ? allSubjects : TEACHERS.find((t) => t.id === user.id)?.subjects ?? [];
 
-  const [search, setSearch] = useState("");
-  const [type, setType] = useState("");
-  const [subject, setSubject] = useState("");
-  const [chapter, setChapter] = useState("");
-  const [difficulty, setDifficulty] = useState("");
+  const [level, setLevel] = useState("ssc");
+  const [type, setType] = useState("mcq");
+  const [category, setCategory] = useState("all");
+  const [filters, setFilters] = useState({ search: "", subject: "", chapter: "", board: "", year: "", difficulty: "" });
   const [onlyMine, setOnlyMine] = useState(false);
   const [showAnswers, setShowAnswers] = useState(true);
-  const [form, setForm] = useState(null); // null or { key, initial }
+  const [form, setForm] = useState(null); // null (closed) or { initial } (open)
   const [toDelete, setToDelete] = useState(null);
 
-  const canEdit = (q) => isAdmin || q.createdBy === user.id;
-  const chaptersOf = (subj) => [...new Set(questions.filter((q) => !subj || q.subject === subj).map((q) => q.chapter))].sort();
+  const levelInfo = levelOf(level);
+  const typeInfo = QUESTION_TYPES.find((t) => t.value === type);
+  const sectionOpen = levelInfo.enabled && typeInfo.enabled;
 
-  const text = search.trim().toLowerCase();
-  const filtered = questions.filter((q) =>
-    (!type || q.type === type) &&
-    (!subject || q.subject === subject) &&
-    (!chapter || q.chapter === chapter) &&
-    (!difficulty || q.difficulty === difficulty) &&
+  const setFilter = (field, value) => setFilters((f) => ({ ...f, [field]: value }));
+  const resetFilters = () => setFilters({ search: "", subject: "", chapter: "", board: "", year: "", difficulty: "" });
+
+  // Questions of the chosen level + type (+ category, unless "all")
+  const inSection = questions.filter((q) => q.level === level && q.type === type);
+  const inCategory = inSection.filter((q) => category === "all" || q.category === category);
+  const chapters = [...new Set(inSection.filter((q) => !filters.subject || q.subject === filters.subject).map((q) => q.chapter))].sort();
+
+  const text = filters.search.trim().toLowerCase();
+  const filtered = inCategory.filter((q) =>
+    (!filters.subject || q.subject === filters.subject) &&
+    (!filters.chapter || q.chapter === filters.chapter) &&
+    (!filters.board || q.source.board === filters.board) &&
+    (!filters.year || q.source.year === filters.year) &&
+    (!filters.difficulty || getDifficulty(q.stats).value === filters.difficulty) &&
     (!onlyMine || q.createdBy === user.id) &&
-    (!text || q.text.toLowerCase().includes(text) || q.chapter.toLowerCase().includes(text))
+    (!text || [q.text, q.chapter, q.source.institution ?? ""].some((s) => s.toLowerCase().includes(text)))
   );
+
+  const canEdit = (q) => isAdmin || q.createdBy === user.id;
 
   function handleSave(question) {
     saveQuestion(question, user.id);
@@ -47,70 +63,119 @@ export default function QuestionBank() {
     setForm(null);
   }
 
+  function openNew() {
+    setForm({ initial: { level, category: category === "all" ? levelInfo.categories[0].value : category } });
+  }
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Question bank</h1>
-          <p className="text-sm text-slate-500">
-            {questions.length} questions · {questions.filter((q) => q.type === "mcq").length} MCQ ·{" "}
-            {questions.filter((q) => q.type === "cq").length} CQ
-          </p>
+          <p className="text-sm text-slate-500">{questions.length} questions in total</p>
         </div>
-        <Button onClick={() => setForm({ key: Date.now(), initial: null })}>+ New question</Button>
+        {sectionOpen && <Button onClick={openNew}>+ New {levelInfo.label} MCQ</Button>}
       </div>
 
-      {/* Filters */}
-      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <Input label="Search" name="search" placeholder="Words in question or chapter" value={search}
-          onChange={(e) => setSearch(e.target.value)} />
-        <Select label="Type" name="type" value={type} onChange={(e) => setType(e.target.value)} placeholder="All types"
-          options={[{ value: "mcq", label: "MCQ" }, { value: "cq", label: "CQ" }]} />
-        <Select label="Subject" name="subjectFilter" value={subject} placeholder="All subjects"
-          onChange={(e) => { setSubject(e.target.value); setChapter(""); }}
-          options={SUBJECTS.map((s) => ({ value: s, label: s }))} />
-        <Select label="Chapter" name="chapterFilter" value={chapter} onChange={(e) => setChapter(e.target.value)}
-          placeholder="All chapters" options={chaptersOf(subject).map((c) => ({ value: c, label: c }))} />
-        <Select label="Difficulty" name="difficultyFilter" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}
-          placeholder="Any difficulty" options={DIFFICULTIES} />
-        <div className="flex flex-wrap gap-4 text-sm text-slate-600 sm:col-span-2 lg:col-span-5">
-          {!isAdmin && (
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} /> Only my questions
-            </label>
-          )}
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={showAnswers} onChange={(e) => setShowAnswers(e.target.checked)} /> Show answers
-          </label>
-          <span className="ml-auto text-slate-400">Showing {filtered.length} of {questions.length}</span>
-        </div>
-      </div>
+      {/* Section 1: level */}
+      <TabRow
+        items={LEVELS.map((l) => ({ value: l.value, label: l.label, soon: !l.enabled }))}
+        active={level}
+        onChange={(v) => { setLevel(v); setCategory("all"); resetFilters(); }}
+        big
+      />
 
-      {/* List */}
-      <div className="space-y-3">
-        {filtered.length === 0 && (
-          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-            No questions match these filters.
+      {/* Section 2: type */}
+      <TabRow
+        items={QUESTION_TYPES.map((t) => ({ value: t.value, label: t.label, soon: !t.enabled }))}
+        active={type}
+        onChange={(v) => { setType(v); setCategory("all"); resetFilters(); }}
+      />
+
+      {/* Section 3: category */}
+      <TabRow
+        items={[
+          { value: "all", label: `All ${typeInfo.label}`, count: inSection.length },
+          ...levelInfo.categories.map((c) => ({
+            value: c.value,
+            label: `${c.label} ${typeInfo.label}`,
+            count: inSection.filter((q) => q.category === c.value).length,
+          })),
+        ]}
+        active={category}
+        onChange={(v) => { setCategory(v); setFilter("board", ""); setFilter("year", ""); }}
+        pills
+      />
+
+      {!sectionOpen ? (
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          <p className="font-semibold text-slate-700">{levelInfo.label} {typeInfo.label}: coming soon</p>
+          <p className="mt-1 text-sm text-slate-500">
+            The sections are ready ({levelInfo.categories.map((c) => c.label).join(", ")}). Questions can be added once this part is switched on.
           </p>
-        )}
-        {filtered.map((q) => (
-          <QuestionCard key={q.id} question={q} showAnswer={showAnswers}>
-            {canEdit(q) ? (
-              <>
-                <button className="text-sm font-medium text-indigo-600 hover:underline"
-                  onClick={() => setForm({ key: Date.now(), initial: q })}>Edit</button>
-                <button className="text-sm font-medium text-red-600 hover:underline" onClick={() => setToDelete(q)}>Delete</button>
-              </>
-            ) : (
-              <span className="text-xs text-slate-400">Only the author or admin can edit this question</span>
+        </div>
+      ) : (
+        <>
+          {/* Filters */}
+          <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Input label="Search" name="search" placeholder={category === "school" ? "Question, chapter or school" : "Question or chapter"}
+              value={filters.search} onChange={(e) => setFilter("search", e.target.value)} />
+            <Select label="Subject" name="subjectFilter" value={filters.subject} placeholder="All subjects"
+              onChange={(e) => setFilters((f) => ({ ...f, subject: e.target.value, chapter: "" }))}
+              options={LEVEL_SUBJECTS[level].map((s) => ({ value: s, label: s }))} />
+            <Select label="Chapter" name="chapterFilter" value={filters.chapter} onChange={(e) => setFilter("chapter", e.target.value)}
+              placeholder="All chapters" options={chapters.map((c) => ({ value: c, label: c }))} />
+            <Select label="Difficulty" name="difficultyFilter" value={filters.difficulty}
+              onChange={(e) => setFilter("difficulty", e.target.value)} placeholder="Any" options={DIFFICULTY_FILTERS} />
+            {category === "board" && (
+              <Select label="Board" name="boardFilter" value={filters.board} onChange={(e) => setFilter("board", e.target.value)}
+                placeholder="All boards" options={BOARDS.map((b) => ({ value: b, label: b }))} />
             )}
-          </QuestionCard>
-        ))}
-      </div>
+            {(category === "board" || category === "school") && (
+              <Select label="Year" name="yearFilter" value={filters.year} onChange={(e) => setFilter("year", e.target.value)}
+                placeholder="All years" options={YEARS.map((y) => ({ value: y, label: y }))} />
+            )}
+            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 sm:col-span-2 lg:col-span-4">
+              {!isAdmin && (
+                <label className="flex items-center gap-2">
+                  <input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} /> Only my questions
+                </label>
+              )}
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={showAnswers} onChange={(e) => setShowAnswers(e.target.checked)} /> Show answers
+              </label>
+              <span className="ml-auto text-slate-400">Showing {filtered.length} of {inCategory.length}</span>
+            </div>
+          </div>
+
+          {/* List */}
+          <div className="space-y-3">
+            {filtered.length === 0 && (
+              <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+                No questions here yet.
+              </p>
+            )}
+            {filtered.map((q) => (
+              <QuestionCard key={q.id} question={q} showAnswer={showAnswers}>
+                {canEdit(q) ? (
+                  <>
+                    <button className="text-sm font-medium text-indigo-600 hover:underline"
+                      onClick={() => setForm({ initial: q })}>Edit</button>
+                    <button className="text-sm font-medium text-red-600 hover:underline" onClick={() => setToDelete(q)}>Delete</button>
+                  </>
+                ) : (
+                  <span className="text-xs text-slate-400">Only the author or admin can edit this question</span>
+                )}
+              </QuestionCard>
+            ))}
+          </div>
+        </>
+      )}
 
       {form && (
-        <QuestionForm key={form.key} open initial={form.initial} subjects={mySubjects}
-          chapters={chaptersOf("")} onClose={() => setForm(null)} onSave={handleSave} />
+        <QuestionForm open initial={form.initial} subjects={mySubjects}
+          chapters={[...new Set(questions.map((q) => q.chapter))].sort()}
+          onClose={() => setForm(null)} onSave={handleSave} />
       )}
 
       <Modal open={Boolean(toDelete)} onClose={() => setToDelete(null)} title="Delete this question?"
@@ -120,8 +185,31 @@ export default function QuestionBank() {
             Delete
           </Button>
         </>}>
-        <p className="text-sm text-slate-600">This removes it from the bank. This cannot be undone.</p>
+        <p className="text-sm text-slate-600">This removes it from the bank, including its answer statistics. This cannot be undone.</p>
       </Modal>
+    </div>
+  );
+}
+
+// A row of tabs. `soon` items are shown with a "Soon" tag.
+function TabRow({ items, active, onChange, big = false, pills = false }) {
+  return (
+    <div className={`flex gap-2 overflow-x-auto ${pills ? "" : "border-b border-slate-200"}`}>
+      {items.map((it) => {
+        const isActive = active === it.value;
+        const cls = pills
+          ? `rounded-full px-4 py-1.5 text-sm font-medium ${isActive ? "bg-indigo-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"}`
+          : `border-b-2 px-4 py-2 font-semibold ${big ? "text-base" : "text-sm"} ${
+              isActive ? "border-indigo-600 text-indigo-600" : "border-transparent text-slate-500 hover:text-slate-800"
+            }`;
+        return (
+          <button key={it.value} onClick={() => onChange(it.value)} aria-pressed={isActive} className={`whitespace-nowrap ${cls}`}>
+            {it.label}
+            {it.count !== undefined && <span className={`ml-1.5 ${isActive ? "text-indigo-100" : "text-slate-400"}`}>{it.count}</span>}
+            {it.soon && <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">Soon</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }

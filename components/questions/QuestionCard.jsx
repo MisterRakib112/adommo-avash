@@ -1,24 +1,31 @@
 import { Badge } from "@/components/ui";
 import MathText from "@/components/MathText";
-import { CQ_PARTS, DIFFICULTIES } from "@/lib/questionMock";
+import { CQ_PARTS, sourceLabel, levelOf } from "@/lib/questionMock";
 import { teacherName } from "@/lib/routineMock";
-import { questionMarks } from "@/lib/questionStore";
+import { getDifficulty } from "@/lib/difficulty";
 
-const DIFF_COLOR = { easy: "green", medium: "yellow", hard: "red" };
-
-// Shows one MCQ or CQ. showAnswer highlights the correct MCQ option and the explanation.
-// children = optional action buttons (Edit / Delete)
+// Shows one question.
+// showAnswer: highlight the correct option and show the explanation
+// showMeta:   show the level, source, subject, difficulty and stats line
+// children:   optional action buttons (Edit / Delete)
 export default function QuestionCard({ question: q, showAnswer = true, showMeta = true, children }) {
+  const difficulty = getDifficulty(q.stats);
+  const author = teacherName(q.createdBy);
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4">
       {showMeta && (
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Badge color="blue">{q.type.toUpperCase()}</Badge>
-          <Badge color={DIFF_COLOR[q.difficulty]}>{DIFFICULTIES.find((d) => d.value === q.difficulty)?.label}</Badge>
-          <span className="text-xs text-slate-500">
-            {q.subject} · {q.chapter} · {questionMarks(q)} {questionMarks(q) === 1 ? "mark" : "marks"}
-            {q.createdBy && ` · by ${teacherName(q.createdBy) === "Unknown teacher" ? "Admin" : teacherName(q.createdBy)}`}
-          </span>
+        <div className="mb-3 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge color="blue">{levelOf(q.level)?.label} {q.type.toUpperCase()}</Badge>
+            <Badge color="gray">{sourceLabel(q)}</Badge>
+            <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
+          </div>
+          <p className="text-xs text-slate-500">
+            {q.subject} · {q.chapter} · by {author === "Unknown teacher" ? "Admin" : author}
+            {q.stats?.attempts > 0 &&
+              ` · answered by ${q.stats.attempts} students, ${Math.round((q.stats.correct / q.stats.attempts) * 100)}% correct`}
+          </p>
         </div>
       )}
 
@@ -40,6 +47,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
         </div>
       )}
 
+      {/* CQ display is ready for when CQ is switched on */}
       {q.type === "cq" && (
         <ol className="mt-3 space-y-2">
           {q.parts.map((p) => (

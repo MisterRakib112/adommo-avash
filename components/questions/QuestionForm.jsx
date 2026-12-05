@@ -2,82 +2,90 @@
 import { useState } from "react";
 import { Modal, Input, Select, Textarea, Button } from "@/components/ui";
 import QuestionCard from "@/components/questions/QuestionCard";
-import { CQ_PARTS, DIFFICULTIES } from "@/lib/questionMock";
+import { LEVELS, BOARDS, YEARS, LEVEL_SUBJECTS, levelOf } from "@/lib/questionMock";
+import { MIN_ATTEMPTS } from "@/lib/difficulty";
 
-const EMPTY = {
-  type: "mcq", subject: "", chapter: "", difficulty: "medium", text: "", explanation: "",
-  options: ["a", "b", "c", "d"].map((id, i) => ({ id, text: "", isCorrect: i === 0 })),
-  parts: CQ_PARTS.map((p) => ({ label: p.label, marks: p.marks, text: "" })),
-};
-
-// Add or edit one question.
-// - initial: the question to edit (or null for a new one)
-// - subjects: the subjects this user may choose
+// Add or edit one MCQ.
+// - initial:  the question to edit, or { level, category } from the tab the user is on
+// - subjects: subjects this user may choose (a teacher only gets their own)
 // - chapters: existing chapter names, suggested while typing
-// The parent gives this component a new `key` each time it opens, so the form starts fresh.
+// The parent removes this component when it closes, so each time it opens the form starts fresh.
 export default function QuestionForm({ open, onClose, initial, subjects, chapters, onSave }) {
-  const [q, setQ] = useState(() => ({ ...EMPTY, subject: subjects.length === 1 ? subjects[0] : "", ...initial }));
-  const [errors, setErrors] = useState({});
+  const [q, setQ] = useState(() => ({
+    level: "ssc", type: "mcq", category: "board", source: {}, subject: "", chapter: "", text: "", explanation: "",
+    options: ["a", "b", "c", "d"].map((id, i) => ({ id, text: "", isCorrect: i === 0 })),
+    ...initial,
+  }));
+  const [tried, setTried] = useState(false); // becomes true after the first "Save" click
   const isEdit = Boolean(initial?.id);
 
+  const levelSubjects = subjects.filter((s) => LEVEL_SUBJECTS[q.level].includes(s));
   const set = (field, value) => setQ((x) => ({ ...x, [field]: value }));
+  const setSource = (field, value) => setQ((x) => ({ ...x, source: { ...x.source, [field]: value } }));
   const setOption = (i, text) => setQ((x) => ({ ...x, options: x.options.map((o, j) => (j === i ? { ...o, text } : o)) }));
   const setCorrect = (i) => setQ((x) => ({ ...x, options: x.options.map((o, j) => ({ ...o, isCorrect: j === i })) }));
-  const setPart = (i, text) => setQ((x) => ({ ...x, parts: x.parts.map((p, j) => (j === i ? { ...p, text } : p)) }));
 
-  function validate() {
-    const e = {};
-    if (!q.subject) e.subject = "Select a subject";
-    if (!q.chapter.trim()) e.chapter = "Write the chapter name";
-    if (!q.text.trim()) e.text = q.type === "mcq" ? "Write the question" : "Write the stem (scenario)";
-    if (q.type === "mcq") {
-      const texts = q.options.map((o) => o.text.trim());
-      if (texts.some((t) => !t)) e.options = "Fill in all four options";
-      else if (new Set(texts).size < 4) e.options = "Two options are the same";
-    } else if (q.parts.some((p) => !p.text.trim())) {
-      e.parts = "Fill in all four parts (a to d)";
-    }
-    setErrors(e);
-    return Object.keys(e).length === 0;
+  // Changing the category clears source details that belong to the old category
+  function changeCategory(category) {
+    setQ((x) => ({ ...x, category, source: {} }));
   }
 
+  // After the first save attempt, errors are re-checked on every change,
+  // so each message disappears as soon as the field is fixed.
+  const errors = tried ? findErrors(q) : {};
+
   function handleSave() {
-    if (!validate()) return;
-    // Save only the fields that belong to this type
-    const { options, parts, explanation, ...common } = q;
-    const clean = { ...common, chapter: q.chapter.trim(), text: q.text.trim() };
-    onSave(q.type === "mcq"
-      ? { ...clean, options: options.map((o) => ({ ...o, text: o.text.trim() })), explanation: explanation.trim() }
-      : { ...clean, parts: parts.map((p) => ({ ...p, text: p.text.trim() })) });
+    setTried(true);
+    if (Object.keys(findErrors(q)).length > 0) return;
+    onSave({
+      ...q,
+      chapter: q.chapter.trim(),
+      text: q.text.trim(),
+      explanation: q.explanation.trim(),
+      source: q.category === "school" ? { ...q.source, institution: q.source.institution.trim() } : q.source,
+      options: q.options.map((o) => ({ ...o, text: o.text.trim() })),
+    });
   }
 
   return (
-    <Modal open={open} onClose={onClose} size="lg" title={isEdit ? "Edit question" : "New question"}
+    <Modal open={open} onClose={onClose} size="lg" title={isEdit ? "Edit MCQ" : "New MCQ"}
       footer={<>
         <Button variant="outline" onClick={onClose}>Cancel</Button>
         <Button onClick={handleSave}>{isEdit ? "Save changes" : "Add to bank"}</Button>
       </>}>
       <div className="space-y-4">
-        {/* Type: cannot change after creating, because MCQ and CQ store different fields */}
-        <div className="flex gap-2">
-          {[["mcq", "MCQ"], ["cq", "CQ (creative)"]].map(([t, label]) => (
-            <button key={t} type="button" disabled={isEdit} onClick={() => set("type", t)} aria-pressed={q.type === t}
-              className={`rounded-lg px-4 py-2 text-sm font-medium disabled:cursor-not-allowed ${
-                q.type === t ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200 disabled:opacity-50"
-              }`}>
-              {label}
-            </button>
-          ))}
+        {/* Where does the question belong? (only levels that are switched on can be chosen) */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Select label="Level" name="level" value={q.level} onChange={(e) => set("level", e.target.value)}
+            options={LEVELS.filter((l) => l.enabled).map((l) => ({ value: l.value, label: l.label }))}
+            disabled={isEdit} />
+          <Select label="Section" name="category" value={q.category} onChange={(e) => changeCategory(e.target.value)}
+            options={levelOf(q.level).categories.map((c) => ({ value: c.value, label: `${c.label} MCQ` }))} />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        {q.category === "board" && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Select label="Board" name="board" value={q.source.board ?? ""} onChange={(e) => setSource("board", e.target.value)}
+              placeholder="Select board" options={BOARDS.map((b) => ({ value: b, label: b }))} error={errors.board} />
+            <Select label="Exam year" name="year" value={q.source.year ?? ""} onChange={(e) => setSource("year", e.target.value)}
+              placeholder="Select year" options={YEARS.map((y) => ({ value: y, label: y }))} error={errors.year} />
+          </div>
+        )}
+        {q.category === "school" && (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Input label="School name" name="institution" value={q.source.institution ?? ""}
+              onChange={(e) => setSource("institution", e.target.value)} error={errors.institution} />
+            <Select label="Year (optional)" name="year" value={q.source.year ?? ""} onChange={(e) => setSource("year", e.target.value)}
+              placeholder="Not known" options={YEARS.map((y) => ({ value: y, label: y }))} />
+          </div>
+        )}
+
+        <div className="grid gap-3 sm:grid-cols-2">
           <Select label="Subject" name="subject" value={q.subject} onChange={(e) => set("subject", e.target.value)}
-            placeholder="Select subject" options={subjects.map((s) => ({ value: s, label: s }))} error={errors.subject} />
+            placeholder="Select subject" options={levelSubjects.map((s) => ({ value: s, label: s }))} error={errors.subject} />
           <Input label="Chapter" name="chapter" list="chapter-list" value={q.chapter}
-            onChange={(e) => set("chapter", e.target.value)} error={errors.chapter} placeholder="e.g. Vector" />
+            onChange={(e) => set("chapter", e.target.value)} error={errors.chapter} placeholder="e.g. Motion" />
           <datalist id="chapter-list">{chapters.map((c) => <option key={c} value={c} />)}</datalist>
-          <Select label="Difficulty" name="difficulty" value={q.difficulty} onChange={(e) => set("difficulty", e.target.value)}
-            options={DIFFICULTIES} />
         </div>
 
         <p className="rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800">
@@ -85,36 +93,31 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
           The preview below shows how students will see it.
         </p>
 
-        <Textarea label={q.type === "mcq" ? "Question" : "Stem (scenario)"} name="text" rows={3}
-          value={q.text} onChange={(e) => set("text", e.target.value)} error={errors.text} />
+        <Textarea label="Question" name="text" rows={3} value={q.text} onChange={(e) => set("text", e.target.value)} error={errors.text} />
 
-        {q.type === "mcq" ? (
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-slate-700">Options (select the correct one)</p>
-            {q.options.map((o, i) => (
-              <div key={o.id} className="flex items-center gap-2">
-                <input type="radio" name="correct" checked={o.isCorrect} onChange={() => setCorrect(i)}
-                  aria-label={`Option ${o.id} is correct`} className="h-4 w-4 accent-green-600" />
-                <span className="w-4 text-sm font-semibold">{o.id}.</span>
-                <input value={o.text} onChange={(e) => setOption(i, e.target.value)} aria-label={`Option ${o.id}`}
-                  className={`flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    o.isCorrect ? "border-green-400" : "border-slate-300"
-                  }`} />
-              </div>
-            ))}
-            {errors.options && <p className="text-xs text-red-600">{errors.options}</p>}
-            <Textarea label="Explanation (optional, shown after the exam)" name="explanation" rows={2}
-              value={q.explanation} onChange={(e) => set("explanation", e.target.value)} />
-          </div>
-        ) : (
-          <div className="space-y-2">
-            {q.parts.map((p, i) => (
-              <Textarea key={p.label} name={`part-${p.label}`} rows={2} value={p.text} onChange={(e) => setPart(i, e.target.value)}
-                label={`(${p.label}) ${CQ_PARTS[i].name} · ${p.marks} ${p.marks === 1 ? "mark" : "marks"}`} />
-            ))}
-            {errors.parts && <p className="text-xs text-red-600">{errors.parts}</p>}
-          </div>
-        )}
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-slate-700">Options (select the correct one)</p>
+          {q.options.map((o, i) => (
+            <div key={o.id} className="flex items-center gap-2">
+              <input type="radio" name="correct" checked={o.isCorrect} onChange={() => setCorrect(i)}
+                aria-label={`Option ${o.id} is correct`} className="h-4 w-4 accent-green-600" />
+              <span className="w-4 text-sm font-semibold">{o.id}.</span>
+              <input value={o.text} onChange={(e) => setOption(i, e.target.value)} aria-label={`Option ${o.id}`}
+                className={`flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
+                  o.isCorrect ? "border-green-400" : "border-slate-300"
+                }`} />
+            </div>
+          ))}
+          {errors.options && <p className="text-xs text-red-600">{errors.options}</p>}
+        </div>
+
+        <Textarea label="Explanation (optional, shown after the exam)" name="explanation" rows={2}
+          value={q.explanation} onChange={(e) => set("explanation", e.target.value)} />
+
+        <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+          Difficulty is not chosen here. After at least {MIN_ATTEMPTS} students answer this question in exams,
+          the site sets it to Easy, Medium or Hard from the percentage of correct answers.
+        </p>
 
         {q.text.trim() && (
           <div>
@@ -125,4 +128,21 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
       </div>
     </Modal>
   );
+}
+
+// Returns { field: "message" } for every problem in the form (empty object = valid)
+function findErrors(q) {
+  const e = {};
+  if (q.category === "board") {
+    if (!q.source.board) e.board = "Select the board";
+    if (!q.source.year) e.year = "Select the year";
+  }
+  if (q.category === "school" && !q.source.institution?.trim()) e.institution = "Write the school name";
+  if (!q.subject) e.subject = "Select a subject";
+  if (!q.chapter.trim()) e.chapter = "Write the chapter name";
+  if (!q.text.trim()) e.text = "Write the question";
+  const texts = q.options.map((o) => o.text.trim());
+  if (texts.some((t) => !t)) e.options = "Fill in all four options";
+  else if (new Set(texts).size < 4) e.options = "Two options are the same";
+  return e;
 }
