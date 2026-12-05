@@ -92,13 +92,13 @@ function Navbar() {
         </ul>
         <div className="flex gap-2">
           <a
-            href="#"
+            href="/login"
             className="rounded-lg border border-indigo-600 px-4 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50"
           >
             Login
           </a>
           <a
-            href="#"
+            href="/register"
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             Register
