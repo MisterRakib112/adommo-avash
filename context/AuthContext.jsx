@@ -10,12 +10,15 @@ const AuthContext = createContext(null);
 const USERS_KEY = "avash_users";
 const SESSION_KEY = "avash_session";
 
+// Demo users always exist. Saved users (people who registered) are added after them.
 function readUsers() {
+  let saved = [];
   try {
     const raw = localStorage.getItem(USERS_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) saved = JSON.parse(raw);
   } catch {}
-  return DEMO_USERS;
+  const extra = saved.filter((u) => !DEMO_USERS.some((d) => d.phone === u.phone));
+  return [...DEMO_USERS, ...extra];
 }
 
 function saveUsers(users) {

@@ -113,6 +113,10 @@ export default function LoginPage() {
               </Button>
             ))}
           </div>
+          <p className="mt-3 text-xs text-slate-500">
+            More teachers: 01700000004 (Ms. Nusrat), 01700000005 (Mr. Hasan), 01700000006 (Ms. Farzana).
+            Password: teacher123
+          </p>
         </Card>
       </div>
     </main>
