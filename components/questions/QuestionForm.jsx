@@ -4,26 +4,29 @@ import { Modal, Input, Select, Textarea, Button } from "@/components/ui";
 import QuestionCard from "@/components/questions/QuestionCard";
 import SymbolToolbar from "@/components/math/SymbolToolbar";
 import { insertAtCursor } from "@/lib/insertAtCursor";
-import { LEVELS, VERSIONS, BOARDS, YEARS, LEVEL_SUBJECTS, levelOf } from "@/lib/questionMock";
+import { LEVELS, VERSIONS, BOARDS, YEARS, levelOf, subjectAtLevel } from "@/lib/questionConfig";
+import { fieldErrors } from "@/lib/api";
 import { MIN_ATTEMPTS } from "@/lib/difficulty";
 
 // Add or edit one MCQ.
 // - initial:  the question to edit, or { version, level, category } from the tab the user is on
-// - subjects: subjects this user may choose (a teacher only gets their own)
+// - subjects: subjects this user may choose, from GET /api/subjects/ (a teacher only gets their own)
+// - onSave(question) sends it to the server (async; may throw an ApiError, shown in the form)
 // - chapters: existing chapter names, suggested while typing
 // The parent removes this component when it closes, so each time it opens the form starts fresh.
 export default function QuestionForm({ open, onClose, initial, subjects, chapters, onSave }) {
   const [q, setQ] = useState(() => ({
-    version: "bn", level: "ssc", type: "mcq", category: "board", source: {}, subject: "", chapter: "", text: "", explanation: "",
+    version: "bn", level: "ssc", type: "mcq", category: "board", board: "", year: "", institution: "", subject: "", chapter: "", text: "", explanation: "",
     options: ["a", "b", "c", "d"].map((id, i) => ({ id, text: "", isCorrect: i === 0 })),
     ...initial,
   }));
   const [tried, setTried] = useState(false); // becomes true after the first "Save" click
+  const [serverError, setServerError] = useState(null);
+  const [saving, setSaving] = useState(false);
   const isEdit = Boolean(initial?.id);
 
-  const levelSubjects = subjects.filter((s) => LEVEL_SUBJECTS[q.level].includes(s));
+  const levelSubjects = subjects.filter((s) => subjectAtLevel(s, q.level)).map((s) => s.name);
   const set = (field, value) => setQ((x) => ({ ...x, [field]: value }));
-  const setSource = (field, value) => setQ((x) => ({ ...x, source: { ...x.source, [field]: value } }));
   const setOption = (i, text) => setQ((x) => ({ ...x, options: x.options.map((o, j) => (j === i ? { ...o, text } : o)) }));
   const setCorrect = (i) => setQ((x) => ({ ...x, options: x.options.map((o, j) => ({ ...o, isCorrect: j === i })) }));
 
@@ -55,31 +58,39 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
 
   // Changing the category clears source details that belong to the old category
   function changeCategory(category) {
-    setQ((x) => ({ ...x, category, source: {} }));
+    setQ((x) => ({ ...x, category, board: "", year: "", institution: "" }));
   }
 
   // After the first save attempt, errors are re-checked on every change,
   // so each message disappears as soon as the field is fixed.
-  const errors = tried ? findErrors(q) : {};
+  const errors = { ...(serverError?.fields ?? {}), ...(tried ? findErrors(q) : {}) };
 
-  function handleSave() {
+  async function handleSave() {
     setTried(true);
     if (Object.keys(findErrors(q)).length > 0) return;
-    onSave({
-      ...q,
-      chapter: q.chapter.trim(),
-      text: q.text.trim(),
-      explanation: q.explanation.trim(),
-      source: q.category === "school" ? { ...q.source, institution: q.source.institution.trim() } : q.source,
-      options: q.options.map((o) => ({ ...o, text: o.text.trim() })),
-    });
+    setSaving(true);
+    setServerError(null);
+    try {
+      await onSave({
+        ...q,
+        chapter: q.chapter.trim(),
+        text: q.text.trim(),
+        explanation: q.explanation.trim(),
+        institution: q.institution.trim(),
+        options: q.options.map((o) => ({ ...o, text: o.text.trim() })),
+      });
+    } catch (err) {
+      setServerError({ message: err.message, fields: fieldErrors(err) });
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
     <Modal open={open} onClose={onClose} size="lg" title={isEdit ? "Edit MCQ" : "New MCQ"}
       footer={<>
         <Button variant="outline" onClick={onClose}>Cancel</Button>
-        <Button onClick={handleSave}>{isEdit ? "Save changes" : "Add to bank"}</Button>
+        <Button onClick={handleSave} loading={saving}>{isEdit ? "Save changes" : "Add to bank"}</Button>
       </>}>
       <div className="space-y-4">
         {/* Where does the question belong? (only levels that are switched on can be chosen) */}
@@ -95,17 +106,17 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
 
         {q.category === "board" && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <Select label="Board" name="board" value={q.source.board ?? ""} onChange={(e) => setSource("board", e.target.value)}
+            <Select label="Board" name="board" value={q.board} onChange={(e) => set("board", e.target.value)}
               placeholder="Select board" options={BOARDS.map((b) => ({ value: b, label: b }))} error={errors.board} />
-            <Select label="Exam year" name="year" value={q.source.year ?? ""} onChange={(e) => setSource("year", e.target.value)}
+            <Select label="Exam year" name="year" value={q.year} onChange={(e) => set("year", e.target.value)}
               placeholder="Select year" options={YEARS.map((y) => ({ value: y, label: y }))} error={errors.year} />
           </div>
         )}
         {q.category === "school" && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <Input label="School name" name="institution" value={q.source.institution ?? ""}
-              onChange={(e) => setSource("institution", e.target.value)} error={errors.institution} />
-            <Select label="Year (optional)" name="year" value={q.source.year ?? ""} onChange={(e) => setSource("year", e.target.value)}
+            <Input label="School name" name="institution" value={q.institution}
+              onChange={(e) => set("institution", e.target.value)} error={errors.institution} />
+            <Select label="Year (optional)" name="year" value={q.year} onChange={(e) => set("year", e.target.value)}
               placeholder="Not known" options={YEARS.map((y) => ({ value: y, label: y }))} />
           </div>
         )}
@@ -156,6 +167,10 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
           the site sets it to Easy, Medium or Hard from the percentage of correct answers.
         </p>
 
+        {serverError && (
+          <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{serverError.message}</p>
+        )}
+
         {q.text.trim() && (
           <div>
             <p className="mb-1 text-sm font-medium text-slate-700">Preview</p>
@@ -171,10 +186,10 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
 function findErrors(q) {
   const e = {};
   if (q.category === "board") {
-    if (!q.source.board) e.board = "Select the board";
-    if (!q.source.year) e.year = "Select the year";
+    if (!q.board) e.board = "Select the board";
+    if (!q.year) e.year = "Select the year";
   }
-  if (q.category === "school" && !q.source.institution?.trim()) e.institution = "Write the school name";
+  if (q.category === "school" && !q.institution.trim()) e.institution = "Write the school name";
   if (!q.subject) e.subject = "Select a subject";
   if (!q.chapter.trim()) e.chapter = "Write the chapter name";
   if (!q.text.trim()) e.text = "Write the question";

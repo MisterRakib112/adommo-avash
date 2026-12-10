@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment -- demo page only
 // @ts-nocheck -- demo page uses our .jsx components, which have no TypeScript types
 "use client";
 import { useState } from "react";

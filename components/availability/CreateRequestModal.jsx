@@ -2,22 +2,24 @@
 import { useState } from "react";
 import { Modal, Input, Select, Button } from "@/components/ui";
 import { DAYS } from "@/lib/time";
-import { SUBJECTS } from "@/lib/routineMock";
+import { fieldErrors } from "@/lib/api";
 
 // Form Avash fills in to ask every teacher "are you free?"
-// onCreate({ title, note, days, subject }) is called when the form is valid.
-export default function CreateRequestModal({ open, onClose, onCreate }) {
+// - subjects: from GET /api/subjects/
+// - onCreate({ title, note, days, subject }) is called when the form is valid (subject = id or null)
+export default function CreateRequestModal({ open, onClose, onCreate, subjects }) {
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
   const [days, setDays] = useState([]);
   const [subject, setSubject] = useState("");
   const [errors, setErrors] = useState({});
+  const [sending, setSending] = useState(false);
 
   function toggleDay(key) {
     setDays((d) => (d.includes(key) ? d.filter((x) => x !== key) : [...d, key]));
   }
 
-  function handleSend() {
+  async function handleSend() {
     const e = {};
     if (title.trim().length < 3) e.title = "Write a short title (at least 3 characters)";
     if (days.length === 0) e.days = "Pick at least one day";
@@ -25,7 +27,14 @@ export default function CreateRequestModal({ open, onClose, onCreate }) {
     if (Object.keys(e).length > 0) return;
     // Keep the days in week order (Sat, Sun, ...) even if clicked in another order
     const ordered = DAYS.map((d) => d.key).filter((k) => days.includes(k));
-    onCreate({ title: title.trim(), note: note.trim(), days: ordered, subject });
+    setSending(true);
+    try {
+      await onCreate({ title: title.trim(), note: note.trim(), days: ordered, subject: subject ? Number(subject) : null });
+    } catch (err) {
+      setErrors({ ...fieldErrors(err), form: err.message });
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -35,7 +44,7 @@ export default function CreateRequestModal({ open, onClose, onCreate }) {
       title="Ask teachers for availability"
       footer={<>
         <Button variant="outline" onClick={onClose}>Cancel</Button>
-        <Button onClick={handleSend}>Send to all teachers</Button>
+        <Button onClick={handleSend} loading={sending}>Send to all teachers</Button>
       </>}
     >
       <div className="space-y-4">
@@ -64,7 +73,8 @@ export default function CreateRequestModal({ open, onClose, onCreate }) {
 
         <Select label="Subject needed (optional)" name="subject" value={subject}
           onChange={(e) => setSubject(e.target.value)} placeholder="Any subject"
-          options={SUBJECTS.map((s) => ({ value: s, label: s }))} />
+          options={subjects.map((s) => ({ value: String(s.id), label: s.name }))} />
+        {errors.form && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{errors.form}</p>}
 
         <div className="space-y-1">
           <label htmlFor="note" className="block text-sm font-medium text-slate-700">Note (optional)</label>

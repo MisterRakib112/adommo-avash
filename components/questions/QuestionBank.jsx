@@ -4,10 +4,11 @@ import { Button, Input, Select, Modal, useToast } from "@/components/ui";
 import { useAuth } from "@/context/AuthContext";
 import QuestionCard from "@/components/questions/QuestionCard";
 import QuestionForm from "@/components/questions/QuestionForm";
-import { useQuestions, saveQuestion, deleteQuestion } from "@/lib/questionStore";
-import { VERSIONS, LEVELS, QUESTION_TYPES, LEVEL_SUBJECTS, BOARDS, YEARS, levelOf } from "@/lib/questionMock";
+import LoadState from "@/components/LoadState";
+import { api } from "@/lib/api";
+import { useApi } from "@/lib/useApi";
+import { VERSIONS, LEVELS, QUESTION_TYPES, BOARDS, YEARS, levelOf, subjectAtLevel } from "@/lib/questionConfig";
 import { getDifficulty, DIFFICULTY_FILTERS } from "@/lib/difficulty";
-import { TEACHERS } from "@/lib/routineMock";
 
 // The question bank page. Used by app/admin/questions and app/teacher/questions.
 //   Version:   Bangla Version / English Version (two separate banks)
@@ -19,10 +20,15 @@ import { TEACHERS } from "@/lib/routineMock";
 export default function QuestionBank() {
   const { user } = useAuth();
   const toast = useToast();
-  const questions = useQuestions();
+  // The whole bank is loaded once; tabs and filters then work instantly in the browser.
+  // (If the bank grows to thousands of questions, the filters can be sent to the server instead:
+  //  GET /api/questions/ already accepts ?version=&level=&category=&subject=&search=...)
+  const bank = useApi("/questions/");
+  const subjects = useApi("/subjects/");
+  const questions = bank.data ?? [];
   const isAdmin = user.role === "admin";
-  const allSubjects = [...new Set(Object.values(LEVEL_SUBJECTS).flat())];
-  const mySubjects = isAdmin ? allSubjects : TEACHERS.find((t) => t.id === user.id)?.subjects ?? [];
+  const allSubjects = subjects.data ?? [];
+  const mySubjects = isAdmin ? allSubjects : allSubjects.filter((s) => user.subjects?.includes(s.name));
 
   const [version, setVersion] = useState("bn");
   const [level, setLevel] = useState("ssc");
@@ -51,19 +57,33 @@ export default function QuestionBank() {
   const filtered = inCategory.filter((q) =>
     (!filters.subject || q.subject === filters.subject) &&
     (!filters.chapter || q.chapter === filters.chapter) &&
-    (!filters.board || q.source.board === filters.board) &&
-    (!filters.year || q.source.year === filters.year) &&
-    (!filters.difficulty || getDifficulty(q.stats).value === filters.difficulty) &&
+    (!filters.board || q.board === filters.board) &&
+    (!filters.year || q.year === filters.year) &&
+    (!filters.difficulty || getDifficulty(q).value === filters.difficulty) &&
     (!onlyMine || q.createdBy === user.id) &&
-    (!text || [q.text, q.chapter, q.source.institution ?? ""].some((s) => s.toLowerCase().includes(text)))
+    (!text || [q.text, q.chapter, q.institution].some((s) => s.toLowerCase().includes(text)))
   );
 
   const canEdit = (q) => isAdmin || q.createdBy === user.id;
 
-  function handleSave(question) {
-    saveQuestion(question, user.id);
+  // Throws on error; QuestionForm shows the message
+  async function handleSave(question) {
+    if (question.id) await api.put(`/questions/${question.id}/`, question);
+    else await api.post("/questions/", question);
     toast(question.id ? "Question updated" : "Question added to the bank", "success");
     setForm(null);
+    bank.reload();
+  }
+
+  async function handleDelete() {
+    try {
+      await api.del(`/questions/${toDelete.id}/`);
+      toast("Question deleted", "info");
+      bank.reload();
+    } catch (err) {
+      toast(err.message, "error"); // e.g. "This question is used in an exam"
+    }
+    setToDelete(null);
   }
 
   function openNew() {
@@ -123,6 +143,7 @@ export default function QuestionBank() {
         pills
       />
 
+      <LoadState loading={bank.loading || subjects.loading} error={bank.error || subjects.error} onRetry={bank.reload}>
       {!sectionOpen ? (
         <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <p className="font-semibold text-slate-700">{levelInfo.label} {typeInfo.label}: coming soon</p>
@@ -138,7 +159,7 @@ export default function QuestionBank() {
               value={filters.search} onChange={(e) => setFilter("search", e.target.value)} />
             <Select label="Subject" name="subjectFilter" value={filters.subject} placeholder="All subjects"
               onChange={(e) => setFilters((f) => ({ ...f, subject: e.target.value, chapter: "" }))}
-              options={LEVEL_SUBJECTS[level].map((s) => ({ value: s, label: s }))} />
+              options={allSubjects.filter((s) => subjectAtLevel(s, level)).map((s) => ({ value: s.name, label: s.name }))} />
             <Select label="Chapter" name="chapterFilter" value={filters.chapter} onChange={(e) => setFilter("chapter", e.target.value)}
               placeholder="All chapters" options={chapters.map((c) => ({ value: c, label: c }))} />
             <Select label="Difficulty" name="difficultyFilter" value={filters.difficulty}
@@ -187,6 +208,7 @@ export default function QuestionBank() {
           </div>
         </>
       )}
+      </LoadState>
 
       {form && (
         <QuestionForm open initial={form.initial} subjects={mySubjects}
@@ -197,7 +219,7 @@ export default function QuestionBank() {
       <Modal open={Boolean(toDelete)} onClose={() => setToDelete(null)} title="Delete this question?"
         footer={<>
           <Button variant="outline" onClick={() => setToDelete(null)}>Cancel</Button>
-          <Button variant="danger" onClick={() => { deleteQuestion(toDelete.id); setToDelete(null); toast("Question deleted", "info"); }}>
+          <Button variant="danger" onClick={handleDelete}>
             Delete
           </Button>
         </>}>

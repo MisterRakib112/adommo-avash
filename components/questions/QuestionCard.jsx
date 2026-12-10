@@ -1,7 +1,6 @@
 import { Badge } from "@/components/ui";
 import MathText from "@/components/MathText";
-import { CQ_PARTS, VERSIONS, sourceLabel, levelOf } from "@/lib/questionMock";
-import { teacherName } from "@/lib/routineMock";
+import { CQ_PARTS, VERSIONS, sourceLabel, levelOf } from "@/lib/questionConfig";
 import { getDifficulty } from "@/lib/difficulty";
 
 // Shows one question.
@@ -9,8 +8,7 @@ import { getDifficulty } from "@/lib/difficulty";
 // showMeta:   show the level, source, subject, difficulty and stats line
 // children:   optional action buttons (Edit / Delete)
 export default function QuestionCard({ question: q, showAnswer = true, showMeta = true, children }) {
-  const difficulty = getDifficulty(q.stats);
-  const author = teacherName(q.createdBy);
+  const difficulty = getDifficulty(q);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4" lang={q.version}>
@@ -23,9 +21,9 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
             <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
           </div>
           <p className="text-xs text-slate-500">
-            {q.subject} · {q.chapter} · by {author === "Unknown teacher" ? "Admin" : author}
-            {q.stats?.attempts > 0 &&
-              ` · answered by ${q.stats.attempts} students, ${Math.round((q.stats.correct / q.stats.attempts) * 100)}% correct`}
+            {q.subject} · {q.chapter} · by {q.createdByName || "Admin"}
+            {q.attempts > 0 &&
+              ` · answered by ${q.attempts} students, ${Math.round((q.correct / q.attempts) * 100)}% correct`}
           </p>
         </div>
       )}

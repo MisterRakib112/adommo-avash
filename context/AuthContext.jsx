@@ -1,83 +1,63 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
-import { DEMO_USERS } from "@/lib/mockData";
+import { api, getTokens, setTokens, clearTokens, LOGOUT_EVENT } from "@/lib/api";
 
-// MOCK authentication: data lives in the browser (localStorage).
-// Passwords are stored as plain text ONLY because this is a fake login for the
-// frontend phase. The real backend must hash passwords.
+// Real authentication against the Django backend.
+// The login and register pages call login() / register(); every other page reads `user`.
+// After login the tokens are kept in localStorage, so a page reload keeps you logged in.
 
 const AuthContext = createContext(null);
-const USERS_KEY = "avash_users";
-const SESSION_KEY = "avash_session";
-
-// Demo users always exist. Saved users (people who registered) are added after them.
-function readUsers() {
-  let saved = [];
-  try {
-    const raw = localStorage.getItem(USERS_KEY);
-    if (raw) saved = JSON.parse(raw);
-  } catch {}
-  const extra = saved.filter((u) => !DEMO_USERS.some((d) => d.phone === u.phone));
-  return [...DEMO_USERS, ...extra];
-}
-
-function saveUsers(users) {
-  try {
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  } catch {}
-}
-
-function withoutPassword(u) {
-  const safe = { ...u };
-  delete safe.password;
-  return safe;
-}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true); // true until we have checked localStorage
+  // If there is a saved token we must ask the server who we are, so start in "loading"
+  const [loading, setLoading] = useState(() => typeof window !== "undefined" && Boolean(getTokens()));
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(SESSION_KEY);
-      if (saved) setUser(JSON.parse(saved));
-    } catch {}
-    setLoading(false);
+    if (!getTokens()) return;
+    api
+      .get("/auth/me/")
+      .then(setUser)
+      .catch(() => clearTokens())
+      .finally(() => setLoading(false));
   }, []);
 
-  function login(phone, password) {
-    const found = readUsers().find((u) => u.phone === phone && u.password === password);
-    if (!found) return { ok: false, error: "Wrong phone number or password" };
-    const safe = withoutPassword(found);
-    setUser(safe);
+  // lib/api.js fires this when the session has fully expired
+  useEffect(() => {
+    const onLogout = () => setUser(null);
+    window.addEventListener(LOGOUT_EVENT, onLogout);
+    return () => window.removeEventListener(LOGOUT_EVENT, onLogout);
+  }, []);
+
+  async function login(phone, password) {
     try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(safe));
-    } catch {}
-    return { ok: true, user: safe };
+      const data = await api.post("/auth/login/", { phone, password }, { auth: false });
+      setTokens({ access: data.access, refresh: data.refresh });
+      setUser(data.user);
+      return { ok: true, user: data.user };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
   }
 
-  function register(data) {
-    const users = readUsers();
-    if (users.some((u) => u.phone === data.phone)) {
-      return { ok: false, error: "This phone number is already registered" };
+  // data = { name, phone, password, batch }  (public sign-up always creates a student)
+  async function register(data) {
+    try {
+      const res = await api.post("/auth/register/", data, { auth: false });
+      setTokens({ access: res.access, refresh: res.refresh });
+      setUser(res.user);
+      return { ok: true, user: res.user };
+    } catch (err) {
+      return { ok: false, error: err.message, fields: err.fields };
     }
-    // Public registration always creates a STUDENT account
-    saveUsers([...users, { id: Date.now(), role: "student", ...data }]);
-    return login(data.phone, data.password);
   }
 
   function logout() {
+    clearTokens();
     setUser(null);
-    try {
-      localStorage.removeItem(SESSION_KEY);
-    } catch {}
   }
 
-  return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>;
 }
 
 // Usage: const { user, login, logout } = useAuth();

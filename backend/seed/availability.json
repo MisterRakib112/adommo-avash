@@ -1,0 +1,86 @@
+{
+ "requests": [
+  {
+   "id": 1,
+   "title": "Extra Physics revision class for HSC 26",
+   "note": "Board exam is close. I need one more teacher for a 1.5 hour revision class.",
+   "days": [
+    "sun",
+    "mon",
+    "tue"
+   ],
+   "subject": "Physics",
+   "createdBy": 1,
+   "createdAt": "2026-12-05T08:30:00",
+   "status": "open"
+  },
+  {
+   "id": 2,
+   "title": "Cover class on Saturday",
+   "note": "Mr. Hasan is on leave.",
+   "days": [
+    "sat"
+   ],
+   "subject": "",
+   "createdBy": 1,
+   "createdAt": "2026-12-01T10:00:00",
+   "status": "closed"
+  }
+ ],
+ "responses": [
+  {
+   "id": 1,
+   "requestId": 1,
+   "teacherId": 4,
+   "status": "free",
+   "note": "Prefer afternoon.",
+   "respondedAt": "2026-12-05T09:05:00",
+   "slots": [
+    {
+     "day": "sun",
+     "wholeDay": false,
+     "startTime": "12:00",
+     "endTime": "15:00"
+    },
+    {
+     "day": "mon",
+     "wholeDay": true
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "requestId": 1,
+   "teacherId": 5,
+   "status": "not_free",
+   "note": "Family program this week.",
+   "respondedAt": "2026-12-05T09:12:00",
+   "slots": []
+  },
+  {
+   "id": 3,
+   "requestId": 2,
+   "teacherId": 2,
+   "status": "free",
+   "note": "",
+   "respondedAt": "2026-12-01T10:20:00",
+   "slots": [
+    {
+     "day": "sat",
+     "wholeDay": false,
+     "startTime": "15:00",
+     "endTime": "18:30"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "requestId": 2,
+   "teacherId": 4,
+   "status": "not_free",
+   "note": "",
+   "respondedAt": "2026-12-01T11:00:00",
+   "slots": []
+  }
+ ]
+}

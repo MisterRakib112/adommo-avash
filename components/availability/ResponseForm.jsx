@@ -1,14 +1,13 @@
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/ui";
-import { DAYS, formatTime, toMinutes, byStartTime } from "@/lib/time";
-import { SLOTS, batchName } from "@/lib/routineMock";
+import { DAYS, CLASS_SLOTS, formatTime, toMinutes, byStartTime } from "@/lib/time";
 
 // The teacher's reply to one availability request.
 // - request:   the request (its `days` decide which days are shown)
 // - existing:  this teacher's earlier reply, if any (so they can change it)
 // - myClasses: the teacher's published classes, used to warn about overlaps
-// - onSubmit({ status, slots, note })
+// - onSubmit({ status, slots, note }) sends it to the server (async; may throw an ApiError)
 //
 // While editing, each day is kept as { mode, ranges }:
 //   mode = "none" (not free that day) | "whole" (whole day) | "times" (specific ranges)
@@ -17,6 +16,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
   const [note, setNote] = useState(existing?.note ?? "");
   const [dayState, setDayState] = useState(() => toDayState(request.days, existing));
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
 
   function setMode(day, mode) {
     setError(""); // the old message no longer applies
@@ -51,7 +51,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
     if (!status) return setError("Choose whether you are free or not.");
     if (status === "not_free") {
       setError("");
-      return onSubmit({ status, slots: [], note: note.trim() });
+      return submit({ status, slots: [], note: note.trim() });
     }
     // status === "free": turn the form state into AVAILABILITY_SLOT rows
     const slots = [];
@@ -70,7 +70,19 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
     const overlap = findOverlap(slots);
     if (overlap) return setError(`Two of your time ranges on ${dayLabel(overlap)} overlap. Merge them into one.`);
     setError("");
-    onSubmit({ status, slots, note: note.trim() });
+    submit({ status, slots, note: note.trim() });
+  }
+
+  // Send to the server; show its message if it refuses (e.g. the request was closed meanwhile)
+  async function submit(values) {
+    setSending(true);
+    try {
+      await onSubmit(values);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -105,7 +117,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
 
                 {classes.length > 0 && (
                   <p className="mt-2 text-xs text-slate-500">
-                    Your classes: {classes.map((c) => `${c.subject} ${formatTime(c.startTime)}-${formatTime(c.endTime)}`).join(", ")}
+                    Your classes: {classes.map((c) => `${c.subjectName} ${formatTime(c.startTime)}-${formatTime(c.endTime)}`).join(", ")}
                   </p>
                 )}
 
@@ -128,7 +140,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
                           </div>
                           {clash && (
                             <p className="mt-1 text-xs text-amber-700">
-                              Note: this overlaps your {clash.subject} class ({batchName(clash.batchId)}).
+                              Note: this overlaps your {clash.subjectName} class ({clash.batchName}).
                             </p>
                           )}
                         </div>
@@ -136,7 +148,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
                     })}
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <span className="text-xs text-slate-500">Quick add:</span>
-                      {Object.values(SLOTS).map(([start, end]) => (
+                      {CLASS_SLOTS.map(([start, end]) => (
                         <button key={start} type="button" onClick={() => addRange(day, start, end)}
                           className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-700 hover:bg-slate-200">
                           {formatTime(start)}-{formatTime(end)}
@@ -163,7 +175,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
 
       {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{error}</p>}
 
-      <Button onClick={handleSubmit}>{existing ? "Update reply" : "Send reply"}</Button>
+      <Button onClick={handleSubmit} loading={sending}>{existing ? "Update reply" : "Send reply"}</Button>
     </div>
   );
 }

@@ -1,0 +1,46 @@
+"""All API addresses start with /api/. The Django admin site is at /django-admin/."""
+from django.contrib import admin
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenRefreshView
+
+from academics.views import BatchViewSet, RoomViewSet, SubjectViewSet
+from accounts.views import LoginView, MeView, RegisterView, StudentViewSet, TeacherViewSet
+from availability.views import AvailabilityRequestViewSet
+from exams.views import ExamViewSet
+from notifications.views import mark_all_read, my_notifications
+from questions.views import QuestionViewSet
+from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
+
+from .dashboard import dashboard
+
+router = DefaultRouter()
+router.register("students", StudentViewSet, basename="student")
+router.register("teachers", TeacherViewSet, basename="teacher")
+router.register("batches", BatchViewSet, basename="batch")
+router.register("subjects", SubjectViewSet, basename="subject")
+router.register("rooms", RoomViewSet, basename="room")
+router.register("routine/sessions", ClassSessionViewSet, basename="class-session")
+router.register("availability/requests", AvailabilityRequestViewSet, basename="availability-request")
+router.register("questions", QuestionViewSet, basename="question")
+router.register("exams", ExamViewSet, basename="exam")
+
+api = [
+    path("auth/login/", LoginView.as_view()),
+    path("auth/refresh/", TokenRefreshView.as_view()),
+    path("auth/register/", RegisterView.as_view()),
+    path("auth/me/", MeView.as_view()),
+    path("routine/status/", routine_status),
+    path("routine/publish/", publish_routine),
+    path("routine/discard/", discard_changes),
+    path("routine/published/", published_routine),
+    path("notifications/", my_notifications),
+    path("notifications/read-all/", mark_all_read),
+    path("dashboard/", dashboard),
+    path("", include(router.urls)),
+]
+
+urlpatterns = [
+    path("django-admin/", admin.site.urls),
+    path("api/", include(api)),
+]

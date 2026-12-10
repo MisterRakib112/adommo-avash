@@ -3,26 +3,31 @@ import { useState } from "react";
 import { Badge, Card, useToast } from "@/components/ui";
 import { useAuth } from "@/context/AuthContext";
 import ResponseForm from "@/components/availability/ResponseForm";
-import { useAvailability, getResponse, saveResponse, formatSlot } from "@/lib/availabilityStore";
-import { getSessionsForUser } from "@/lib/routineStore";
-import { DAYS, formatDateTime } from "@/lib/time";
+import LoadState from "@/components/LoadState";
+import { api } from "@/lib/api";
+import { useApi } from "@/lib/useApi";
+import { DAYS, formatDateTime, formatSlot } from "@/lib/time";
 
 // URL: /teacher/availability
+// GET /api/availability/requests/ (each request only contains THIS teacher's reply)
 export default function TeacherAvailabilityPage() {
   const { user } = useAuth();
   const toast = useToast();
-  const data = useAvailability();
+  const { data, loading, error, reload } = useApi("/availability/requests/");
+  const routine = useApi("/routine/published/"); // my classes, to warn about overlaps
   const [editingId, setEditingId] = useState(null);
-  const myClasses = getSessionsForUser(user);
+  const myClasses = routine.data?.sessions ?? [];
 
   // Open requests first, newest first
-  const requests = [...data.requests].sort(
+  const requests = [...(data ?? [])].sort(
     (a, b) => (a.status === b.status ? new Date(b.createdAt) - new Date(a.createdAt) : a.status === "open" ? -1 : 1)
   );
 
-  function handleSubmit(requestId, values) {
-    saveResponse(requestId, user.id, values);
+  // Throws on error; ResponseForm shows the message
+  async function handleSubmit(requestId, values) {
+    await api.put(`/availability/requests/${requestId}/respond/`, values);
     setEditingId(null);
+    reload();
     toast("Reply sent to Avash", "success");
   }
 
@@ -33,10 +38,11 @@ export default function TeacherAvailabilityPage() {
         <p className="text-sm text-slate-500">Tell Avash when you are free for extra classes.</p>
       </div>
 
+      <LoadState loading={loading} error={error} onRetry={reload}>
       {requests.length === 0 && <p className="text-sm text-slate-500">No requests yet.</p>}
 
       {requests.map((r) => {
-        const mine = getResponse(data, r.id, user.id);
+        const mine = r.responses.find((x) => x.teacher === user.id);
         const open = r.status === "open";
         // Show the form for open requests without a reply, or when the teacher clicks "Change reply"
         const showForm = open && (!mine || editingId === r.id);
@@ -53,7 +59,7 @@ export default function TeacherAvailabilityPage() {
             <div className="mb-4 space-y-1 text-sm text-slate-600">
               <p>
                 Days: {DAYS.filter((d) => r.days.includes(d.key)).map((d) => d.label).join(", ")}
-                {r.subject && ` · Subject: ${r.subject}`}
+                {r.subjectName && ` · Subject: ${r.subjectName}`}
               </p>
               {r.note && <p>{r.note}</p>}
               <p className="text-xs text-slate-400">Sent {formatDateTime(r.createdAt)}</p>
@@ -85,6 +91,7 @@ export default function TeacherAvailabilityPage() {
           </Card>
         );
       })}
+      </LoadState>
     </div>
   );
 }

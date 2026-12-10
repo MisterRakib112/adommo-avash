@@ -1,0 +1,349 @@
+{
+ "sessions": [
+  {
+   "id": 1,
+   "day": "sat",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-a",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r101"
+  },
+  {
+   "id": 2,
+   "day": "sat",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-a",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r101"
+  },
+  {
+   "id": 3,
+   "day": "sat",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-b",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r102"
+  },
+  {
+   "id": 4,
+   "day": "sat",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-b",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r102"
+  },
+  {
+   "id": 5,
+   "day": "sat",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "hsc27-a",
+   "subject": "ICT",
+   "teacherId": 2,
+   "roomId": "lab1"
+  },
+  {
+   "id": 6,
+   "day": "sat",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "ssc26-a",
+   "subject": "Chemistry",
+   "teacherId": 5,
+   "roomId": "r101"
+  },
+  {
+   "id": 7,
+   "day": "sun",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-a",
+   "subject": "Chemistry",
+   "teacherId": 5,
+   "roomId": "r101"
+  },
+  {
+   "id": 8,
+   "day": "sun",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "hsc26-a",
+   "subject": "ICT",
+   "teacherId": 2,
+   "roomId": "lab1"
+  },
+  {
+   "id": 9,
+   "day": "sun",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-b",
+   "subject": "English",
+   "teacherId": 6,
+   "roomId": "r102"
+  },
+  {
+   "id": 10,
+   "day": "sun",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc27-a",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r101"
+  },
+  {
+   "id": 11,
+   "day": "sun",
+   "startTime": "17:00",
+   "endTime": "18:30",
+   "batchId": "ssc26-a",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r102"
+  },
+  {
+   "id": 12,
+   "day": "mon",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-a",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r101"
+  },
+  {
+   "id": 13,
+   "day": "mon",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-a",
+   "subject": "English",
+   "teacherId": 6,
+   "roomId": "r101"
+  },
+  {
+   "id": 14,
+   "day": "mon",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-b",
+   "subject": "Chemistry",
+   "teacherId": 5,
+   "roomId": "r102"
+  },
+  {
+   "id": 15,
+   "day": "mon",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "hsc27-a",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r101"
+  },
+  {
+   "id": 16,
+   "day": "mon",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "ssc26-a",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r102"
+  },
+  {
+   "id": 17,
+   "day": "tue",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-a",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r101"
+  },
+  {
+   "id": 18,
+   "day": "tue",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-b",
+   "subject": "ICT",
+   "teacherId": 2,
+   "roomId": "lab1"
+  },
+  {
+   "id": 19,
+   "day": "tue",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "hsc26-b",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r102"
+  },
+  {
+   "id": 20,
+   "day": "tue",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc27-a",
+   "subject": "Chemistry",
+   "teacherId": 5,
+   "roomId": "r101"
+  },
+  {
+   "id": 21,
+   "day": "tue",
+   "startTime": "17:00",
+   "endTime": "18:30",
+   "batchId": "ssc26-a",
+   "subject": "English",
+   "teacherId": 6,
+   "roomId": "r101"
+  },
+  {
+   "id": 22,
+   "day": "wed",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-a",
+   "subject": "Chemistry",
+   "teacherId": 5,
+   "roomId": "r101"
+  },
+  {
+   "id": 23,
+   "day": "wed",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "hsc26-a",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r101"
+  },
+  {
+   "id": 24,
+   "day": "wed",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-b",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r102"
+  },
+  {
+   "id": 25,
+   "day": "wed",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc27-a",
+   "subject": "English",
+   "teacherId": 6,
+   "roomId": "r101"
+  },
+  {
+   "id": 26,
+   "day": "wed",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "ssc26-a",
+   "subject": "Chemistry",
+   "teacherId": 5,
+   "roomId": "r102"
+  },
+  {
+   "id": 27,
+   "day": "thu",
+   "startTime": "11:00",
+   "endTime": "12:30",
+   "batchId": "hsc26-a",
+   "subject": "ICT",
+   "teacherId": 2,
+   "roomId": "lab1"
+  },
+  {
+   "id": 28,
+   "day": "thu",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc26-b",
+   "subject": "English",
+   "teacherId": 6,
+   "roomId": "r102"
+  },
+  {
+   "id": 29,
+   "day": "thu",
+   "startTime": "09:00",
+   "endTime": "10:30",
+   "batchId": "hsc27-a",
+   "subject": "Physics",
+   "teacherId": 2,
+   "roomId": "r101"
+  },
+  {
+   "id": 30,
+   "day": "thu",
+   "startTime": "15:00",
+   "endTime": "16:30",
+   "batchId": "ssc26-a",
+   "subject": "Higher Math",
+   "teacherId": 4,
+   "roomId": "r101"
+  }
+ ],
+ "teachers": [
+  {
+   "id": 2,
+   "name": "Mr. Karim",
+   "subjects": [
+    "Physics",
+    "ICT"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Ms. Nusrat",
+   "subjects": [
+    "Higher Math"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Mr. Hasan",
+   "subjects": [
+    "Chemistry"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Ms. Farzana",
+   "subjects": [
+    "English"
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r101",
+   "name": "Room 101"
+  },
+  {
+   "id": "r102",
+   "name": "Room 102"
+  },
+  {
+   "id": "lab1",
+   "name": "ICT Lab"
+  }
+ ]
+}

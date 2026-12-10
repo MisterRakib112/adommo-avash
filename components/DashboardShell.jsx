@@ -6,7 +6,7 @@ import RoleGuard from "@/components/RoleGuard";
 import { useAuth } from "@/context/AuthContext";
 import { Badge, Button } from "@/components/ui";
 import { NAV, ROLE_LABEL } from "@/lib/navConfig";
-import { UNREAD_NOTIFICATIONS } from "@/lib/dashboardMock";
+import NotificationBell from "@/components/NotificationBell";
 
 // The frame around every dashboard page: sidebar + top bar.
 // Used by app/admin/layout.jsx, app/teacher/layout.jsx and app/student/layout.jsx.
@@ -60,17 +60,7 @@ function Shell({ role, children }) {
           <div className="hidden md:block" />
 
           <div className="flex items-center gap-3">
-            <button className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label="Notifications">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                <path d="M13.7 21a2 2 0 0 1-3.4 0" />
-              </svg>
-              {UNREAD_NOTIFICATIONS > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
-                  {UNREAD_NOTIFICATIONS}
-                </span>
-              )}
-            </button>
+            <NotificationBell />
             <div className="text-right">
               <p className="text-sm font-medium leading-tight">{user?.name}</p>
               <Badge color="blue">{ROLE_LABEL[role]}</Badge>

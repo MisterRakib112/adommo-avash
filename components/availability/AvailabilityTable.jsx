@@ -1,17 +1,16 @@
 "use client";
 import { useState } from "react";
 import { Badge } from "@/components/ui";
-import { DAYS, formatDateTime } from "@/lib/time";
-import { TEACHERS } from "@/lib/routineMock";
-import { getResponse, formatSlot } from "@/lib/availabilityStore";
+import { DAYS, formatDateTime, formatSlot } from "@/lib/time";
 
-// The admin's live table: one row per teacher, one column per requested day.
-export default function AvailabilityTable({ request, data }) {
+// The admin's table: one row per teacher, one column per requested day.
+// - request:  one request from GET /api/availability/requests/ (its `responses` hold every reply)
+// - teachers: from GET /api/teachers/
+export default function AvailabilityTable({ request, teachers: allTeachers }) {
   const [onlySubject, setOnlySubject] = useState(false);
 
-  const teachers = onlySubject && request.subject
-    ? TEACHERS.filter((t) => t.subjects.includes(request.subject))
-    : TEACHERS;
+  const active = allTeachers.filter((t) => t.isActive);
+  const teachers = onlySubject && request.subject ? active.filter((t) => t.subjects.includes(request.subject)) : active;
   const days = DAYS.filter((d) => request.days.includes(d.key));
 
   return (
@@ -19,7 +18,7 @@ export default function AvailabilityTable({ request, data }) {
       {request.subject && (
         <label className="flex items-center gap-2 text-sm text-slate-600">
           <input type="checkbox" checked={onlySubject} onChange={(e) => setOnlySubject(e.target.checked)} />
-          Only show {request.subject} teachers
+          Only show {request.subjectName} teachers
         </label>
       )}
 
@@ -34,12 +33,12 @@ export default function AvailabilityTable({ request, data }) {
           </thead>
           <tbody>
             {teachers.map((t) => {
-              const response = getResponse(data, request.id, t.id);
+              const response = request.responses.find((r) => r.teacher === t.id);
               return (
                 <tr key={t.id} className="border-t border-slate-100 align-top">
                   <td className="px-4 py-3">
                     <p className="font-medium text-slate-900">{t.name}</p>
-                    <p className="text-xs text-slate-500">{t.subjects.join(", ")}</p>
+                    <p className="text-xs text-slate-500">{t.subjectNames.join(", ")}</p>
                     <div className="mt-1">
                       {!response && <Badge color="gray">No reply</Badge>}
                       {response?.status === "free" && <Badge color="green">Free</Badge>}

@@ -1,0 +1,84 @@
+# Adommo Avash backend (Django REST Framework + PostgreSQL)
+
+The API for the Adommo Avash website. The Next.js frontend (the folder above this one) talks to it.
+
+## Apps
+
+| App | What it holds |
+|---|---|
+| `accounts` | Users (phone login, role: admin / teacher / student), teacher and student profiles, login / register / me |
+| `academics` | Batches, subjects, rooms |
+| `routine` | Weekly class sessions (the admin's draft), published copies, clash check (`routine/clash.py`) |
+| `availability` | Availability requests, one reply per teacher, free time slots |
+| `questions` | Question bank (MCQ, versions, SSC/HSC sections, measured difficulty) |
+| `exams` | Exams built from the bank, published to batches |
+| `notifications` | In-app notifications (bell icon) |
+
+## First-time setup (Windows, PowerShell)
+
+1. Install **Python 3.12+** and **PostgreSQL 16+** (remember the password you give the `postgres` user).
+2. Create the database (in pgAdmin, or in "SQL Shell (psql)"):
+   ```sql
+   CREATE DATABASE adommo_avash;
+   ```
+3. In this `backend` folder:
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   copy .env.example .env
+   ```
+   Open `.env` and put your PostgreSQL password into `DATABASE_URL`.
+4. Create the tables and load the demo data:
+   ```powershell
+   python manage.py migrate
+   python manage.py seed_demo
+   ```
+5. Start the API:
+   ```powershell
+   python manage.py runserver
+   ```
+   It runs at http://localhost:8000/api/ . The Django admin site is at http://localhost:8000/django-admin/ (log in with 01700000001 / admin123).
+
+## Every day
+
+```powershell
+cd backend
+.\venv\Scripts\Activate.ps1
+python manage.py runserver
+```
+
+## Useful commands
+
+| Command | What it does |
+|---|---|
+| `python manage.py test` | Runs the API tests (`tests/test_api.py`) |
+| `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again |
+| `python manage.py makemigrations` then `migrate` | After changing a model |
+
+## Demo accounts (from `seed_demo`)
+
+| Role | Phone | Password |
+|---|---|---|
+| Admin | 01700000001 | admin123 |
+| Teachers | 01700000002 (Mr. Karim), 04, 05, 06 | teacher123 |
+| Students | 01700000003 (HSC 26-A), 07, 08 (SSC Bangla), 09 (SSC English), 10 | student123 |
+
+## Main API addresses
+
+All start with `/api/`. Every request except login, register and the batch list needs the header
+`Authorization: Bearer <access token>`.
+
+| Address | Who | What |
+|---|---|---|
+| `POST auth/login/`, `POST auth/register/`, `GET auth/me/`, `POST auth/refresh/` | anyone / logged in | Login with phone + password, JWT tokens |
+| `students/`, `teachers/` | admin | List, add, edit; DELETE deactivates |
+| `batches/`, `subjects/`, `rooms/` | read: logged in, change: admin | Academic setup |
+| `routine/sessions/` | admin | The draft routine (server checks clashes) |
+| `routine/status/`, `routine/publish/`, `routine/discard/` | admin | Draft vs published |
+| `routine/published/` | logged in | Published routine, filtered for the user |
+| `availability/requests/` (+ `{id}/close/`, `{id}/respond/`) | admin / teachers | Availability |
+| `questions/` | admin + teachers | Question bank (teachers edit only their own) |
+| `exams/` (+ `{id}/publish/`) | admin + teachers | Exams |
+| `notifications/`, `notifications/read-all/` | logged in | Bell icon |
+| `dashboard/` | logged in | Numbers for the dashboard |

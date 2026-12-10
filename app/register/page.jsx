@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Button, Input, Select, Card, useToast } from "@/components/ui";
-import { BATCHES, DASHBOARD_PATH } from "@/lib/mockData";
+import { DASHBOARD_PATH } from "@/lib/mockData";
+import { fieldErrors } from "@/lib/api";
+import { useApi } from "@/lib/useApi";
 
 const PHONE_REGEX = /^01[3-9]\d{8}$/;
 
@@ -22,6 +24,7 @@ export default function RegisterPage() {
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const batches = useApi("/batches/"); // public list, no login needed
 
   useEffect(() => {
     if (!loading && user) router.replace(DASHBOARD_PATH[user.role]);
@@ -43,19 +46,20 @@ export default function RegisterPage() {
     return Object.keys(e).length === 0;
   }
 
-  function handleSubmit(ev) {
+  async function handleSubmit(ev) {
     ev.preventDefault();
     if (!validate()) return;
     setSubmitting(true);
-    const result = register({
+    const result = await register({
       name: form.name.trim(),
       phone: form.phone,
-      batch: form.batch,
+      batch: Number(form.batch),
       password: form.password,
     });
     setSubmitting(false);
     if (!result.ok) {
-      setErrors({ form: result.error });
+      // Show the server's message under the right field (e.g. "already registered" under phone)
+      setErrors({ form: result.error, ...fieldErrors({ fields: result.fields }) });
       return;
     }
     toast("Account created. Welcome!", "success");
@@ -86,8 +90,8 @@ export default function RegisterPage() {
             <Select
               label="Batch / Section"
               name="batch"
-              placeholder="Select your batch"
-              options={BATCHES}
+              placeholder={batches.loading ? "Loading batches..." : "Select your batch"}
+              options={(batches.data ?? []).map((b) => ({ value: String(b.id), label: b.name }))}
               value={form.batch}
               onChange={handleChange}
               error={errors.batch}

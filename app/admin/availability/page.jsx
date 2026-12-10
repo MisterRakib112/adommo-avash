@@ -1,32 +1,50 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Badge, Card, useToast } from "@/components/ui";
-import { useAuth } from "@/context/AuthContext";
 import CreateRequestModal from "@/components/availability/CreateRequestModal";
 import AvailabilityTable from "@/components/availability/AvailabilityTable";
-import { useAvailability, createRequest, closeRequest } from "@/lib/availabilityStore";
+import LoadState from "@/components/LoadState";
+import { api } from "@/lib/api";
+import { useApi } from "@/lib/useApi";
 import { DAYS, formatDateTime } from "@/lib/time";
-import { TEACHERS } from "@/lib/routineMock";
 
 // URL: /admin/availability
 export default function AdminAvailabilityPage() {
-  const { user } = useAuth();
   const toast = useToast();
-  const data = useAvailability(); // updates live when a teacher replies
+  const requests = useApi("/availability/requests/");
+  const teachers = useApi("/teachers/?active=true");
+  const subjects = useApi("/subjects/");
   const [showForm, setShowForm] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
 
-  // Newest first. Compare as dates: comparing the text would mix up local and UTC times.
-  const requests = [...data.requests].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  const selected = requests.find((r) => r.id === selectedId) ?? requests[0];
-  const replies = (r) => data.responses.filter((x) => x.requestId === r.id);
+  // Check for new teacher replies every 15 seconds
+  const reloadRequests = requests.reload;
+  useEffect(() => {
+    const timer = setInterval(reloadRequests, 15_000);
+    return () => clearInterval(timer);
+  }, [reloadRequests]);
 
-  function handleCreate(values) {
-    const req = createRequest(values, user.id);
+  const list = requests.data ?? []; // the server sends newest first
+  const selected = list.find((r) => r.id === selectedId) ?? list[0];
+  const teacherCount = teachers.data?.length ?? 0;
+
+  // Throws on error; the modal shows the message
+  async function handleCreate(values) {
+    const req = await api.post("/availability/requests/", values);
     setShowForm(false);
     setSelectedId(req.id);
-    // Demo only: the backend will send a push notification to each teacher
-    toast(`Request sent to ${TEACHERS.length} teachers (demo).`, "success");
+    requests.reload();
+    toast(`Request sent to ${teacherCount} teachers.`, "success");
+  }
+
+  async function handleClose(id) {
+    try {
+      await api.post(`/availability/requests/${id}/close/`);
+      requests.reload();
+      toast("Request closed", "info");
+    } catch (err) {
+      toast(err.message, "error");
+    }
   }
 
   return (
@@ -34,18 +52,17 @@ export default function AdminAvailabilityPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Teacher availability</h1>
-          <p className="text-sm text-slate-500">Ask all teachers at once and see who is free.</p>
+          <p className="text-sm text-slate-500">Ask all teachers at once and see who is free. Replies appear automatically.</p>
         </div>
         <Button onClick={() => setShowForm(true)}>+ New request</Button>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        {/* Request list */}
-        <div className="space-y-2">
-          {requests.length === 0 && <p className="text-sm text-slate-500">No requests yet.</p>}
-          {requests.map((r) => {
-            const free = replies(r).filter((x) => x.status === "free").length;
-            return (
+      <LoadState loading={requests.loading || teachers.loading} error={requests.error || teachers.error} onRetry={requests.reload}>
+        <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+          {/* Request list */}
+          <div className="space-y-2">
+            {list.length === 0 && <p className="text-sm text-slate-500">No requests yet.</p>}
+            {list.map((r) => (
               <button key={r.id} onClick={() => setSelectedId(r.id)}
                 className={`w-full rounded-xl border p-3 text-left transition ${
                   selected?.id === r.id ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-white hover:bg-slate-50"
@@ -55,39 +72,37 @@ export default function AdminAvailabilityPage() {
                   <Badge color={r.status === "open" ? "blue" : "gray"}>{r.status === "open" ? "Open" : "Closed"}</Badge>
                 </div>
                 <p className="mt-1 text-xs text-slate-500">
-                  {replies(r).length}/{TEACHERS.length} replied · {free} free
+                  {r.responses.length}/{teacherCount} replied · {r.responses.filter((x) => x.status === "free").length} free
                 </p>
               </button>
-            );
-          })}
+            ))}
+          </div>
+
+          {/* Selected request */}
+          {selected && (
+            <Card title={selected.title}
+              action={selected.status === "open" && (
+                <Button size="sm" variant="outline" onClick={() => handleClose(selected.id)}>Close request</Button>
+              )}>
+              <div className="mb-4 space-y-1 text-sm text-slate-600">
+                <p>
+                  Days: {DAYS.filter((d) => selected.days.includes(d.key)).map((d) => d.label).join(", ")}
+                  {selected.subjectName && ` · Subject: ${selected.subjectName}`}
+                </p>
+                {selected.note && <p>Note: {selected.note}</p>}
+                <p className="text-xs text-slate-400">
+                  Sent {formatDateTime(selected.createdAt)} · {selected.responses.length} of {teacherCount} teachers replied
+                </p>
+              </div>
+              <AvailabilityTable request={selected} teachers={teachers.data ?? []} />
+            </Card>
+          )}
         </div>
+      </LoadState>
 
-        {/* Selected request */}
-        {selected && (
-          <Card
-            title={selected.title}
-            action={selected.status === "open" && (
-              <Button size="sm" variant="outline" onClick={() => { closeRequest(selected.id); toast("Request closed", "info"); }}>
-                Close request
-              </Button>
-            )}
-          >
-            <div className="mb-4 space-y-1 text-sm text-slate-600">
-              <p>
-                Days: {DAYS.filter((d) => selected.days.includes(d.key)).map((d) => d.label).join(", ")}
-                {selected.subject && ` · Subject: ${selected.subject}`}
-              </p>
-              {selected.note && <p>Note: {selected.note}</p>}
-              <p className="text-xs text-slate-400">
-                Sent {formatDateTime(selected.createdAt)} · {replies(selected).length} of {TEACHERS.length} teachers replied
-              </p>
-            </div>
-            <AvailabilityTable request={selected} data={data} />
-          </Card>
-        )}
-      </div>
-
-      {showForm && <CreateRequestModal open onClose={() => setShowForm(false)} onCreate={handleCreate} />}
+      {showForm && (
+        <CreateRequestModal open subjects={subjects.data ?? []} onClose={() => setShowForm(false)} onCreate={handleCreate} />
+      )}
     </div>
   );
 }

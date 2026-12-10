@@ -4,15 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Button, Input, Card, useToast } from "@/components/ui";
-import { DASHBOARD_PATH } from "@/lib/mockData";
+import { DASHBOARD_PATH, DEMO_ACCOUNTS } from "@/lib/mockData";
 
 const PHONE_REGEX = /^01[3-9]\d{8}$/; // Bangladesh mobile number
 
-const DEMO_ACCOUNTS = [
-  { label: "Admin", phone: "01700000001", password: "admin123" },
-  { label: "Teacher", phone: "01700000002", password: "teacher123" },
-  { label: "Student", phone: "01700000003", password: "student123" },
-];
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
@@ -37,11 +32,11 @@ export default function LoginPage() {
     return Object.keys(e).length === 0;
   }
 
-  function handleSubmit(ev) {
+  async function handleSubmit(ev) {
     ev.preventDefault();
     if (!validate()) return;
     setSubmitting(true);
-    const result = login(phone, password);
+    const result = await login(phone, password);
     setSubmitting(false);
     if (!result.ok) {
       setErrors({ form: result.error });
@@ -114,8 +109,8 @@ export default function LoginPage() {
             ))}
           </div>
           <p className="mt-3 text-xs text-slate-500">
-            More teachers: 01700000004 (Ms. Nusrat), 01700000005 (Mr. Hasan), 01700000006 (Ms. Farzana).
-            Password: teacher123
+            More teachers: 01700000004 (Ms. Nusrat), 01700000005 (Mr. Hasan), 01700000006 (Ms. Farzana),
+            password teacher123. SSC students: 01700000007, 01700000008 (Bangla), 01700000009 (English), password student123.
           </p>
         </Card>
       </div>

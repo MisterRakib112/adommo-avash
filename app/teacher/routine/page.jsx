@@ -1,25 +1,27 @@
 "use client";
-import { useAuth } from "@/context/AuthContext";
 import RoutineView from "@/components/routine/RoutineView";
+import LoadState from "@/components/LoadState";
+import { useApi } from "@/lib/useApi";
 import { formatDateTime } from "@/lib/time";
-import { loadPublished, getSessionsForUser } from "@/lib/routineStore";
 
 // URL: /teacher/routine
-export default function TeacherRoutinePage() {
-  const { user } = useAuth();
-  const routine = loadPublished(); // only the PUBLISHED routine, never the admin's draft
-  const sessions = getSessionsForUser(user, routine.sessions);
-  const published = formatDateTime(routine.publishedAt);
+// GET /api/routine/published/ returns only the PUBLISHED routine, already filtered for this user.
+export default function Page() {
+  const { data, loading, error, reload } = useApi("/routine/published/");
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">My routine</h1>
-        <p className="text-sm text-slate-500">
-          {sessions.length} classes this week · Published {published} (demo data)
-        </p>
+        {data && (
+          <p className="text-sm text-slate-500">
+            {`${data.sessions.length} classes this week`} · {data.publishedAt ? `Published ${formatDateTime(data.publishedAt)}` : "Not published yet"}
+          </p>
+        )}
       </div>
-      <RoutineView sessions={sessions} viewer="teacher" />
+      <LoadState loading={loading} error={error} onRetry={reload}>
+        <RoutineView sessions={data?.sessions ?? []} viewer="teacher" />
+      </LoadState>
     </div>
   );
 }
