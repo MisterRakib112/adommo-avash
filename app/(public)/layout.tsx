@@ -1,10 +1,12 @@
 import MotionProvider from "@/components/landing/MotionProvider";
 import Navbar from "@/components/landing/Navbar";
 import Footer from "@/components/landing/Footer";
+import TeachersProvider from "@/components/landing/TeachersProvider";
+import { getTeachers } from "@/lib/website";
 
 // Shared frame for the public pages: dark theme, navbar, footer. URLs are unchanged:
 // the (public) folder name is not part of the route.
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div data-theme="dark" data-public className="flex min-h-dvh flex-1 flex-col bg-canvas text-ink">
       <a
@@ -14,10 +16,12 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         Skip to content
       </a>
       <MotionProvider>
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
+        <TeachersProvider initial={await getTeachers()}>
+          <Navbar />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+        </TeachersProvider>
       </MotionProvider>
       <Footer />
     </div>

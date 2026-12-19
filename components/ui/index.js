@@ -12,3 +12,4 @@ export { ToastProvider, useToast } from "./Toast";
 export { default as Chip } from "./Chip";
 export { default as Container } from "./Container";
 export { default as Section } from "./Section";
+export { default as Switch } from "./Switch";

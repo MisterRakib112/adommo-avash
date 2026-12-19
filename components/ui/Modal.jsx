@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useId } from "react";
+import { useEffect, useId, useRef } from "react";
 
-const widths = { md: "max-w-md", lg: "max-w-2xl" };
+const widths = { md: "max-w-md", lg: "max-w-2xl", xl: "max-w-4xl" };
 
-// size = "md" (default) or "lg" for long forms
+// size = "md" (default), "lg" for long forms, "xl" for a form with a preview beside it
 export default function Modal({ open, onClose, title, children, footer, size = "md" }) {
   const titleId = useId();
+  const pressedOutside = useRef(false); // selecting text and letting go outside must not close the form
   // Close on Escape key
   useEffect(() => {
     if (!open) return;
@@ -19,7 +20,8 @@ export default function Modal({ open, onClose, title, children, footer, size = "
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0620]/55 p-4 transition-opacity duration-200 ease-out starting:opacity-0"
-      onClick={onClose}
+      onMouseDown={(e) => { pressedOutside.current = e.target === e.currentTarget; }}
+      onClick={() => pressedOutside.current && onClose()}
     >
       <div
         className={`max-h-[90vh] w-full ${widths[size]} overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink shadow-card transition-[opacity,scale] duration-200 ease-out starting:opacity-0 motion-safe:starting:scale-97`}
