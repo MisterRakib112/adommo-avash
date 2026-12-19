@@ -20,7 +20,8 @@ const FORMULAS = [
  * accent:  hex colour of the active role (platform, rings, light tween towards it)
  * modules: [{ title, text }], one orbiting planet each
  * active:  false stops the render loop (hero off screen)
- * reducedMotion: nothing moves by itself; dragging still rotates, and stops on release
+ * reducedMotion: nothing moves by itself. The cursor still tilts the scene, planets still react,
+ *          and dragging still rotates, but it stops on release
  * tipRef / stageRef: DOM tooltip shown over a hovered planet
  */
 export default function HeroScene({ accent, modules, active, reducedMotion, tipRef, stageRef, onReady }) {
@@ -57,6 +58,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
   const platformRing = useRef();
   const accentLight = useRef();
   const planets = useRef([]);
+  const halos = useRef([]);
   const labels = useRef([]);
   const formulas = useRef([]);
   const electrons = useRef([]);
@@ -86,13 +88,20 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
   }, [camera, size]);
 
   // Drag to rotate (with inertia) + page-level pointer parallax
-  const input = useRef({ px: 0, py: 0, dragging: false, lastX: 0, rot: 0, vel: 0 });
+  const input = useRef({ px: 0, py: 0, dragging: false, lastX: 0, rot: 0, vel: 0, tilt: 0 });
   useEffect(() => {
     const s = input.current;
     const el = gl.domElement;
     const move = (e) => {
-      s.px = (e.clientX / innerWidth) * 2 - 1;
-      s.py = (e.clientY / innerHeight) * 2 - 1;
+      if (!reducedMotion) {
+        s.px = (e.clientX / innerWidth) * 2 - 1;
+        s.py = (e.clientY / innerHeight) * 2 - 1;
+      } else if (e.target === el && !s.dragging && e.pointerType !== "touch") {
+        // Measured from the scene's own centre, and only while the cursor is over it
+        const box = el.getBoundingClientRect();
+        s.px = ((e.clientX - box.left) / box.width) * 2 - 1;
+        s.py = ((e.clientY - box.top) / box.height) * 2 - 1;
+      }
       if (!s.dragging) return;
       s.vel = (e.clientX - s.lastX) * 0.006;
       s.rot += s.vel;
@@ -107,22 +116,26 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
       s.dragging = false;
       el.style.cursor = "";
     };
+    const leave = () => {
+      if (reducedMotion) s.px = s.py = 0; // ease back to centre
+    };
     addEventListener("pointermove", move, { passive: true });
+    el.addEventListener("pointerleave", leave);
     el.addEventListener("pointerdown", down);
     addEventListener("pointerup", up);
     addEventListener("pointercancel", up);
     return () => {
       removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
       el.removeEventListener("pointerdown", down);
       removeEventListener("pointerup", up);
       removeEventListener("pointercancel", up);
     };
-  }, [gl]);
+  }, [gl, reducedMotion]);
 
   // Setting changed while the scene is open: carry on from the angle on screen, with no leftover spin
   useEffect(() => {
-    input.current.rot = root.current.rotation.y;
-    input.current.vel = 0;
+    Object.assign(input.current, { rot: root.current.rotation.y, vel: 0, tilt: 0, px: 0, py: 0 });
   }, [reducedMotion]);
 
   // Planet labels redraw when the role colour changes
@@ -152,8 +165,12 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     // Orbit slows while a module is hovered
     orbit.current.rotation.y += dt * (hovered.current >= 0 ? 0.03 : 0.2);
     planets.current.forEach((p, i) => {
-      const k = i === hovered.current ? 1.35 : 1;
-      p.parent.scale.lerp(tmp.set(k, k, k), reducedMotion ? 1 : 0.15);
+      const on = i === hovered.current;
+      const k = on ? 1.35 : 1;
+      p.parent.scale.lerp(tmp.set(k, k, k), 0.15);
+      p.material.emissiveIntensity += ((on ? 0.9 : 0.35) - p.material.emissiveIntensity) * 0.15;
+      const h = on ? 2.9 : 2.1;
+      halos.current[i].scale.lerp(tmp.set(h, h, h), 0.15);
       p.rotation.y += dt;
     });
 
@@ -170,7 +187,9 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
 
     const r = root.current;
     if (reducedMotion) {
-      r.rotation.y = s.rot; // 1:1 with the drag: no easing, inertia or parallax
+      // Drag is 1:1 and stops on release; only the cursor tilt eases
+      s.tilt += (s.px * 0.28 - s.tilt) * 0.06;
+      r.rotation.y = s.rot + s.tilt;
     } else {
       // Drag inertia + parallax
       if (!s.dragging) {
@@ -178,10 +197,10 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
         s.rot += s.vel;
       }
       r.rotation.y += (s.px * 0.28 + s.rot - r.rotation.y) * 0.06;
-      r.rotation.x += (s.py * 0.1 - r.rotation.x) * 0.06;
-      camera.position.x += (s.px * 0.6 - camera.position.x) * 0.04;
-      camera.position.y += (1.4 - s.py * 0.4 - camera.position.y) * 0.04;
     }
+    r.rotation.x += (s.py * 0.1 - r.rotation.x) * 0.06;
+    camera.position.x += (s.px * 0.6 - camera.position.x) * 0.04;
+    camera.position.y += (1.4 - s.py * 0.4 - camera.position.y) * 0.04;
     camera.lookAt(0, 0.4, 0);
 
     // Tooltip follows the hovered planet
@@ -190,7 +209,9 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
       planets.current[hovered.current].getWorldPosition(tmp).project(camera);
       const c = gl.domElement.getBoundingClientRect();
       const st = stageRef.current.getBoundingClientRect();
-      tip.style.translate = `${((tmp.x + 1) / 2) * c.width + c.left - st.left}px ${((1 - tmp.y) / 2) * c.height + c.top - st.top}px`;
+      const edge = tip.offsetWidth / 2 + 8; // keep the whole label on screen
+      const x = Math.max(edge, Math.min(innerWidth - edge, ((tmp.x + 1) / 2) * c.width + c.left));
+      tip.style.translate = `${x - st.left}px ${((1 - tmp.y) / 2) * c.height + c.top - st.top}px`;
     }
 
     if (!ready.current) {
@@ -251,16 +272,21 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
               const a = (i / modules.length) * Math.PI * 2;
               const c = PLANET_COLORS[i % PLANET_COLORS.length];
               return (
-                <group key={m.title} position={[Math.cos(a) * 4.7, 0, Math.sin(a) * 4.7]}>
-                  <mesh
-                    ref={(el) => (planets.current[i] = el)}
-                    onPointerOver={(e) => (e.stopPropagation(), hover(i))}
-                    onPointerOut={() => hover(-1)}
-                  >
+                // Handlers on the group: the halo and label count too, as the sphere alone is a tiny touch target.
+                // A finger tap fires no hover, so it selects through onClick until the next tap elsewhere.
+                <group
+                  key={m.title}
+                  position={[Math.cos(a) * 4.7, 0, Math.sin(a) * 4.7]}
+                  onPointerOver={(e) => (e.stopPropagation(), hover(i))}
+                  onPointerOut={() => hover(-1)}
+                  onClick={(e) => (e.stopPropagation(), hover(i))}
+                  onPointerMissed={() => hover(-1)}
+                >
+                  <mesh ref={(el) => (planets.current[i] = el)}>
                     <sphereGeometry args={[0.42, 32, 32]} />
                     <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.35} roughness={0.3} metalness={0.2} />
                   </mesh>
-                  <sprite scale={2.1}>
+                  <sprite ref={(el) => (halos.current[i] = el)} scale={2.1}>
                     <spriteMaterial map={glow} color={c} transparent opacity={0.8} blending={THREE.AdditiveBlending} depthWrite={false} />
                   </sprite>
                   <sprite ref={(el) => (labels.current[i] = el)} position-y={0.85}>
