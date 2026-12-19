@@ -3,6 +3,7 @@ import binascii
 
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
+from django.db.models import Max
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -184,6 +185,8 @@ class TeacherSerializer(serializers.ModelSerializer):
     def create(self, data):
         profile = data.pop("teacher_profile", {})
         subjects = profile.pop("subjects", [])
+        last = TeacherProfile.objects.aggregate(last=Max("display_order"))["last"] or 0
+        profile.setdefault("display_order", last + 1)  # new teachers go to the end of the website list
         password = data.pop("password")
         user = User.objects.create_user(password=password, role=User.Role.TEACHER, **data)
         TeacherProfile.objects.create(user=user, **profile).subjects.set(subjects)

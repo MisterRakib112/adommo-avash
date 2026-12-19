@@ -144,6 +144,14 @@ class WebsiteTests(Base):
         for wrong in ([student], [ids[0], ids[0]], [999999], [], "x"):
             self.assertEqual(self.client.post("/api/teachers/reorder/", {"ids": wrong}, format="json").status_code, 400, wrong)
 
+    def test_new_teacher_goes_last(self):
+        self.login(ADMIN)
+        ids = list(User.objects.filter(role="teacher").values_list("id", flat=True))
+        self.client.post("/api/teachers/reorder/", {"ids": ids}, format="json")
+        new = {"name": "Aaa First By Name", "phone": "01799999901", "password": "Test12345x", "subjects": []}
+        res = self.client.post("/api/teachers/", new, format="json")
+        self.assertEqual((res.status_code, res.json()["displayOrder"]), (201, len(ids) + 1))
+
     def test_only_admin_can_edit(self):
         base = f"/api/teachers/{self.karim.id}/"
         calls = [

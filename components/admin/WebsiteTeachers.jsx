@@ -16,21 +16,23 @@ export default function WebsiteTeachers() {
   const { data, loading, error, reload, setData } = useApi("/teachers/?active=true");
   const [editing, setEditing] = useState(null);
   const [moved, setMoved] = useState(""); // read out by screen readers
-  const orderSave = useRef({ queue: Promise.resolve(), clicks: 0 });
+  // Quick clicks are saved one after another, so the last one always wins
+  const saves = useRef({ queue: Promise.resolve(), moves: 0 });
 
   // Same order as the website
   const teachers = [...(data ?? [])].sort((a, b) => a.displayOrder - b.displayOrder || a.name.localeCompare(b.name));
   const update = (id, changes) => setData((list) => list.map((t) => (t.id === id ? { ...t, ...changes } : t)));
 
-  async function setShown(teacher, showOnWebsite) {
+  function setShown(teacher, showOnWebsite) {
     update(teacher.id, { showOnWebsite }); // the switch answers at once; put back if saving fails
-    try {
-      await api.patch(`/teachers/${teacher.id}/`, { showOnWebsite });
-      toast(SAVED, "success");
-    } catch (err) {
-      update(teacher.id, { showOnWebsite: !showOnWebsite });
-      toast(err.message, "error");
-    }
+    const save = saves.current;
+    save.queue = save.queue
+      .then(() => api.patch(`/teachers/${teacher.id}/`, { showOnWebsite }))
+      .then(() => toast(SAVED, "success"))
+      .catch((err) => {
+        update(teacher.id, { showOnWebsite: !showOnWebsite });
+        toast(err.message, "error");
+      });
   }
 
   function move(index, step, button) {
@@ -42,12 +44,11 @@ export default function WebsiteTeachers() {
     // Moving the row drops keyboard focus. At the top or bottom this arrow is off, so use the other one.
     requestAnimationFrame(() => (button.disabled ? (button.nextElementSibling ?? button.previousElementSibling) : button).focus());
 
-    // Quick clicks are saved one after another, so the last one always wins
-    const save = orderSave.current;
-    const click = ++save.clicks;
+    const save = saves.current;
+    const move = ++save.moves;
     save.queue = save.queue
       .then(() => api.post("/teachers/reorder/", { ids: list.map((t) => t.id) }))
-      .then(() => click === save.clicks && toast(SAVED, "success"))
+      .then(() => move === save.moves && toast(SAVED, "success"))
       .catch((err) => {
         toast(err.message, "error");
         reload();
