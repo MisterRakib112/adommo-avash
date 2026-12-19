@@ -35,11 +35,11 @@ export default function TeacherAvailabilityPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Availability requests</h1>
-        <p className="text-sm text-slate-500">Tell Avash when you are free for extra classes.</p>
+        <p className="text-sm text-muted">Tell Avash when you are free for extra classes.</p>
       </div>
 
       <LoadState loading={loading} error={error} onRetry={reload}>
-      {requests.length === 0 && <p className="text-sm text-slate-500">No requests yet.</p>}
+      {requests.length === 0 && <p className="text-sm text-muted">No requests yet.</p>}
 
       {requests.map((r) => {
         const mine = r.responses.find((x) => x.teacher === user.id);
@@ -56,37 +56,37 @@ export default function TeacherAvailabilityPage() {
                 : <Badge color="green">Replied</Badge>
             }
           >
-            <div className="mb-4 space-y-1 text-sm text-slate-600">
+            <div className="mb-4 space-y-1 text-sm text-muted">
               <p>
                 Days: {DAYS.filter((d) => r.days.includes(d.key)).map((d) => d.label).join(", ")}
                 {r.subjectName && ` · Subject: ${r.subjectName}`}
               </p>
               {r.note && <p>{r.note}</p>}
-              <p className="text-xs text-slate-400">Sent {formatDateTime(r.createdAt)}</p>
+              <p className="text-xs text-muted">Sent {formatDateTime(r.createdAt)}</p>
             </div>
 
             {showForm ? (
               <ResponseForm request={r} existing={mine} myClasses={myClasses}
                 onSubmit={(values) => handleSubmit(r.id, values)} />
             ) : mine ? (
-              <div className="rounded-lg bg-slate-50 p-3 text-sm">
+              <div className="rounded-lg bg-surface-2 p-3 text-sm">
                 <p className="font-medium">
                   Your reply: {mine.status === "free" ? "Free" : "Not free"}
                 </p>
                 {mine.slots.map((s, i) => (
-                  <p key={i} className="text-slate-600">
+                  <p key={i} className="text-muted">
                     {DAYS.find((d) => d.key === s.day).label}: {formatSlot(s)}
                   </p>
                 ))}
-                {mine.note && <p className="text-slate-500">Note: {mine.note}</p>}
+                {mine.note && <p className="text-muted">Note: {mine.note}</p>}
                 {open && (
-                  <button onClick={() => setEditingId(r.id)} className="mt-2 text-sm font-medium text-indigo-600 hover:underline">
+                  <button onClick={() => setEditingId(r.id)} className="mt-2 text-sm font-medium text-accent hover:underline">
                     Change reply
                   </button>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-slate-500">You did not reply before it closed.</p>
+              <p className="text-sm text-muted">You did not reply before it closed.</p>
             )}
           </Card>
         );

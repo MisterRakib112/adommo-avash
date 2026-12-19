@@ -1,27 +1,22 @@
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
+import { Field, fieldClass, describedBy } from "./Input";
 
 // Same look as Input, for longer text
 const Textarea = forwardRef(function Textarea({ label, error, hint, id, rows = 3, className = "", ...props }, ref) {
-  const textareaId = id || props.name;
+  const autoId = useId(); // name-based ids collided with the same form kept hidden on another route
+  const textareaId = id || autoId;
   return (
-    <div className="space-y-1">
-      {label && (
-        <label htmlFor={textareaId} className="block text-sm font-medium text-slate-700">
-          {label}
-        </label>
-      )}
+    <Field id={textareaId} label={label} hint={hint} error={error}>
       <textarea
         ref={ref}
         id={textareaId}
         rows={rows}
-        className={`w-full rounded-lg border px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500 ${
-          error ? "border-red-500" : "border-slate-300"
-        } ${className}`}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(textareaId, hint, error)}
+        className={fieldClass(error, `py-2.5 ${className}`)}
         {...props}
       />
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
-      {error && <p className="text-xs text-red-600">{error}</p>}
-    </div>
+    </Field>
   );
 });
 

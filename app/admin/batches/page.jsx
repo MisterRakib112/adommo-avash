@@ -5,7 +5,7 @@ import { VERSIONS } from "@/lib/questionConfig";
 
 const LEVEL_OPTIONS = [{ value: "ssc", label: "SSC" }, { value: "hsc", label: "HSC" }];
 const VERSION_OPTIONS = VERSIONS.map((v) => ({ value: v.value, label: v.label }));
-const yesNo = (on) => (on ? <Badge color="green">Yes</Badge> : <span className="text-slate-400">No</span>);
+const yesNo = (on) => (on ? <Badge color="green">Yes</Badge> : <span className="text-muted">No</span>);
 
 // URL: /admin/batches   Batches, subjects and rooms on one page (API: /api/batches/, /api/subjects/, /api/rooms/)
 export default function BatchesPage() {
@@ -13,7 +13,7 @@ export default function BatchesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Batches, subjects &amp; rooms</h1>
-        <p className="text-sm text-slate-500">Something that is still in use (a batch with students, a room in the routine) cannot be deleted.</p>
+        <p className="text-sm text-muted">Something that is still in use (a batch with students, a room in the routine) cannot be deleted.</p>
       </div>
       <Tabs
         tabs={[
@@ -78,7 +78,7 @@ export default function BatchesPage() {
                 searchText={(r) => r.name}
                 columns={[
                   { key: "name", header: "Name" },
-                  { key: "capacity", header: "Capacity", render: (r) => r.capacity ?? <span className="text-slate-400">-</span> },
+                  { key: "capacity", header: "Capacity", render: (r) => r.capacity ?? <span className="text-muted">-</span> },
                 ]}
                 fields={[
                   { name: "name", label: "Room name", type: "text", placeholder: "e.g. Room 103" },

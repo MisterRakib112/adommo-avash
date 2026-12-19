@@ -147,26 +147,26 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
             <Input label="Starts at" name="startAt" type="datetime-local" value={form.startAt} onChange={(e) => set("startAt", e.target.value)} error={errors.startAt} />
 
             <fieldset className="space-y-1">
-              <legend className="text-sm font-medium text-slate-700">Batches</legend>
-              {batchOptions.length === 0 && <p className="text-xs text-slate-500">No active {form.level.toUpperCase()} batch in this version.</p>}
+              <legend className="text-sm font-medium text-ink">Batches</legend>
+              {batchOptions.length === 0 && <p className="text-xs text-muted">No active {form.level.toUpperCase()} batch in this version.</p>}
               <div className="flex flex-wrap gap-2">
                 {batchOptions.map((b) => (
                   <button key={b.id} type="button" aria-pressed={form.batches.includes(b.id)} onClick={() => toggleBatch(b.id)}
                     className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                      form.batches.includes(b.id) ? "bg-indigo-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-300 hover:bg-slate-100"
+                      form.batches.includes(b.id) ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"
                     }`}>
                     {b.name}
                   </button>
                 ))}
               </div>
-              {errors.batches && <p className="text-xs text-red-600">{errors.batches}</p>}
+              {errors.batches && <p className="text-xs text-danger">{errors.batches}</p>}
             </fieldset>
 
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" checked={form.shuffleQuestions} onChange={(e) => set("shuffleQuestions", e.target.checked)} />
               Shuffle question order for each student
             </label>
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" checked={form.shuffleOptions} onChange={(e) => set("shuffleOptions", e.target.checked)} />
               Shuffle options (a-d) for each student
             </label>
@@ -175,34 +175,34 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
 
         <Card title={`Chosen questions (${selected.length}) · ${selected.length} marks`}>
           {selected.length === 0 ? (
-            <p className="text-sm text-slate-500">Pick questions from the bank on the right.</p>
+            <p className="text-sm text-muted">Pick questions from the bank on the right.</p>
           ) : (
             <ol className="max-h-72 space-y-1 overflow-y-auto">
               {selected.map((id, i) => (
-                <li key={id} className="flex items-center gap-2 rounded-lg bg-slate-50 px-2 py-1.5 text-sm">
-                  <span className="w-5 text-right font-semibold text-slate-500">{i + 1}.</span>
+                <li key={id} className="flex items-center gap-2 rounded-lg bg-surface-2 px-2 py-1.5 text-sm">
+                  <span className="w-5 text-right font-semibold text-muted">{i + 1}.</span>
                   <span className="line-clamp-1 flex-1">{byId[id] ? <MathText text={byId[id].text} /> : `Question #${id}`}</span>
-                  <button aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="px-1 text-slate-500 disabled:opacity-30">↑</button>
-                  <button aria-label="Move down" disabled={i === selected.length - 1} onClick={() => move(i, 1)} className="px-1 text-slate-500 disabled:opacity-30">↓</button>
-                  <button aria-label="Remove" onClick={() => toggleQuestion(id)} className="px-1 text-red-600">×</button>
+                  <button aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="px-1 text-muted disabled:opacity-30">↑</button>
+                  <button aria-label="Move down" disabled={i === selected.length - 1} onClick={() => move(i, 1)} className="px-1 text-muted disabled:opacity-30">↓</button>
+                  <button aria-label="Remove" onClick={() => toggleQuestion(id)} className="px-1 text-danger">×</button>
                 </li>
               ))}
             </ol>
           )}
-          {errors.questionIds && <p className="mt-2 text-xs text-red-600">{errors.questionIds}</p>}
+          {errors.questionIds && <p className="mt-2 text-xs text-danger">{errors.questionIds}</p>}
         </Card>
 
-        {(errors.form || errors.detail) && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{errors.form || errors.detail}</p>}
+        {(errors.form || errors.detail) && <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{errors.form || errors.detail}</p>}
         <div className="flex gap-2">
           <Button variant="outline" onClick={leave}>Cancel</Button>
           <Button onClick={handleSave} loading={saving}>{exam ? "Save exam" : "Save as draft"}</Button>
         </div>
-        <p className="text-xs text-slate-500">Students see the exam only after you publish it from the exam list.</p>
+        <p className="text-xs text-muted">Students see the exam only after you publish it from the exam list.</p>
       </div>
 
       {/* ---- Right: question bank ---- */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-line bg-surface p-4">
           <div className="w-44">
             <Select label="Section" name="pickCategory" value={pick.category} placeholder="All sections"
               onChange={(e) => setPick((p) => ({ ...p, category: e.target.value }))}
@@ -222,16 +222,16 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
         </div>
 
         {!form.subject ? (
-          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-dashed border-line-strong bg-surface p-8 text-center text-sm text-muted">
             Choose a version, level and subject to see matching questions.
           </p>
         ) : (
           <LoadState loading={bank.loading} error={bank.error} onRetry={bank.reload}>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-muted">
               {shown.length} {VERSIONS.find((v) => v.value === form.version).short} {form.level.toUpperCase()} {form.subject} questions
             </p>
             {shown.length === 0 && (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+              <p className="rounded-xl border border-dashed border-line-strong bg-surface p-8 text-center text-sm text-muted">
                 No questions here. Add some in the question bank first.
               </p>
             )}
@@ -243,10 +243,10 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
                     {position >= 0 ? (
                       <>
                         <Badge color="green">Question {position + 1} in this exam</Badge>
-                        <button className="text-sm font-medium text-red-600 hover:underline" onClick={() => toggleQuestion(q.id)}>Remove</button>
+                        <button className="text-sm font-medium text-danger hover:underline" onClick={() => toggleQuestion(q.id)}>Remove</button>
                       </>
                     ) : (
-                      <button className="text-sm font-medium text-indigo-600 hover:underline" onClick={() => toggleQuestion(q.id)}>+ Add to exam</button>
+                      <button className="text-sm font-medium text-accent hover:underline" onClick={() => toggleQuestion(q.id)}>+ Add to exam</button>
                     )}
                   </QuestionCard>
                 );

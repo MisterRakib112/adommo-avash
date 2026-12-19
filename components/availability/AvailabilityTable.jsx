@@ -16,15 +16,15 @@ export default function AvailabilityTable({ request, teachers: allTeachers }) {
   return (
     <div className="space-y-3">
       {request.subject && (
-        <label className="flex items-center gap-2 text-sm text-slate-600">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <input type="checkbox" checked={onlySubject} onChange={(e) => setOnlySubject(e.target.checked)} />
           Only show {request.subjectName} teachers
         </label>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-slate-600">
+          <thead className="bg-surface-2 text-muted">
             <tr>
               <th className="px-4 py-3 font-medium">Teacher</th>
               {days.map((d) => <th key={d.key} className="px-4 py-3 font-medium">{d.label}</th>)}
@@ -35,10 +35,10 @@ export default function AvailabilityTable({ request, teachers: allTeachers }) {
             {teachers.map((t) => {
               const response = request.responses.find((r) => r.teacher === t.id);
               return (
-                <tr key={t.id} className="border-t border-slate-100 align-top">
+                <tr key={t.id} className="border-t border-line align-top">
                   <td className="px-4 py-3">
-                    <p className="font-medium text-slate-900">{t.name}</p>
-                    <p className="text-xs text-slate-500">{t.subjectNames.join(", ")}</p>
+                    <p className="font-medium text-ink">{t.name}</p>
+                    <p className="text-xs text-muted">{t.subjectNames.join(", ")}</p>
                     <div className="mt-1">
                       {!response && <Badge color="gray">No reply</Badge>}
                       {response?.status === "free" && <Badge color="green">Free</Badge>}
@@ -50,10 +50,10 @@ export default function AvailabilityTable({ request, teachers: allTeachers }) {
                       <DayCell response={response} day={d.key} />
                     </td>
                   ))}
-                  <td className="px-4 py-3 text-slate-600">
-                    {response?.note || <span className="text-slate-400">-</span>}
+                  <td className="px-4 py-3 text-muted">
+                    {response?.note || <span className="text-muted">-</span>}
                     {response && (
-                      <p className="mt-1 text-xs text-slate-400">Replied {formatDateTime(response.respondedAt)}</p>
+                      <p className="mt-1 text-xs text-muted">Replied {formatDateTime(response.respondedAt)}</p>
                     )}
                   </td>
                 </tr>
@@ -67,14 +67,14 @@ export default function AvailabilityTable({ request, teachers: allTeachers }) {
 }
 
 function DayCell({ response, day }) {
-  if (!response) return <span className="text-slate-400">Waiting...</span>;
-  if (response.status === "not_free") return <span className="text-red-600">Not free</span>;
+  if (!response) return <span className="text-muted">Waiting...</span>;
+  if (response.status === "not_free") return <span className="text-danger">Not free</span>;
   const slots = response.slots.filter((s) => s.day === day);
-  if (slots.length === 0) return <span className="text-slate-400">Not free</span>;
+  if (slots.length === 0) return <span className="text-muted">Not free</span>;
   return (
     <div className="space-y-1">
       {slots.map((s, i) => (
-        <span key={i} className="block w-fit rounded-md bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">
+        <span key={i} className="block w-fit rounded-md bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
           {formatSlot(s)}
         </span>
       ))}

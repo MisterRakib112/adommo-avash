@@ -11,7 +11,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
   const difficulty = getDifficulty(q);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4" lang={q.version}>
+    <div className="rounded-xl border border-line bg-surface p-4" lang={q.version}>
       {showMeta && (
         <div className="mb-3 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -20,7 +20,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
             <Badge color="gray">{sourceLabel(q)}</Badge>
             <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted">
             {q.subject} · {q.chapter} · by {q.createdByName || "Admin"}
             {q.attempts > 0 &&
               ` · answered by ${q.attempts} students, ${Math.round((q.correct / q.attempts) * 100)}% correct`}
@@ -28,7 +28,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
         </div>
       )}
 
-      <MathText text={q.text} className="block text-slate-900" />
+      <MathText text={q.text} className="block text-ink" />
 
       {q.type === "mcq" && (
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -36,7 +36,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
             <div
               key={o.id}
               className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
-                showAnswer && o.isCorrect ? "border-green-300 bg-green-50 text-green-800" : "border-slate-200"
+                showAnswer && o.isCorrect ? "border-success/40 bg-success/10 text-success" : "border-line"
               }`}
             >
               <span className="font-semibold">{o.id}.</span>
@@ -53,7 +53,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
             <li key={p.label} className="flex gap-2 text-sm">
               <span className="font-semibold">{p.label}.</span>
               <MathText text={p.text} className="flex-1" />
-              <span className="whitespace-nowrap text-xs text-slate-500">
+              <span className="whitespace-nowrap text-xs text-muted">
                 {CQ_PARTS.find((c) => c.label === p.label)?.name} · {p.marks}
               </span>
             </li>
@@ -62,13 +62,13 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
       )}
 
       {showAnswer && q.type === "mcq" && q.explanation && (
-        <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">
+        <p className="mt-3 rounded-lg bg-surface-2 px-3 py-2 text-sm text-muted">
           <span className="font-medium">Explanation: </span>
           <MathText text={q.explanation} />
         </p>
       )}
 
-      {children && <div className="mt-3 flex gap-3 border-t border-slate-100 pt-3">{children}</div>}
+      {children && <div className="mt-3 flex gap-3 border-t border-line pt-3">{children}</div>}
     </div>
   );
 }

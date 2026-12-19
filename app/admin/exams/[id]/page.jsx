@@ -16,7 +16,7 @@ export default function EditExamPage() {
       <h1 className="text-2xl font-bold">Edit exam</h1>
       <LoadState loading={exam.loading || subjects.loading} error={exam.error || subjects.error} onRetry={exam.reload}>
         {exam.data?.status === "published" ? (
-          <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+          <p className="rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm text-warning">
             This exam is published, so it cannot be changed. <Link href="/admin/exams" className="font-semibold underline">Back to exams</Link>
           </p>
         ) : (

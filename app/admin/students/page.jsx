@@ -11,7 +11,7 @@ export default function StudentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Students</h1>
-        <p className="text-sm text-slate-500">Add students, move them between batches and reset passwords. Deactivated students cannot log in, but their results are kept.</p>
+        <p className="text-sm text-muted">Add students, move them between batches and reset passwords. Deactivated students cannot log in, but their results are kept.</p>
       </div>
       <CrudSection
         title="Students"
@@ -25,7 +25,7 @@ export default function StudentsPage() {
           { key: "name", header: "Name" },
           { key: "phone", header: "Phone" },
           { key: "batchName", header: "Batch" },
-          { key: "guardianPhone", header: "Guardian", render: (s) => s.guardianPhone || <span className="text-slate-400">-</span> },
+          { key: "guardianPhone", header: "Guardian", render: (s) => s.guardianPhone || <span className="text-muted">-</span> },
           { key: "dateJoined", header: "Joined", render: (s) => new Date(s.dateJoined).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) },
         ]}
         fields={[

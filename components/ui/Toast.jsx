@@ -4,9 +4,9 @@ import { createContext, useCallback, useContext, useState } from "react";
 const ToastContext = createContext(null);
 
 const colors = {
-  success: "bg-green-600",
-  error: "bg-red-600",
-  info: "bg-slate-800",
+  success: "bg-success text-white",
+  error: "bg-danger text-white",
+  info: "bg-ink text-surface",
 };
 
 export function ToastProvider({ children }) {
@@ -15,15 +15,21 @@ export function ToastProvider({ children }) {
   const toast = useCallback((message, type = "info") => {
     const id = Date.now() + Math.random();
     setToasts((t) => [...t, { id, message, type }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3000);
+    setTimeout(() => setToasts((t) => t.map((x) => (x.id === id ? { ...x, leaving: true } : x))), 3000);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3140);
   }, []);
 
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 space-y-2">
+      <div role="status" aria-live="polite" className="fixed bottom-4 right-4 left-4 z-50 flex flex-col items-end gap-2 sm:left-auto">
         {toasts.map((t) => (
-          <div key={t.id} className={`rounded-lg px-4 py-3 text-sm text-white shadow-lg ${colors[t.type]}`}>
+          <div
+            key={t.id}
+            className={`rounded-xl px-4 py-3 text-sm font-medium shadow-card transition-[opacity,translate] duration-200 ease-out starting:opacity-0 motion-safe:starting:translate-y-2 ${
+              t.leaving ? "opacity-0 duration-[140ms]" : ""
+            } ${colors[t.type]}`}
+          >
             {t.message}
           </div>
         ))}

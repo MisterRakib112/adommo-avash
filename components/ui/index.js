@@ -1,4 +1,4 @@
-export { default as Button } from "./Button";
+export { default as Button, buttonClass } from "./Button";
 export { default as Input } from "./Input";
 export { default as Select } from "./Select";
 export { default as Textarea } from "./Textarea";
@@ -9,3 +9,6 @@ export { default as Tabs } from "./Tabs";
 export { default as Table } from "./Table";
 export { default as Spinner } from "./Spinner";
 export { ToastProvider, useToast } from "./Toast";
+export { default as Chip } from "./Chip";
+export { default as Container } from "./Container";
+export { default as Section } from "./Section";

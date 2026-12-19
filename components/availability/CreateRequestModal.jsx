@@ -52,7 +52,7 @@ export default function CreateRequestModal({ open, onClose, onCreate, subjects }
           value={title} onChange={(e) => setTitle(e.target.value)} error={errors.title} />
 
         <div className="space-y-1">
-          <p className="text-sm font-medium text-slate-700">Which days?</p>
+          <p className="text-sm font-medium text-ink">Which days?</p>
           <div className="flex flex-wrap gap-2">
             {DAYS.map((d) => (
               <button
@@ -60,27 +60,27 @@ export default function CreateRequestModal({ open, onClose, onCreate, subjects }
                 type="button"
                 onClick={() => toggleDay(d.key)}
                 aria-pressed={days.includes(d.key)}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
-                  days.includes(d.key) ? "bg-indigo-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-300 hover:bg-slate-100"
+                className={`rounded-full px-3 py-1.5 text-sm font-medium press ${
+                  days.includes(d.key) ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"
                 }`}
               >
                 {d.short}
               </button>
             ))}
           </div>
-          {errors.days && <p className="text-xs text-red-600">{errors.days}</p>}
+          {errors.days && <p className="text-xs text-danger">{errors.days}</p>}
         </div>
 
         <Select label="Subject needed (optional)" name="subject" value={subject}
           onChange={(e) => setSubject(e.target.value)} placeholder="Any subject"
           options={subjects.map((s) => ({ value: String(s.id), label: s.name }))} />
-        {errors.form && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{errors.form}</p>}
+        {errors.form && <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{errors.form}</p>}
 
         <div className="space-y-1">
-          <label htmlFor="note" className="block text-sm font-medium text-slate-700">Note (optional)</label>
+          <label htmlFor="note" className="block text-sm font-medium text-ink">Note (optional)</label>
           <textarea id="note" rows={3} value={note} onChange={(e) => setNote(e.target.value)}
             placeholder="Why do you need a teacher?"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+            className="w-full rounded-lg border border-line-strong px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent" />
         </div>
       </div>
     </Modal>

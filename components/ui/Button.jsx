@@ -1,16 +1,27 @@
 import Spinner from "./Spinner";
 
 const variants = {
-  primary: "bg-indigo-600 text-white hover:bg-indigo-700",
-  secondary: "bg-slate-100 text-slate-800 hover:bg-slate-200",
-  outline: "border border-slate-300 text-slate-700 hover:bg-slate-50",
-  danger: "bg-red-600 text-white hover:bg-red-700",
+  primary: "[background:var(--primary-fill)] text-white shadow-(--primary-shadow)",
+  secondary: "bg-surface-2 text-ink",
+  outline: "border border-line-strong text-ink",
+  ghost: "text-ink",
+  danger: "bg-red-700 text-white",
 };
 const sizes = {
-  sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-2 text-sm",
-  lg: "px-6 py-3 text-base",
+  sm: "h-9 px-3 text-sm",
+  md: "h-11 px-4 text-sm",
+  lg: "h-13 px-6 text-base",
 };
+
+// Shared with links that should look like buttons: <Link className={buttonClass("primary")}>
+// The ::before layer is the hover tint (opacity only), so colours never animate.
+export function buttonClass(variant = "primary", size = "md", className = "") {
+  return `press relative isolate inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold
+    disabled:cursor-not-allowed disabled:opacity-50
+    before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-current
+    before:opacity-0 before:transition-opacity before:duration-(--dur-fast) enabled:hover:before:opacity-10 [a&]:hover:before:opacity-10
+    ${variants[variant]} ${sizes[size]} ${className}`;
+}
 
 export default function Button({
   variant = "primary",
@@ -24,9 +35,8 @@ export default function Button({
     <button
       {...props}
       disabled={loading || props.disabled}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition
-        disabled:cursor-not-allowed disabled:opacity-50
-        ${variants[variant]} ${sizes[size]} ${className}`}
+      aria-busy={loading || undefined}
+      className={buttonClass(variant, size, className)}
     >
       {loading && <Spinner size={16} />}
       {children}

@@ -1,20 +1,337 @@
 @import "tailwindcss";
 
+/* =========================================================
+   Brand colours, from design/eduhero.html :root
+   ========================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-bg: #0a0620;
+  --brand-bg2: #140b36;
+  --brand-violet: #a855f7;
+  --brand-purple: #7c3aed;
+  --brand-pink: #ec4899;
+  --brand-cyan: #22d3ee;
+  --brand-amber: #fbbf24;
+  --brand-green: #34d399;
+
+  /* Motion. lib/motion.ts holds the same values for Motion (JS). Keep both in step. */
+  --dur-press: 140ms;   /* :active feedback */
+  --dur-fast: 180ms;    /* hover, chips, tooltips, all dashboard feedback */
+  --dur-base: 240ms;    /* dropdowns, page transitions; dashboard ceiling */
+  --dur-slow: 400ms;    /* modals, drawers (landing only) */
+  --dur-reveal: 600ms;  /* section reveals (landing only) */
+}
+
+/* ---------- Semantic tokens: light is the default (dashboard) ---------- */
+:root,
+[data-theme="light"] {
+  --canvas: #f7f5ff;
+  --surface: #ffffff;
+  --surface-2: #f1eefb;
+  --ink: #1a1033;
+  --muted: #5b5478;
+  --line: #e4def5;
+  --line-strong: #8a82a8;   /* input borders: 3:1 against surface */
+  --accent: #7c3aed;
+  --accent-ink: #ffffff;    /* text on accent fills */
+  --success: #047857;
+  --danger: #b91c1c;
+  --warning: #92400e;
+  --info: #6d28d9;
+  --card-shadow: 0 1px 2px rgb(26 16 51 / 0.06), 0 8px 24px rgb(26 16 51 / 0.06);
+  --primary-fill: var(--brand-purple);
+  --primary-shadow: 0 1px 2px rgb(76 29 149 / 0.25);
+  color-scheme: light;
+}
+
+/* ---------- Dark (public site): set data-theme="dark" on a wrapper ---------- */
+[data-theme="dark"] {
+  --canvas: var(--brand-bg);
+  --surface: var(--brand-bg2);
+  --surface-2: #1d1247;
+  --ink: #f5f3ff;
+  --muted: #b9b3d6;
+  --line: rgb(168 85 247 / 0.28);
+  --line-strong: rgb(196 181 253 / 0.5);
+  --accent: var(--brand-violet);
+  --accent-ink: #ffffff;
+  --success: var(--brand-green);
+  --danger: #f87171;
+  --warning: var(--brand-amber);
+  --info: var(--brand-cyan);
+  --card-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+  /* ends on pink-600, not the brand pink: white text needs 4.5:1 */
+  --primary-fill: linear-gradient(135deg, var(--brand-purple), #db2777);
+  --primary-shadow: 0 10px 30px rgb(168 85 247 / 0.45);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-violet: var(--brand-violet);
+  --color-purple: var(--brand-purple);
+  --color-pink: var(--brand-pink);
+  --color-cyan: var(--brand-cyan);
+  --color-amber: var(--brand-amber);
+  --color-green: var(--brand-green);
+
+  /* Sora has no Bangla letters, so the browser falls through to Hind Siliguri for them */
+  --font-sans: var(--font-sora), var(--font-hind), system-ui, sans-serif;
+  --font-bangla: var(--font-hind), var(--font-sora), sans-serif;
+
+  --shadow-card: var(--card-shadow);
+  --shadow-glow: 0 10px 30px rgb(168 85 247 / 0.45);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  /* Arial has no Bangla letters, so the browser uses the Bangla font for those */
-  font-family: Arial, Helvetica, var(--font-bangla), sans-serif;
+@theme {
+  /* Type scale additions (the rest is Tailwind's default 12/14/16/18/20/24/30/36/48) */
+  --text-display: clamp(2.5rem, 5.4vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.875rem, 3.6vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+
+  /* Easing. These replace Tailwind's weak defaults, so ease-out / ease-in-out use them. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+
+/* Press feedback for anything pressable. Cards soften it with [--press-scale:0.985]. */
+@utility press {
+  transition:
+    scale var(--dur-press) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: var(--press-scale, 0.97);
+    }
+  }
+}
+
+/* Hover lift, mouse devices only. Pair with `press`, which carries the transition. */
+@utility lift {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled) {
+      translate: 0 -2px;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Public site ---------- */
+/* Dark page colour reaches the overscroll area too */
+body:has([data-public]) {
+  background: var(--brand-bg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-public]) {
+    scroll-behavior: smooth; /* native anchor jumps only; scroll speed is untouched */
+  }
+}
+
+/* Navbar: the blur layer fades in over the first 64px of scroll, the progress bar tracks the page.
+   Scroll-driven CSS runs on the compositor. Without support: solid navbar, no bar. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .nav-backdrop {
+    animation: nav-fade linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 64px;
+  }
+  .scroll-progress {
+    display: block;
+    transform-origin: 0 50%;
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes nav-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes progress-grow {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+/* ---------- Hero ---------- */
+.hero-bg {
+  background:
+    radial-gradient(900px 620px at 76% 42%, rgb(124 58 237 / 0.38), transparent 62%),
+    radial-gradient(700px 480px at 8% 92%, rgb(34 211 238 / 0.13), transparent 60%),
+    radial-gradient(500px 360px at 40% 0%, rgb(236 72 153 / 0.12), transparent 70%),
+    linear-gradient(180deg, #0a0620 0%, #0e0829 55%, #0a0620 100%);
+}
+
+/* Perspective grid floor. The grid moves with translate on a child (compositor), not background-position. */
+.hero-grid {
+  position: absolute;
+  inset: auto -20% -8% -20%;
+  height: 46%;
+  z-index: -1;
+  overflow: hidden;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 35%, transparent 100%);
+}
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: -64px 0 0;
+  background-image:
+    linear-gradient(rgb(168 85 247 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(168 85 247 / 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-move 6s linear infinite;
+}
+@keyframes grid-move {
+  to { translate: 0 64px; }
+}
+
+/* Entrance: CSS, not JS, so it starts at first paint (before hydration) and never delays LCP */
+.rise-in {
+  animation: rise-in var(--dur-reveal) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 60ms);
+}
+@keyframes rise-in {
+  from { opacity: 0; translate: 0 12px; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--brand-cyan), var(--brand-violet) 55%, var(--brand-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.85em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid::before { animation: none; }
+  .rise-in { animation-name: fade-in; }
+  .caret { animation: none; }
+}
+
+/* ── Live class marker: a dot with a soft ring that grows and fades (transform + opacity) ── */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    animation: live-ring 2s var(--ease-out) infinite;
+  }
+}
+@keyframes live-ring {
+  from { transform: scale(1); opacity: 0.6; }
+  70%, to { transform: scale(2.8); opacity: 0; }
+}
+
+/* ── Page transitions (React <ViewTransition>, see components/landing/PageTransition.jsx) ──
+   The old page leaves fast; the new one fades in and rises 12px once it has gone.
+   The navbar is pinned so it reads as the fixed point while the content changes. */
+::view-transition {
+  pointer-events: none; /* clicks reach the live page during the transition */
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.page-out) {
+  animation: page-out 170ms var(--ease-out) both;
+}
+::view-transition-new(.page-in) {
+  animation: page-in var(--dur-base) var(--ease-out) 90ms both;
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; translate: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.page-in) {
+    animation-name: fade-in; /* opacity only, no rise */
+  }
+}
+
+/* Hero stage recedes while you scroll past it: from its centre at the viewport centre until it
+   has left the top. CSS scroll-driven, so it runs off the main thread (the 3D scene is on it).
+   Browsers without view timelines simply keep it still. Reduced motion: fade only. */
+@supports (animation-timeline: view()) {
+  .hero-recede {
+    animation: hero-recede linear both;
+    animation-timeline: view();
+    animation-range: cover 50% cover 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-recede { animation-name: hero-recede-fade; }
+  }
+}
+@keyframes hero-recede {
+  to { scale: 0.85; opacity: 0.6; }
+}
+@keyframes hero-recede-fade {
+  to { opacity: 0.6; }
+}
+/* Grid floor stops moving while the hero is off screen (HeroStage sets data-offscreen) */
+.hero-bg[data-offscreen] .hero-grid::before {
+  animation-play-state: paused;
 }

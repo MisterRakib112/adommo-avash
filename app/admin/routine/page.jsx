@@ -68,7 +68,7 @@ export default function RoutineBuilderPage() {
         <div>
           <h1 className="text-2xl font-bold">Routine builder</h1>
           {status.data && (
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
               {status.data.hasChanges ? <Badge color="yellow">Unpublished changes</Badge> : <Badge color="green">Published</Badge>}
               {status.data.publishedAt ? `Last published ${formatDateTime(status.data.publishedAt)}` : "Never published"}
               {` · ${status.data.sessionCount} classes`}
@@ -98,22 +98,22 @@ export default function RoutineBuilderPage() {
           {DAYS.map((d) => {
             const dayList = visible.filter((s) => s.day === d.key).sort(byStartTime);
             return (
-              <div key={d.key} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div key={d.key} className="rounded-xl border border-line bg-surface-2 p-3">
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-sm font-semibold text-slate-700">
-                    {d.label} <span className="font-normal text-slate-400">({dayList.length})</span>
+                  <p className="text-sm font-semibold text-ink">
+                    {d.label} <span className="font-normal text-muted">({dayList.length})</span>
                   </p>
-                  <button className="text-sm font-medium text-indigo-600 hover:underline"
+                  <button className="text-sm font-medium text-accent hover:underline"
                     onClick={() => setForm({ initial: { day: d.key, batch: batchFilter ? Number(batchFilter) : "" } })}>
                     + Add
                   </button>
                 </div>
                 <div className="space-y-2">
-                  {dayList.length === 0 && <p className="text-xs text-slate-400">No classes</p>}
+                  {dayList.length === 0 && <p className="text-xs text-muted">No classes</p>}
                   {dayList.map((s) => (
                     <SessionCard key={s.id} session={s} viewer="admin" compact clash={findClashes(s, list).length > 0}>
-                      <button className="text-xs font-medium text-indigo-600 hover:underline" onClick={() => setForm({ initial: s })}>Edit</button>
-                      <button className="text-xs font-medium text-red-600 hover:underline" onClick={() => setToDelete(s)}>Delete</button>
+                      <button className="text-xs font-medium text-accent hover:underline" onClick={() => setForm({ initial: s })}>Edit</button>
+                      <button className="text-xs font-medium text-danger hover:underline" onClick={() => setToDelete(s)}>Delete</button>
                     </SessionCard>
                   ))}
                 </div>
@@ -137,7 +137,7 @@ export default function RoutineBuilderPage() {
           }, "Class removed")}>Delete</Button>
         </>}>
         {toDelete && (
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-muted">
             {toDelete.subjectName} for {toDelete.batchName} on {DAYS.find((d) => d.key === toDelete.day).label},{" "}
             {formatTime(toDelete.startTime)} - {formatTime(toDelete.endTime)}. The change stays a draft until you publish.
           </p>
@@ -153,7 +153,7 @@ export default function RoutineBuilderPage() {
             return res;
           }, (res) => `Routine published. ${res.notified} teachers and students notified.`)}>Publish</Button>
         </>}>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-muted">
           Teachers and students will see the new routine and get a notification. This routine has {list.length} classes.
         </p>
       </Modal>

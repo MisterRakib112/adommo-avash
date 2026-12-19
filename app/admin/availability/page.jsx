@@ -52,7 +52,7 @@ export default function AdminAvailabilityPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Teacher availability</h1>
-          <p className="text-sm text-slate-500">Ask all teachers at once and see who is free. Replies appear automatically.</p>
+          <p className="text-sm text-muted">Ask all teachers at once and see who is free. Replies appear automatically.</p>
         </div>
         <Button onClick={() => setShowForm(true)}>+ New request</Button>
       </div>
@@ -61,17 +61,17 @@ export default function AdminAvailabilityPage() {
         <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
           {/* Request list */}
           <div className="space-y-2">
-            {list.length === 0 && <p className="text-sm text-slate-500">No requests yet.</p>}
+            {list.length === 0 && <p className="text-sm text-muted">No requests yet.</p>}
             {list.map((r) => (
               <button key={r.id} onClick={() => setSelectedId(r.id)}
-                className={`w-full rounded-xl border p-3 text-left transition ${
-                  selected?.id === r.id ? "border-indigo-400 bg-indigo-50" : "border-slate-200 bg-white hover:bg-slate-50"
+                className={`w-full rounded-xl border p-3 text-left press [--press-scale:0.985] ${
+                  selected?.id === r.id ? "border-accent/60 bg-accent/10" : "border-line bg-surface hover:bg-surface-2"
                 }`}>
                 <div className="flex items-start justify-between gap-2">
-                  <p className="text-sm font-semibold text-slate-900">{r.title}</p>
+                  <p className="text-sm font-semibold text-ink">{r.title}</p>
                   <Badge color={r.status === "open" ? "blue" : "gray"}>{r.status === "open" ? "Open" : "Closed"}</Badge>
                 </div>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-muted">
                   {r.responses.length}/{teacherCount} replied · {r.responses.filter((x) => x.status === "free").length} free
                 </p>
               </button>
@@ -84,13 +84,13 @@ export default function AdminAvailabilityPage() {
               action={selected.status === "open" && (
                 <Button size="sm" variant="outline" onClick={() => handleClose(selected.id)}>Close request</Button>
               )}>
-              <div className="mb-4 space-y-1 text-sm text-slate-600">
+              <div className="mb-4 space-y-1 text-sm text-muted">
                 <p>
                   Days: {DAYS.filter((d) => selected.days.includes(d.key)).map((d) => d.label).join(", ")}
                   {selected.subjectName && ` · Subject: ${selected.subjectName}`}
                 </p>
                 {selected.note && <p>Note: {selected.note}</p>}
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-muted">
                   Sent {formatDateTime(selected.createdAt)} · {selected.responses.length} of {teacherCount} teachers replied
                 </p>
               </div>

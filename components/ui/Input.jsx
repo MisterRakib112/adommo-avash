@@ -1,29 +1,46 @@
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 
-const base =
-  "w-full rounded-lg border px-3 py-2 text-sm outline-none transition focus:ring-2 focus:ring-indigo-500";
+// Shared by Input, Select and Textarea. 16px text on phones stops iOS zooming into the field.
+export function fieldClass(error, className = "") {
+  return `w-full rounded-xl border bg-surface px-3.5 text-base text-ink outline-none placeholder:text-muted sm:text-sm
+    focus:border-accent focus:ring-3 focus:ring-accent/25
+    ${error ? "border-danger" : "border-line-strong"} ${className}`;
+}
 
-const Input = forwardRef(function Input(
-  { label, error, hint, id, className = "", ...props },
-  ref
-) {
-  const inputId = id || props.name;
+// Label, hint and error with the ids screen readers need
+export function Field({ id, label, hint, error, children }) {
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-sm font-medium text-slate-700">
+        <label htmlFor={id} className="block text-sm font-medium text-ink">
           {label}
         </label>
       )}
+      {children}
+      {hint && !error && <p id={`${id}-hint`} className="text-xs text-muted">{hint}</p>}
+      {error && <p id={`${id}-error`} className="text-xs font-medium text-danger">{error}</p>}
+    </div>
+  );
+}
+
+export function describedBy(id, hint, error) {
+  return error ? `${id}-error` : hint ? `${id}-hint` : undefined;
+}
+
+const Input = forwardRef(function Input({ label, error, hint, id, className = "", ...props }, ref) {
+  const autoId = useId(); // name-based ids collided with the same form kept hidden on another route
+  const inputId = id || autoId;
+  return (
+    <Field id={inputId} label={label} hint={hint} error={error}>
       <input
         ref={ref}
         id={inputId}
-        className={`${base} ${error ? "border-red-500" : "border-slate-300"} ${className}`}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(inputId, hint, error)}
+        className={fieldClass(error, `h-11 ${className}`)}
         {...props}
       />
-      {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
-      {error && <p className="text-xs text-red-600">{error}</p>}
-    </div>
+    </Field>
   );
 });
 

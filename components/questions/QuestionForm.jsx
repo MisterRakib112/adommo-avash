@@ -131,9 +131,9 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
 
         {/* Everything inside this box can receive symbols */}
         <div className="space-y-4" onFocus={rememberField}>
-        <div className="sticky -top-6 z-10 space-y-1 bg-white pb-1 pt-2">
+        <div className="sticky -top-6 z-10 space-y-1 bg-surface pb-1 pt-2">
           <SymbolToolbar onInsert={handleInsert} />
-          <p className={`text-xs ${symbolHint ? "text-red-600" : "text-slate-500"}`}>
+          <p className={`text-xs ${symbolHint ? "text-danger" : "text-muted"}`}>
             {symbolHint || "Click in a field, then click a symbol. Advanced math can also be typed between $ signs, e.g. $\\frac{1}{2}$."}
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
           onChange={(e) => set("text", e.target.value)} error={errors.text} lang={q.version} />
 
         <div className="space-y-2">
-          <p className="text-sm font-medium text-slate-700">Options (select the correct one)</p>
+          <p className="text-sm font-medium text-ink">Options (select the correct one)</p>
           {q.options.map((o, i) => (
             <div key={o.id} className="flex items-center gap-2">
               <input type="radio" name="correct" checked={o.isCorrect} onChange={() => setCorrect(i)}
@@ -150,30 +150,30 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
               <span className="w-4 text-sm font-semibold">{o.id}.</span>
               <input value={o.text} onChange={(e) => setOption(i, e.target.value)} aria-label={`Option ${o.id}`}
                 data-field={`option-${i}`} lang={q.version}
-                className={`flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                  o.isCorrect ? "border-green-400" : "border-slate-300"
+                className={`flex-1 rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent ${
+                  o.isCorrect ? "border-success/60" : "border-line-strong"
                 }`} />
             </div>
           ))}
-          {errors.options && <p className="text-xs text-red-600">{errors.options}</p>}
+          {errors.options && <p className="text-xs text-danger">{errors.options}</p>}
         </div>
 
         <Textarea label="Explanation (optional, shown after the exam)" name="explanation" data-field="explanation" rows={2}
           value={q.explanation} onChange={(e) => set("explanation", e.target.value)} lang={q.version} />
         </div>
 
-        <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+        <p className="rounded-lg bg-surface-2 px-3 py-2 text-xs text-muted">
           Difficulty is not chosen here. After at least {MIN_ATTEMPTS} students answer this question in exams,
           the site sets it to Easy, Medium or Hard from the percentage of correct answers.
         </p>
 
         {serverError && (
-          <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{serverError.message}</p>
+          <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{serverError.message}</p>
         )}
 
         {q.text.trim() && (
           <div>
-            <p className="mb-1 text-sm font-medium text-slate-700">Preview</p>
+            <p className="mb-1 text-sm font-medium text-ink">Preview</p>
             <QuestionCard question={q} showMeta={false} />
           </div>
         )}
