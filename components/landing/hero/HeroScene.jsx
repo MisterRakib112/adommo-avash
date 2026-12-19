@@ -8,6 +8,8 @@ import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 
+const SPIN = (Math.PI * 2) / 45; // idle auto-rotation: one turn in 45 s
+const TILT = THREE.MathUtils.degToRad(15); // most the scene turns towards the cursor
 const PLANET_COLORS = ["#22d3ee", "#a855f7", "#ec4899"];
 const FORMULAS = [
   ["E = mc²", -5.3, 3.3, -2.2, "#c4b5fd"], ["π", -2.4, 4.1, -3.5, "#67e8f9"], ["H₂O", 5.9, 0.7, -3.2, "#f9a8d4"],
@@ -20,8 +22,7 @@ const FORMULAS = [
  * accent:  hex colour of the active role (platform, rings, light tween towards it)
  * modules: [{ title, text }], one orbiting planet each
  * active:  false stops the render loop (hero off screen)
- * reducedMotion: nothing moves by itself. The cursor still tilts the scene, planets still react,
- *          and dragging still rotates, but it stops on release
+ * reducedMotion: nothing moves by itself and drags have no inertia. Cursor tilt, drag and planets still work
  * tipRef / stageRef: DOM tooltip shown over a hovered planet
  */
 export default function HeroScene({ accent, modules, active, reducedMotion, tipRef, stageRef, onReady }) {
@@ -87,56 +88,51 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     camera.updateProjectionMatrix();
   }, [camera, size]);
 
-  // Drag to rotate (with inertia) + page-level pointer parallax
-  const input = useRef({ px: 0, py: 0, dragging: false, lastX: 0, rot: 0, vel: 0, tilt: 0 });
+  // Idle: the scene turns slowly. A mouse over it stops the turn and tilts it instead; dragging rotates it.
+  // px/py: cursor from the canvas centre (-1..1). rot: drag + auto-rotation. spin: 0..1 share of SPIN.
+  const input = useRef({ px: 0, py: 0, over: false, dragging: false, lastX: 0, rot: 0, vel: 0, tilt: 0, spin: 0, resumeAt: 0 });
   useEffect(() => {
     const s = input.current;
     const el = gl.domElement;
+    const resumeIn = (ms) => (s.resumeAt = Math.max(s.resumeAt, performance.now() + ms));
+    const enter = (e) => {
+      if (e.pointerType === "mouse") s.over = true;
+    };
+    const leave = (e) => {
+      if (e.pointerType !== "mouse") return;
+      s.over = false;
+      s.px = s.py = 0;
+      resumeIn(600);
+    };
     const move = (e) => {
-      if (!reducedMotion) {
-        s.px = (e.clientX / innerWidth) * 2 - 1;
-        s.py = (e.clientY / innerHeight) * 2 - 1;
-      } else if (e.target === el && !s.dragging && e.pointerType !== "touch") {
-        // Measured from the scene's own centre, and only while the cursor is over it
+      if (s.dragging) {
+        s.vel = (e.clientX - s.lastX) * 0.006;
+        s.rot += s.vel;
+        s.lastX = e.clientX;
+      } else if (e.pointerType === "mouse") {
         const box = el.getBoundingClientRect();
-        s.px = ((e.clientX - box.left) / box.width) * 2 - 1;
-        s.py = ((e.clientY - box.top) / box.height) * 2 - 1;
+        s.px = THREE.MathUtils.clamp(((e.clientX - box.left) / box.width) * 2 - 1, -1, 1);
+        s.py = THREE.MathUtils.clamp(((e.clientY - box.top) / box.height) * 2 - 1, -1, 1);
       }
-      if (!s.dragging) return;
-      s.vel = (e.clientX - s.lastX) * 0.006;
-      s.rot += s.vel;
-      s.lastX = e.clientX;
     };
     const down = (e) => {
       s.dragging = true;
+      s.vel = 0; // grabbing it stops any leftover slide
       s.lastX = e.clientX;
+      el.setPointerCapture(e.pointerId); // keep the drag when the pointer leaves the canvas
       el.style.cursor = "grabbing";
     };
-    const up = () => {
+    const up = (e) => {
       s.dragging = false;
       el.style.cursor = "";
+      resumeIn(e.pointerType === "mouse" ? 1500 : 2000);
     };
-    const leave = () => {
-      if (reducedMotion) s.px = s.py = 0; // ease back to centre
-    };
-    addEventListener("pointermove", move, { passive: true });
-    el.addEventListener("pointerleave", leave);
-    el.addEventListener("pointerdown", down);
-    addEventListener("pointerup", up);
-    addEventListener("pointercancel", up);
+    const listeners = { pointerenter: enter, pointerleave: leave, pointermove: move, pointerdown: down, pointerup: up, pointercancel: up };
+    for (const type in listeners) el.addEventListener(type, listeners[type]);
     return () => {
-      removeEventListener("pointermove", move);
-      el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("pointerdown", down);
-      removeEventListener("pointerup", up);
-      removeEventListener("pointercancel", up);
+      for (const type in listeners) el.removeEventListener(type, listeners[type]);
     };
-  }, [gl, reducedMotion]);
-
-  // Setting changed while the scene is open: carry on from the angle on screen, with no leftover spin
-  useEffect(() => {
-    Object.assign(input.current, { rot: root.current.rotation.y, vel: 0, tilt: 0, px: 0, py: 0 });
-  }, [reducedMotion]);
+  }, [gl]);
 
   // Planet labels redraw when the role colour changes
   useEffect(() => {
@@ -185,19 +181,16 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     particles.current.rotation.y += dt * 0.015;
     platformRing.current.scale.setScalar(1 + Math.sin(time * 2) * 0.03);
 
+    // Auto-rotation eases out in 0.4 s and back in over 0.8 s, always from the current angle
+    const idle = !s.over && !s.dragging && performance.now() >= s.resumeAt;
+    s.spin = THREE.MathUtils.clamp(idle ? 1 : 0, s.spin - dt / 0.4, s.spin + dt / 0.8);
+    s.vel *= 0.94; // also while held still, so a paused drag does not slide on release
+    if (reducedMotion) s.vel = s.spin = 0;
+    if (!s.dragging) s.rot += s.vel + s.spin * SPIN * dt;
+    s.tilt += (s.px * TILT - s.tilt) * 0.06;
+
     const r = root.current;
-    if (reducedMotion) {
-      // Drag is 1:1 and stops on release; only the cursor tilt eases
-      s.tilt += (s.px * 0.28 - s.tilt) * 0.06;
-      r.rotation.y = s.rot + s.tilt;
-    } else {
-      // Drag inertia + parallax
-      if (!s.dragging) {
-        s.vel *= 0.94;
-        s.rot += s.vel;
-      }
-      r.rotation.y += (s.px * 0.28 + s.rot - r.rotation.y) * 0.06;
-    }
+    r.rotation.y = s.rot + s.tilt;
     r.rotation.x += (s.py * 0.1 - r.rotation.x) * 0.06;
     camera.position.x += (s.px * 0.6 - camera.position.x) * 0.04;
     camera.position.y += (1.4 - s.py * 0.4 - camera.position.y) * 0.04;
@@ -210,7 +203,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
       const c = gl.domElement.getBoundingClientRect();
       const st = stageRef.current.getBoundingClientRect();
       const edge = tip.offsetWidth / 2 + 8; // keep the whole label on screen
-      const x = Math.max(edge, Math.min(innerWidth - edge, ((tmp.x + 1) / 2) * c.width + c.left));
+      const x = Math.max(edge, Math.min(document.documentElement.clientWidth - edge, ((tmp.x + 1) / 2) * c.width + c.left));
       tip.style.translate = `${x - st.left}px ${((1 - tmp.y) / 2) * c.height + c.top - st.top}px`;
     }
 
