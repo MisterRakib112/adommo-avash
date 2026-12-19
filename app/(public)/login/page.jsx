@@ -4,12 +4,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Button, Input, Card, useToast } from "@/components/ui";
-import { DASHBOARD_PATH, DEMO_ACCOUNTS } from "@/lib/mockData";
+import { DASHBOARD_PATH } from "@/lib/mockData";
 import AuthShell, { authLink, formError } from "@/components/landing/AuthShell";
 import PageTransition from "@/components/landing/PageTransition";
 
 const PHONE_REGEX = /^01[3-9]\d{8}$/; // Bangladesh mobile number
 
+// The demo accounts created by `python manage.py seed_demo`. Keep them in this file:
+// exported from a shared module, they would ship in production bundles.
+const DEMO_ACCOUNTS = [
+  { label: "Admin", phone: "01700000001", password: "admin123" },
+  { label: "Teacher", phone: "01700000002", password: "teacher123" },
+  { label: "Student", phone: "01700000003", password: "student123" },
+];
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
@@ -90,29 +97,32 @@ export default function LoginPage() {
           </p>
         </Card>
 
-        <Card title="Demo accounts (testing only)" className="bg-surface/60 p-6 sm:p-8">
-          <div className="flex flex-wrap gap-2">
-            {DEMO_ACCOUNTS.map((a) => (
-              <Button
-                key={a.label}
-                type="button"
-                size="sm"
-                variant="secondary"
-                onClick={() => {
-                  setPhone(a.phone);
-                  setPassword(a.password);
-                  setErrors({});
-                }}
-              >
-                Fill {a.label}
-              </Button>
-            ))}
-          </div>
-          <p className="mt-3 text-xs leading-relaxed text-muted">
-            More teachers: 01700000004 (Ms. Nusrat), 01700000005 (Mr. Hasan), 01700000006 (Ms. Farzana),
-            password teacher123. SSC students: 01700000007, 01700000008 (Bangla), 01700000009 (English), password student123.
-          </p>
-        </Card>
+        {/* Local development only: production builds drop this block, passwords included */}
+        {process.env.NODE_ENV === "development" && (
+          <Card title="Demo accounts (testing only)" className="bg-surface/60 p-6 sm:p-8">
+            <div className="flex flex-wrap gap-2">
+              {DEMO_ACCOUNTS.map((a) => (
+                <Button
+                  key={a.label}
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setPhone(a.phone);
+                    setPassword(a.password);
+                    setErrors({});
+                  }}
+                >
+                  Fill {a.label}
+                </Button>
+              ))}
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-muted">
+              More teachers: 01700000004 (Ms. Nusrat), 01700000005 (Mr. Hasan), 01700000006 (Ms. Farzana),
+              password teacher123. SSC students: 01700000007, 01700000008 (Bangla), 01700000009 (English), password student123.
+            </p>
+          </Card>
+        )}
         </div>
       </AuthShell>
     </PageTransition>
