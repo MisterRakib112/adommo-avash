@@ -1,32 +1,43 @@
 "use client";
-import { Component, useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { Button } from "@/components/ui";
 
 // Pixel size of public/hero-poster.webp (captured from the live scene)
 const POSTER = { width: 664, height: 716 };
 
-// three + R3F live in their own chunk, fetched only on this page and only when canRun3D() says yes
+// three + R3F live in their own chunk, fetched only on this page and only when check3D() allows it
+// or the visitor asks for it
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
-// Poster only for reduced motion, Save-Data, weak CPUs/RAM, or no WebGL. `?3d` in the URL skips the checks (testing).
-function canRun3D() {
-  if (new URLSearchParams(location.search).has("3d")) return true;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (navigator.connection?.saveData) return false;
-  if ((navigator.hardwareConcurrency ?? 8) < 4) return false;
-  if ((navigator.deviceMemory ?? 8) < 4) return false;
+// "auto": load the 3D by itself. "ask": poster with a "View in 3D" button (Save-Data, weak CPU/RAM).
+// "none": no WebGL, poster only. `?3d` in the URL skips the checks (testing).
+function check3D() {
+  if (new URLSearchParams(location.search).has("3d")) return "auto";
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    if (!(c.getContext("webgl2") || c.getContext("webgl"))) return "none";
   } catch {
-    return false;
+    return "none";
   }
+  const weak = navigator.connection?.saveData || (navigator.hardwareConcurrency ?? 8) < 4 || (navigator.deviceMemory ?? 8) < 4;
+  return weak ? "ask" : "auto";
 }
+
+// Reduced motion keeps the 3D, but still until dragged. Live, so changing the setting needs no reload.
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const subscribeReduce = (cb) => {
+  const mq = matchMedia(REDUCE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
 
 export default function HeroStage({ accent, modules }) {
   const stageRef = useRef(null);
   const tipRef = useRef(null);
+  const reducedMotion = useSyncExternalStore(subscribeReduce, () => matchMedia(REDUCE).matches, () => false);
+  const [ask, setAsk] = useState(false); // offer the "View in 3D" button
   const [load3D, setLoad3D] = useState(false);
   const [ready, setReady] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
@@ -34,9 +45,12 @@ export default function HeroStage({ accent, modules }) {
   // Start the 3D download after the page has loaded and the browser is idle,
   // so it never competes with first paint. Fonts first: the scene draws text.
   useEffect(() => {
-    if (!canRun3D()) return;
     let idleId;
-    const start = () => document.fonts.ready.then(() => setLoad3D(true));
+    const start = () => {
+      const mode = check3D();
+      if (mode === "auto") document.fonts.ready.then(() => setLoad3D(true));
+      else if (mode === "ask") setAsk(true);
+    };
     const whenIdle = () => (idleId = "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
     if (document.readyState === "complete") whenIdle();
     else addEventListener("load", whenIdle, { once: true });
@@ -77,13 +91,21 @@ export default function HeroStage({ accent, modules }) {
           className={`absolute inset-0 size-full object-contain transition-opacity duration-(--dur-reveal) ${ready ? "opacity-0" : "opacity-100"}`}
         />
         {load3D && (
-          <SceneBoundary>
+          <SceneBoundary onFail={() => setAsk(false)}>
             <div className={`absolute inset-0 transition-opacity duration-(--dur-reveal) ${ready ? "opacity-100" : "opacity-0"}`}>
-              <HeroScene accent={accent} modules={modules} active={onScreen} tipRef={tipRef} stageRef={stageRef} onReady={() => setReady(true)} />
+              <HeroScene accent={accent} modules={modules} active={onScreen} reducedMotion={reducedMotion} tipRef={tipRef} stageRef={stageRef} onReady={() => setReady(true)} />
             </div>
           </SceneBoundary>
         )}
       </div>
+
+      {ask && !ready && (
+        <div className="absolute inset-x-0 bottom-2 flex justify-center">
+          <Button variant="secondary" size="sm" className="min-h-11 border border-line-strong" loading={load3D} onClick={() => setLoad3D(true)}>
+            View in 3D
+          </Button>
+        </div>
+      )}
 
       {load3D && (
         <SceneBoundary>
@@ -111,6 +133,9 @@ class SceneBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onFail?.();
   }
   render() {
     return this.state.failed ? null : this.props.children;

@@ -20,9 +20,10 @@ const FORMULAS = [
  * accent:  hex colour of the active role (platform, rings, light tween towards it)
  * modules: [{ title, text }], one orbiting planet each
  * active:  false stops the render loop (hero off screen)
+ * reducedMotion: nothing moves by itself; dragging still rotates, and stops on release
  * tipRef / stageRef: DOM tooltip shown over a hovered planet
  */
-export default function HeroScene({ accent, modules, active, tipRef, stageRef, onReady }) {
+export default function HeroScene({ accent, modules, active, reducedMotion, tipRef, stageRef, onReady }) {
   const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, 1.5));
   return (
     <Canvas
@@ -39,12 +40,12 @@ export default function HeroScene({ accent, modules, active, tipRef, stageRef, o
         onDecline={() => setDpr(1)}
         onIncline={() => setDpr(Math.min(window.devicePixelRatio, 1.75))}
       />
-      <World accent={accent} modules={modules} tipRef={tipRef} stageRef={stageRef} onReady={onReady} />
+      <World accent={accent} modules={modules} reducedMotion={reducedMotion} tipRef={tipRef} stageRef={stageRef} onReady={onReady} />
     </Canvas>
   );
 }
 
-function World({ accent, modules, tipRef, stageRef, onReady }) {
+function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
   const { camera, gl, size } = useThree();
   const root = useRef();
   const center = useRef();
@@ -118,6 +119,12 @@ function World({ accent, modules, tipRef, stageRef, onReady }) {
     };
   }, [gl]);
 
+  // Setting changed while the scene is open: carry on from the angle on screen, with no leftover spin
+  useEffect(() => {
+    input.current.rot = root.current.rotation.y;
+    input.current.vel = 0;
+  }, [reducedMotion]);
+
   // Planet labels redraw when the role colour changes
   useEffect(() => {
     labels.current.forEach((label, i) => {
@@ -129,7 +136,7 @@ function World({ accent, modules, tipRef, stageRef, onReady }) {
   const t = useRef(0);
 
   useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05);
+    const dt = reducedMotion ? 0 : Math.min(delta, 0.05); // 0 freezes everything driven by time
     const time = (t.current += dt);
     const s = input.current;
 
@@ -146,7 +153,7 @@ function World({ accent, modules, tipRef, stageRef, onReady }) {
     orbit.current.rotation.y += dt * (hovered.current >= 0 ? 0.03 : 0.2);
     planets.current.forEach((p, i) => {
       const k = i === hovered.current ? 1.35 : 1;
-      p.parent.scale.lerp(tmp.set(k, k, k), 0.15);
+      p.parent.scale.lerp(tmp.set(k, k, k), reducedMotion ? 1 : 0.15);
       p.rotation.y += dt;
     });
 
@@ -161,16 +168,20 @@ function World({ accent, modules, tipRef, stageRef, onReady }) {
     particles.current.rotation.y += dt * 0.015;
     platformRing.current.scale.setScalar(1 + Math.sin(time * 2) * 0.03);
 
-    // Drag inertia + parallax
-    if (!s.dragging) {
-      s.vel *= 0.94;
-      s.rot += s.vel;
-    }
     const r = root.current;
-    r.rotation.y += (s.px * 0.28 + s.rot - r.rotation.y) * 0.06;
-    r.rotation.x += (s.py * 0.1 - r.rotation.x) * 0.06;
-    camera.position.x += (s.px * 0.6 - camera.position.x) * 0.04;
-    camera.position.y += (1.4 - s.py * 0.4 - camera.position.y) * 0.04;
+    if (reducedMotion) {
+      r.rotation.y = s.rot; // 1:1 with the drag: no easing, inertia or parallax
+    } else {
+      // Drag inertia + parallax
+      if (!s.dragging) {
+        s.vel *= 0.94;
+        s.rot += s.vel;
+      }
+      r.rotation.y += (s.px * 0.28 + s.rot - r.rotation.y) * 0.06;
+      r.rotation.x += (s.py * 0.1 - r.rotation.x) * 0.06;
+      camera.position.x += (s.px * 0.6 - camera.position.x) * 0.04;
+      camera.position.y += (1.4 - s.py * 0.4 - camera.position.y) * 0.04;
+    }
     camera.lookAt(0, 0.4, 0);
 
     // Tooltip follows the hovered planet
