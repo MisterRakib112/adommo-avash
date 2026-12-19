@@ -26,16 +26,16 @@ export default function DashboardHome({ role }) {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Welcome, {user?.name}</h1>
-        <p className="text-sm text-slate-500">Here is today&apos;s summary.</p>
+        <p className="text-sm text-muted">Here is today&apos;s summary.</p>
       </div>
 
       <LoadState loading={loading} error={error} onRetry={reload}>
         {pending > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm text-amber-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning/10 p-4">
+            <p className="text-sm text-warning">
               Avash is asking for your availability ({pending} {pending === 1 ? "request" : "requests"} to answer).
             </p>
-            <Link href="/teacher/availability" className="text-sm font-semibold text-amber-900 underline">Reply now</Link>
+            <Link href="/teacher/availability" className="text-sm font-semibold text-warning underline">Reply now</Link>
           </div>
         )}
 

@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Sora, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Latin headings and UI text. Variable font, so no weight list is needed.
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Bangla font, used for Bangla text (questions, names). Latin text still uses the main font.
-const bangla = Noto_Sans_Bengali({
-  variable: "--font-bangla",
-  subsets: ["bengali"],
+// Bangla text (questions, names). Not preloaded: most pages are English, and the
+// browser only fetches it when Bangla characters appear.
+const bangla = Hind_Siliguri({
+  variable: "--font-hind",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -26,10 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bangla.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${sora.variable} ${bangla.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col"><Providers>{children}</Providers></body>
     </html>
   );

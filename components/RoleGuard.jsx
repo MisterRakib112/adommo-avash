@@ -21,7 +21,7 @@ export default function RoleGuard({ role, children }) {
   if (loading || !user || (role && user.role !== role)) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Spinner className="text-indigo-600" size={32} />
+        <Spinner className="text-accent" size={32} />
       </div>
     );
   }

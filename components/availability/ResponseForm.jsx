@@ -95,19 +95,19 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
 
       {status === "free" && (
         <div className="space-y-3">
-          <p className="text-sm text-slate-600">For each day, choose when you are free.</p>
+          <p className="text-sm text-muted">For each day, choose when you are free.</p>
           {request.days.map((day) => {
             const { mode, ranges } = dayState[day];
             const classes = myClasses.filter((c) => c.day === day).sort(byStartTime);
             return (
-              <div key={day} className="rounded-lg border border-slate-200 bg-white p-4">
+              <div key={day} className="rounded-lg border border-line bg-surface p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold">{dayLabel(day)}</p>
                   <div className="flex flex-wrap gap-1">
                     {[["none", "Not free"], ["whole", "Whole day"], ["times", "Specific times"]].map(([m, label]) => (
                       <button key={m} type="button" onClick={() => setMode(day, m)}
                         className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                          mode === m ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                          mode === m ? "bg-accent text-white" : "bg-surface-2 text-muted hover:bg-line"
                         }`}>
                         {label}
                       </button>
@@ -116,7 +116,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
                 </div>
 
                 {classes.length > 0 && (
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-muted">
                     Your classes: {classes.map((c) => `${c.subjectName} ${formatTime(c.startTime)}-${formatTime(c.endTime)}`).join(", ")}
                   </p>
                 )}
@@ -130,16 +130,16 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
                           <div className="flex flex-wrap items-center gap-2">
                             <input type="time" aria-label={`${dayLabel(day)} start time`} value={r.start}
                               onChange={(e) => updateRange(day, i, "start", e.target.value)}
-                              className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" />
-                            <span className="text-sm text-slate-500">to</span>
+                              className="rounded-lg border border-line-strong px-2 py-1.5 text-sm" />
+                            <span className="text-sm text-muted">to</span>
                             <input type="time" aria-label={`${dayLabel(day)} end time`} value={r.end}
                               onChange={(e) => updateRange(day, i, "end", e.target.value)}
-                              className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm" />
+                              className="rounded-lg border border-line-strong px-2 py-1.5 text-sm" />
                             <button type="button" onClick={() => removeRange(day, i)}
-                              className="text-xs font-medium text-red-600 hover:underline">Remove</button>
+                              className="text-xs font-medium text-danger hover:underline">Remove</button>
                           </div>
                           {clash && (
-                            <p className="mt-1 text-xs text-amber-700">
+                            <p className="mt-1 text-xs text-warning">
                               Note: this overlaps your {clash.subjectName} class ({clash.batchName}).
                             </p>
                           )}
@@ -147,15 +147,15 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
                       );
                     })}
                     <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <span className="text-xs text-slate-500">Quick add:</span>
+                      <span className="text-xs text-muted">Quick add:</span>
                       {CLASS_SLOTS.map(([start, end]) => (
                         <button key={start} type="button" onClick={() => addRange(day, start, end)}
-                          className="rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-700 hover:bg-slate-200">
+                          className="rounded-md bg-surface-2 px-2 py-1 text-xs text-ink hover:bg-line">
                           {formatTime(start)}-{formatTime(end)}
                         </button>
                       ))}
                       <button type="button" onClick={() => addRange(day)}
-                        className="text-xs font-medium text-indigo-600 hover:underline">+ Custom range</button>
+                        className="text-xs font-medium text-accent hover:underline">+ Custom range</button>
                     </div>
                   </div>
                 )}
@@ -167,13 +167,13 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
 
       {status && (
         <div className="space-y-1">
-          <label htmlFor={`note-${request.id}`} className="block text-sm font-medium text-slate-700">Note for Avash (optional)</label>
+          <label htmlFor={`note-${request.id}`} className="block text-sm font-medium text-ink">Note for Avash (optional)</label>
           <textarea id={`note-${request.id}`} rows={2} value={note} onChange={(e) => setNote(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+            className="w-full rounded-lg border border-line-strong px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent" />
         </div>
       )}
 
-      {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{error}</p>}
+      {error && <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{error}</p>}
 
       <Button onClick={handleSubmit} loading={sending}>{existing ? "Update reply" : "Send reply"}</Button>
     </div>
@@ -181,11 +181,11 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
 }
 
 function ChoiceButton({ active, color, onClick, children }) {
-  const on = color === "green" ? "bg-green-600 text-white" : "bg-red-600 text-white";
+  const on = color === "green" ? "bg-success text-white" : "bg-danger text-white";
   return (
     <button type="button" onClick={onClick} aria-pressed={active}
-      className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-        active ? on : "bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"
+      className={`rounded-lg px-4 py-2 text-sm font-semibold press ${
+        active ? on : "bg-surface text-ink ring-1 ring-line-strong hover:bg-surface-2"
       }`}>
       {children}
     </button>

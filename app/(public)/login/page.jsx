@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Button, Input, Card, useToast } from "@/components/ui";
 import { DASHBOARD_PATH, DEMO_ACCOUNTS } from "@/lib/mockData";
+import AuthShell, { authLink, formError } from "@/components/landing/AuthShell";
+import PageTransition from "@/components/landing/PageTransition";
 
 const PHONE_REGEX = /^01[3-9]\d{8}$/; // Bangladesh mobile number
 
@@ -47,14 +49,10 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4 text-slate-900">
-      <div className="w-full max-w-md space-y-4">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-indigo-600">Adommo Avash</h1>
-          <p className="text-sm text-slate-500">Log in to your account</p>
-        </div>
-
-        <Card>
+    <PageTransition>
+      <AuthShell title="Log in to your account">
+        <div className="space-y-4">
+        <Card className="p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <Input
               label="Phone number"
@@ -76,21 +74,23 @@ export default function LoginPage() {
               error={errors.password}
             />
             {errors.form && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{errors.form}</p>
+              <p role="alert" className={formError}>
+                {errors.form}
+              </p>
             )}
             <Button type="submit" loading={submitting} className="w-full">
               Log in
             </Button>
           </form>
-          <p className="mt-4 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-muted">
             New student?{" "}
-            <Link href="/register" className="font-medium text-indigo-600 hover:underline">
+            <Link href="/register" className={authLink}>
               Create an account
             </Link>
           </p>
         </Card>
 
-        <Card title="Demo accounts (testing only)">
+        <Card title="Demo accounts (testing only)" className="bg-surface/60 p-6 sm:p-8">
           <div className="flex flex-wrap gap-2">
             {DEMO_ACCOUNTS.map((a) => (
               <Button
@@ -108,12 +108,13 @@ export default function LoginPage() {
               </Button>
             ))}
           </div>
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs leading-relaxed text-muted">
             More teachers: 01700000004 (Ms. Nusrat), 01700000005 (Mr. Hasan), 01700000006 (Ms. Farzana),
             password teacher123. SSC students: 01700000007, 01700000008 (Bangla), 01700000009 (English), password student123.
           </p>
         </Card>
-      </div>
-    </main>
+        </div>
+      </AuthShell>
+    </PageTransition>
   );
 }

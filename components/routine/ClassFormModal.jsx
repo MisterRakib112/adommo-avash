@@ -85,18 +85,18 @@ export default function ClassFormModal({ open, onClose, initial, sessions, lists
       </div>
 
       {allClashes.length > 0 && (
-        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3" role="alert">
-          <p className="text-sm font-semibold text-red-700">Cannot save: this class clashes</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-red-700">
+        <div className="mt-4 rounded-lg border border-danger/30 bg-danger/10 p-3" role="alert">
+          <p className="text-sm font-semibold text-danger">Cannot save: this class clashes</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-danger">
             {allClashes.map((m) => <li key={m}>{m}</li>)}
           </ul>
         </div>
       )}
       {serverError && !allClashes.length && Object.keys(serverError.fields).length === 0 && (
-        <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{serverError.message}</p>
+        <p className="mt-4 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{serverError.message}</p>
       )}
       {isComplete && allClashes.length === 0 && !serverError && (
-        <p className="mt-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">No clashes. This class can be saved.</p>
+        <p className="mt-4 rounded-lg bg-success/10 px-3 py-2 text-sm text-success">No clashes. This class can be saved.</p>
       )}
     </Modal>
   );

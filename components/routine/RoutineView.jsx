@@ -35,7 +35,7 @@ function DailyView({ sessions, viewer }) {
   return (
     <div className="space-y-4">
       {today === null && (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <p className="rounded-lg bg-warning/10 px-3 py-2 text-sm text-warning">
           Today is Friday, so there are no classes. Showing Saturday.
         </p>
       )}
@@ -46,8 +46,8 @@ function DailyView({ sessions, viewer }) {
           <button
             key={d.key}
             onClick={() => setDay(d.key)}
-            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition ${
-              day === d.key ? "bg-indigo-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"
+            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium press ${
+              day === d.key ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"
             }`}
           >
             {d.short}
@@ -59,13 +59,13 @@ function DailyView({ sessions, viewer }) {
       <div className="flex items-center gap-2">
         <h2 className="text-lg font-semibold">{dayLabel}</h2>
         {day === today && <Badge color="blue">Today</Badge>}
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-muted">
           · {list.length} {list.length === 1 ? "class" : "classes"}
         </span>
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <p className="rounded-lg border border-dashed border-line-strong bg-surface p-8 text-center text-sm text-muted">
           No classes on {dayLabel}.
         </p>
       ) : (
@@ -95,14 +95,14 @@ function WeeklyView({ sessions, viewer }) {
           <div
             key={d.key}
             className={`rounded-xl border p-3 ${
-              d.key === today ? "border-indigo-300 bg-indigo-50" : "border-slate-200 bg-slate-50"
+              d.key === today ? "border-accent/40 bg-accent/10" : "border-line bg-surface-2"
             }`}
           >
-            <p className="mb-2 text-sm font-semibold text-slate-700">
+            <p className="mb-2 text-sm font-semibold text-ink">
               {d.label} {d.key === today && <Badge color="blue">Today</Badge>}
             </p>
             <div className="space-y-2">
-              {list.length === 0 && <p className="text-xs text-slate-400">No classes</p>}
+              {list.length === 0 && <p className="text-xs text-muted">No classes</p>}
               {list.map((c) => (
                 <SessionCard key={c.id} session={c} viewer={viewer} compact />
               ))}

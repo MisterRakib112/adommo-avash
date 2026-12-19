@@ -14,7 +14,7 @@ export default function Page() {
       <div>
         <h1 className="text-2xl font-bold">My routine</h1>
         {data && (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted">
             {`${data.sessions.length} classes this week`} · {data.publishedAt ? `Published ${formatDateTime(data.publishedAt)}` : "Not published yet"}
           </p>
         )}

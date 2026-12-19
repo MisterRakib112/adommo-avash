@@ -1,10 +1,11 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 
 const widths = { md: "max-w-md", lg: "max-w-2xl" };
 
 // size = "md" (default) or "lg" for long forms
 export default function Modal({ open, onClose, title, children, footer, size = "md" }) {
+  const titleId = useId();
   // Close on Escape key
   useEffect(() => {
     if (!open) return;
@@ -17,18 +18,19 @@ export default function Modal({ open, onClose, title, children, footer, size = "
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0620]/55 p-4 transition-opacity duration-200 ease-out starting:opacity-0"
       onClick={onClose}
     >
       <div
-        className={`max-h-[90vh] w-full ${widths[size]} overflow-y-auto rounded-xl bg-white p-6 shadow-xl`}
+        className={`max-h-[90vh] w-full ${widths[size]} overflow-y-auto rounded-2xl border border-line bg-surface p-6 text-ink shadow-card transition-[opacity,scale] duration-200 ease-out starting:opacity-0 motion-safe:starting:scale-97`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={titleId}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-700" aria-label="Close">
+          <h2 id={titleId} className="text-lg font-semibold text-ink">{title}</h2>
+          <button onClick={onClose} className="press -m-2 grid size-10 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink" aria-label="Close">
             ✕
           </button>
         </div>

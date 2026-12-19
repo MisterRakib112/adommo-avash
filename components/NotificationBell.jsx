@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
@@ -10,11 +10,25 @@ import { formatDateTime } from "@/lib/time";
 export default function NotificationBell() {
   const { data, reload, setData } = useApi("/notifications/");
   const [open, setOpen] = useState(false);
+  const root = useRef(null);
 
   useEffect(() => {
     const timer = setInterval(reload, 60_000);
     return () => clearInterval(timer);
   }, [reload]);
+
+  // Escape or a press outside closes the menu. No backdrop, so that press still reaches the page.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onDown = (e) => !root.current?.contains(e.target) && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
 
   async function markAllRead() {
     await api.post("/notifications/read-all/");
@@ -24,15 +38,15 @@ export default function NotificationBell() {
   const unread = data?.unread ?? 0;
 
   return (
-    <div className="relative">
-      <button className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label="Notifications"
+    <div ref={root} className="relative">
+      <button className="press relative grid size-11 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-ink" aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
         aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.7 21a2 2 0 0 1-3.4 0" />
         </svg>
         {unread > 0 && (
-          <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+          <span aria-hidden="true" className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold tabular-nums text-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -40,30 +54,29 @@ export default function NotificationBell() {
 
       {open && (
         <>
-          <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-40 mt-2 w-80 max-w-[90vw] rounded-xl border border-slate-200 bg-white shadow-lg">
-            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2">
+          <div className="absolute right-0 z-40 mt-2 w-80 max-w-[90vw] origin-top-right rounded-2xl border border-line bg-surface shadow-card transition-[opacity,scale] duration-150 ease-out starting:opacity-0 motion-safe:starting:scale-95">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <p className="text-sm font-semibold">Notifications</p>
               {unread > 0 && (
-                <button onClick={markAllRead} className="text-xs font-medium text-indigo-600 hover:underline">Mark all read</button>
+                <button onClick={markAllRead} className="text-xs font-semibold text-accent underline-offset-4 hover:underline">Mark all read</button>
               )}
             </div>
             <ul className="max-h-80 overflow-y-auto">
-              {(data?.items ?? []).length === 0 && <li className="px-4 py-6 text-center text-sm text-slate-500">No notifications yet</li>}
+              {(data?.items ?? []).length === 0 && <li className="px-4 py-6 text-center text-sm text-muted">No notifications yet</li>}
               {(data?.items ?? []).map((n) => {
                 const body = (
                   <>
-                    <p className={`text-sm ${n.isRead ? "text-slate-600" : "font-semibold text-slate-900"}`}>{n.title}</p>
-                    {n.body && <p className="text-xs text-slate-500">{n.body}</p>}
-                    <p className="mt-0.5 text-[11px] text-slate-400">{formatDateTime(n.createdAt)}</p>
+                    <p className={`text-sm ${n.isRead ? "text-muted" : "font-semibold text-ink"}`}>{n.title}</p>
+                    {n.body && <p className="text-xs text-muted">{n.body}</p>}
+                    <p className="mt-0.5 text-[11px] text-muted">{formatDateTime(n.createdAt)}</p>
                   </>
                 );
                 return (
-                  <li key={n.id} className={`border-b border-slate-50 ${n.isRead ? "" : "bg-indigo-50/50"}`}>
+                  <li key={n.id} className={`border-b border-line last:border-0 ${n.isRead ? "" : "bg-accent/5"}`}>
                     {n.link ? (
-                      <Link href={n.link} onClick={() => setOpen(false)} className="block px-4 py-2 hover:bg-slate-50">{body}</Link>
+                      <Link href={n.link} onClick={() => setOpen(false)} className="block px-4 py-2.5 hover:bg-surface-2">{body}</Link>
                     ) : (
-                      <div className="px-4 py-2">{body}</div>
+                      <div className="px-4 py-2.5">{body}</div>
                     )}
                   </li>
                 );

@@ -19,21 +19,21 @@ export default function SessionCard({ session, viewer, status, compact = false, 
       : viewer === "admin" ? `${session.batchName} · ${session.teacherName}`
         : session.teacherName;
 
-  let border = "border-slate-200";
-  if (status === "now") border = "border-green-400 ring-1 ring-green-200";
-  if (clash) border = "border-red-400 ring-1 ring-red-200";
+  let border = "border-line";
+  if (status === "now") border = "border-success/60 ring-1 ring-success/30";
+  if (clash) border = "border-danger ring-1 ring-danger/30";
 
   return (
-    <div className={`rounded-lg border bg-white ${compact ? "p-3" : "p-4"} ${border} ${status === "done" ? "opacity-60" : ""}`}>
+    <div className={`rounded-lg border bg-surface ${compact ? "p-3" : "p-4"} ${border} ${status === "done" ? "opacity-60" : ""}`}>
       <div className="flex items-start justify-between gap-2">
-        <p className={`font-semibold text-slate-900 ${compact ? "text-sm" : ""}`}>{session.subjectName}</p>
+        <p className={`font-semibold text-ink ${compact ? "text-sm" : ""}`}>{session.subjectName}</p>
         {status && <Badge color={STATUS[status].color}>{STATUS[status].text}</Badge>}
         {clash && <Badge color="red">Clash</Badge>}
       </div>
-      <p className={`mt-1 text-slate-600 ${compact ? "text-xs" : "text-sm"}`}>
+      <p className={`mt-1 text-muted ${compact ? "text-xs" : "text-sm"}`}>
         {formatTime(session.startTime)} - {formatTime(session.endTime)}
       </p>
-      <p className={`text-slate-500 ${compact ? "text-xs" : "text-sm"}`}>
+      <p className={`text-muted ${compact ? "text-xs" : "text-sm"}`}>
         {who} · {session.roomName}
       </p>
       {children && <div className="mt-2 flex gap-2">{children}</div>}

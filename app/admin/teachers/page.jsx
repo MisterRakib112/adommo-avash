@@ -12,7 +12,7 @@ export default function TeachersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Teachers</h1>
-        <p className="text-sm text-slate-500">The subjects you tick here decide which classes a teacher can be given and which questions they can write.</p>
+        <p className="text-sm text-muted">The subjects you tick here decide which classes a teacher can be given and which questions they can write.</p>
       </div>
       <CrudSection
         title="Teachers"
@@ -29,7 +29,7 @@ export default function TeachersPage() {
             header: "Subjects",
             render: (t) => (
               <div className="flex flex-wrap gap-1">
-                {t.subjectNames.length ? t.subjectNames.map((n) => <Badge key={n} color="blue">{n}</Badge>) : <span className="text-slate-400">None</span>}
+                {t.subjectNames.length ? t.subjectNames.map((n) => <Badge key={n} color="blue">{n}</Badge>) : <span className="text-muted">None</span>}
               </div>
             ),
           },

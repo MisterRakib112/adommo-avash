@@ -63,14 +63,14 @@ export default function CrudSection({ title, singular, path, columns, fields, em
       header: "",
       render: (r) => (
         <div className="flex justify-end gap-3 whitespace-nowrap">
-          <button className="text-sm font-medium text-indigo-600 hover:underline" onClick={() => setEditing(r)}>Edit</button>
+          <button className="text-sm font-medium text-accent hover:underline" onClick={() => setEditing(r)}>Edit</button>
           {softDelete ? (
-            <button className={`text-sm font-medium hover:underline ${r.isActive ? "text-red-600" : "text-green-700"}`}
+            <button className={`text-sm font-medium hover:underline ${r.isActive ? "text-danger" : "text-success"}`}
               onClick={() => setActive(r, !r.isActive)}>
               {r.isActive ? "Deactivate" : "Activate"}
             </button>
           ) : (
-            <button className="text-sm font-medium text-red-600 hover:underline" onClick={() => setToDelete(r)}>Delete</button>
+            <button className="text-sm font-medium text-danger hover:underline" onClick={() => setToDelete(r)}>Delete</button>
           )}
         </div>
       ),
@@ -92,12 +92,12 @@ export default function CrudSection({ title, singular, path, columns, fields, em
           </div>
         ))}
         {softDelete && (
-          <label className="flex items-center gap-2 pb-2 text-sm text-slate-600">
+          <label className="flex items-center gap-2 pb-2 text-sm text-muted">
             <input type="checkbox" checked={showInactive} onChange={(e) => setShowInactive(e.target.checked)} /> Show inactive
           </label>
         )}
         <div className="ml-auto flex items-center gap-3 pb-1">
-          <span className="text-sm text-slate-400">{rows.length} {rows.length === 1 ? singular : title.toLowerCase()}</span>
+          <span className="text-sm text-muted">{rows.length} {rows.length === 1 ? singular : title.toLowerCase()}</span>
           <Button onClick={() => setEditing({ ...emptyItem })}>+ Add {singular}</Button>
         </div>
       </div>
@@ -121,7 +121,7 @@ export default function CrudSection({ title, singular, path, columns, fields, em
           <Button variant="outline" onClick={() => setToDelete(null)}>Cancel</Button>
           <Button variant="danger" onClick={handleDelete}>Delete</Button>
         </>}>
-        <p className="text-sm text-slate-600">This cannot be undone. If anything still uses it, the server will refuse and tell you why.</p>
+        <p className="text-sm text-muted">This cannot be undone. If anything still uses it, the server will refuse and tell you why.</p>
       </Modal>
     </div>
   );
@@ -184,7 +184,7 @@ function ItemForm({ item, fields, singular, path, onClose, onSaved }) {
       </>}>
       <div className="space-y-3">
         {visible.map((f) => <Field key={f.name} field={f} value={values[f.name]} error={errors[f.name]} isEdit={isEdit} onChange={(v) => set(f.name, v)} />)}
-        {formError && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">{formError}</p>}
+        {formError && <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">{formError}</p>}
       </div>
     </Modal>
   );
@@ -199,7 +199,7 @@ function Field({ field: f, value, error, isEdit, onChange }) {
   }
   if (f.type === "checkbox") {
     return (
-      <label className="flex items-center gap-2 text-sm text-slate-700">
+      <label className="flex items-center gap-2 text-sm text-ink">
         <input type="checkbox" name={f.name} checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} /> {f.label}
       </label>
     );
@@ -209,20 +209,20 @@ function Field({ field: f, value, error, isEdit, onChange }) {
     const chosen = value ?? [];
     return (
       <fieldset className="space-y-1">
-        <legend className="text-sm font-medium text-slate-700">{f.label}</legend>
+        <legend className="text-sm font-medium text-ink">{f.label}</legend>
         <div className="flex flex-wrap gap-2">
           {f.options.map((o) => {
             const on = chosen.includes(o.value);
             return (
               <button key={o.value} type="button" aria-pressed={on}
                 onClick={() => onChange(on ? chosen.filter((x) => x !== o.value) : [...chosen, o.value])}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${on ? "bg-indigo-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-300 hover:bg-slate-100"}`}>
+                className={`rounded-full px-3 py-1.5 text-sm font-medium ${on ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"}`}>
                 {o.label}
               </button>
             );
           })}
         </div>
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p className="text-xs text-danger">{error}</p>}
       </fieldset>
     );
   }

@@ -7,6 +7,8 @@ import { Button, Input, Select, Card, useToast } from "@/components/ui";
 import { DASHBOARD_PATH } from "@/lib/mockData";
 import { fieldErrors } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
+import AuthShell, { authLink, formError } from "@/components/landing/AuthShell";
+import PageTransition from "@/components/landing/PageTransition";
 
 const PHONE_REGEX = /^01[3-9]\d{8}$/;
 
@@ -67,14 +69,9 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4 text-slate-900">
-      <div className="w-full max-w-md space-y-4">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-indigo-600">Adommo Avash</h1>
-          <p className="text-sm text-slate-500">Create your student account</p>
-        </div>
-
-        <Card>
+    <PageTransition>
+      <AuthShell title="Create your student account">
+        <Card className="p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <Input label="Full name" name="name" value={form.name} onChange={handleChange} error={errors.name} />
             <Input
@@ -114,20 +111,22 @@ export default function RegisterPage() {
               error={errors.confirm}
             />
             {errors.form && (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{errors.form}</p>
+              <p role="alert" className={formError}>
+                {errors.form}
+              </p>
             )}
             <Button type="submit" loading={submitting} className="w-full">
               Create account
             </Button>
           </form>
-          <p className="mt-4 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-muted">
             Already registered?{" "}
-            <Link href="/login" className="font-medium text-indigo-600 hover:underline">
+            <Link href="/login" className={authLink}>
               Log in
             </Link>
           </p>
         </Card>
-      </div>
-    </main>
+      </AuthShell>
+    </PageTransition>
   );
 }
