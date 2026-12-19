@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui";
 
 // Pixel size of public/hero-poster.webp (captured from the live scene)
-const POSTER = { width: 664, height: 716 };
+const POSTER = { width: 672, height: 716 };
 
 // three + R3F live in their own chunk, fetched only on this page and only when check3D() allows it
 // or the visitor asks for it

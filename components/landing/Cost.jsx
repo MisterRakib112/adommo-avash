@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { animate, m, useInView } from "motion/react";
-import { buttonClass, Container } from "@/components/ui";
+import { Badge, buttonClass, Container } from "@/components/ui";
 import { ease } from "@/lib/motion";
 import { cost } from "./content";
 import { SectionHeader } from "./Reveal";
@@ -64,27 +64,30 @@ export default function Cost() {
       <Container>
         <SectionHeader
           eyebrow="Cost"
-          title="Lower cost for script checking"
-          lead="Estimate for about 200 scripts per month, with 3 CQ each."
+          title="Checking your CQ answers can cost less"
+          lead="This is what checking costs the coaching center, not your fees. Estimate for about 200 scripts per month, with 3 CQ each."
         />
 
         <div ref={ref} className="mx-auto max-w-3xl">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-3xl border border-line bg-surface/60 p-6 shadow-card sm:p-7">
-              <p className="text-sm font-semibold uppercase tracking-wide text-muted">Manual checking</p>
-              <p className="mt-3 text-4xl font-extrabold sm:text-5xl">
+              <p className="text-sm font-semibold uppercase tracking-wide text-muted">Checked by hand</p>
+              <p className="mt-3 text-4xl font-extrabold lg:text-5xl">
                 <Num value={manual} start={start} /> <span className="text-2xl text-muted">tk</span>
               </p>
               <p className="mt-1 text-muted">per month</p>
             </div>
             <div className="rounded-3xl border border-accent/60 bg-accent/10 p-6 shadow-card sm:p-7">
-              <p className="text-sm font-semibold uppercase tracking-wide text-accent">AI-assisted checking</p>
-              <p className="mt-3 text-4xl font-extrabold sm:text-5xl">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="text-sm font-semibold uppercase tracking-wide text-accent">Checked with AI help</p>
+                <Badge color="yellow">Coming soon</Badge>
+              </div>
+              <p className="mt-3 text-4xl font-extrabold lg:text-5xl">
                 <Num value={aiLow} start={start} />
                 <span className="text-muted">–</span>
                 <Num value={aiHigh} start={start} /> <span className="text-2xl text-muted">tk</span>
               </p>
-              <p className="mt-1 text-muted">per month, with teacher approval</p>
+              <p className="mt-1 text-muted">per month, and your teacher approves every mark</p>
             </div>
           </div>
 
@@ -92,7 +95,7 @@ export default function Cost() {
           <div aria-hidden="true" className="mt-8 space-y-4 rounded-3xl border border-line bg-surface/40 p-6 sm:p-7">
             <div>
               <div className="mb-2 flex justify-between text-sm text-muted">
-                <span>Manual</span>
+                <span>By hand</span>
                 <span className="tabular-nums">{fmt(manual)} tk</span>
               </div>
               <div className="relative h-3 rounded-full bg-ink/8">
@@ -101,7 +104,7 @@ export default function Cost() {
             </div>
             <div>
               <div className="mb-2 flex justify-between text-sm text-muted">
-                <span>AI-assisted</span>
+                <span>With AI help</span>
                 <span className="tabular-nums">
                   {fmt(aiLow)}–{fmt(aiHigh)} tk
                 </span>

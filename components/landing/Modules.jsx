@@ -1,13 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
 import { m, useMotionValueEvent, useScroll } from "motion/react";
-import { Container } from "@/components/ui";
+import { Badge, Container } from "@/components/ui";
 import Icon from "./Icon";
 import { modules } from "./content";
 import { Reveal, SectionHeader } from "./Reveal";
 
 // Same order and colours as the module planets in the hero
-const TINTS = ["#22d3ee", "#a855f7", "#ec4899"];
+const TINTS = ["#22d3ee", "#a855f7", "#ec4899", "#fbbf24"];
 
 // Desktop: the text blocks scroll normally while a sticky panel beside them shows the module
 // in the middle of the screen. Phones: plain stacked cards, no sticky part.
@@ -26,8 +26,7 @@ export default function Modules() {
       <Container>
         <SectionHeader
           eyebrow="Features"
-          title="Three modules, one system"
-          lead="Routines, exams and script checking work together, so nothing lives on paper or in group chats."
+          title="Everything you need, on your phone"
         />
 
         <div className="lg:grid lg:grid-cols-[1fr_1.05fr] lg:gap-16">
@@ -47,7 +46,9 @@ export default function Modules() {
                       </span>
                       <span className="font-semibold tabular-nums text-(--tint)">0{i + 1}</span>
                     </div>
-                    <h3 className="mt-4 text-2xl font-bold sm:text-3xl">{mod.title}</h3>
+                    <h3 className="mt-4 text-2xl font-bold sm:text-3xl">
+                      {mod.title} {mod.soon && <Badge color="yellow" className="align-middle">Coming soon</Badge>}
+                    </h3>
                     <ul className="mt-5 space-y-3">
                       {mod.points.map((pt) => (
                         <li key={pt} className="flex gap-3 leading-relaxed text-muted">
@@ -81,7 +82,10 @@ export default function Modules() {
                       </span>
                     </div>
                     <div className="relative text-center">
-                      <p className="text-3xl font-extrabold">{mod.short}</p>
+                      <div className="flex items-center justify-center gap-3">
+                        <p className="text-3xl font-extrabold">{mod.short}</p>
+                        {mod.soon && <Badge color="yellow">Coming soon</Badge>}
+                      </div>
                       <p className="mt-1 text-muted">{mod.title}</p>
                     </div>
                   </div>
