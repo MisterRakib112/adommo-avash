@@ -10,7 +10,7 @@ import { PerformanceMonitor } from "@react-three/drei";
 
 const SPIN = (Math.PI * 2) / 45; // idle auto-rotation: one turn in 45 s
 const TILT = THREE.MathUtils.degToRad(15); // most the scene turns towards the cursor
-const PLANET_COLORS = ["#22d3ee", "#a855f7", "#ec4899"];
+const PLANET_COLORS = ["#22d3ee", "#a855f7", "#ec4899", "#fbbf24"];
 const FORMULAS = [
   ["E = mc²", -5.3, 3.3, -2.2, "#c4b5fd"], ["π", -2.4, 4.1, -3.5, "#67e8f9"], ["H₂O", 5.9, 0.7, -3.2, "#f9a8d4"],
   ["∑", 1.9, 4.4, -4.5, "#fde68a"], ["√x", -6.4, 0.5, -3.6, "#a5f3fc"], ["sin²θ + cos²θ = 1", 1.4, -4.3, -3.4, "#ddd6fe"],

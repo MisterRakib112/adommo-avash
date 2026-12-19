@@ -6,7 +6,7 @@ import Icon from "./Icon";
 import { modules } from "./content";
 import { Reveal, SectionHeader } from "./Reveal";
 
-// One per module. The first three match the module planets in the hero
+// Same order and colours as the module planets in the hero
 const TINTS = ["#22d3ee", "#a855f7", "#ec4899", "#fbbf24"];
 
 // Desktop: the text blocks scroll normally while a sticky panel beside them shows the module

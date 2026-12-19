@@ -5,8 +5,8 @@ import { Chip, Container, buttonClass } from "@/components/ui";
 import { modules, roles } from "../content";
 import HeroStage from "./HeroStage";
 
-const HEADLINE = ["Run", "your", "coaching", "center", "online"];
-const TYPED = ["routines", "online exams", "leaderboards", "script checking"];
+const HEADLINE = ["Your", "coaching", "center,", "on", "your", "phone"];
+const TYPED = ["routine", "exams", "leaderboard", "CQ marks"];
 
 export default function Hero() {
   const [role, setRole] = useState(roles[0]);
@@ -19,7 +19,7 @@ export default function Hero() {
         <div className="relative z-10">
           <p className="rise-in inline-flex items-center gap-2 rounded-full border border-line bg-purple/12 px-3.5 py-1.5 text-sm text-ink">
             <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-            Coaching Center Management System
+            For SSC and HSC students
           </p>
 
           <h1 className="mt-5 text-display font-extrabold text-balance">
@@ -34,8 +34,8 @@ export default function Hero() {
           <TypedLine />
 
           <p className="rise-in mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg" style={{ "--i": 8 }}>
-            Adommo Avash replaces paper routines and WhatsApp messages with one system for routines, exams,
-            leaderboards and AI-assisted script checking.
+            See today&apos;s classes and get a notification as soon as the routine changes. Online exams, the
+            leaderboard and faster CQ marks are coming soon.
           </p>
 
           <div className="rise-in mt-7" style={{ "--i": 9 }}>
@@ -81,7 +81,7 @@ export default function Hero() {
   );
 }
 
-// "One system for routines|" with a typewriter. Screen readers get the full sentence once.
+// "One place for your routine|" with a typewriter. Screen readers get the full sentence once.
 // Both versions are in the HTML and CSS picks one (motion-reduce:), so server and client match.
 function TypedLine() {
   const el = useRef(null);
@@ -113,10 +113,10 @@ function TypedLine() {
 
   return (
     <p className="rise-in mt-4 text-2xl font-bold tracking-tight sm:text-3xl" style={{ "--i": 7 }}>
-      <span className="sr-only">One system for routines, online exams, leaderboards and script checking.</span>
+      <span className="sr-only">One place for your routine, exams, leaderboard and CQ marks.</span>
       <span aria-hidden="true">
-        One system for{" "}
-        <span className="text-gradient hidden motion-reduce:inline">routines, exams and scripts</span>
+        One place for your{" "}
+        <span className="text-gradient hidden motion-reduce:inline">routine, exams and marks</span>
         {/* Own line that never wraps: words of different lengths never change the height */}
         <span className="block whitespace-nowrap motion-reduce:hidden">
           <span ref={el} className="text-gradient">{TYPED[0]}</span>
