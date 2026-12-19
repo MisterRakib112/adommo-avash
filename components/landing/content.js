@@ -1,35 +1,49 @@
-// Landing page copy. All of it comes from the original Adommo Avash landing page:
-// no invented numbers, users or testimonials.
+// Landing page copy, written for students. No invented numbers, users or testimonials.
 
+// soon: not built yet, shown with a "Coming soon" badge
 export const modules = [
   {
     short: "Routine",
     icon: "calendar",
-    title: "Online Routine and Availability",
+    title: "Your routine, always up to date",
+    soon: false,
     points: [
-      "Create the daily routine with automatic clash detection",
-      "Published routines reach teachers and students with a notification",
-      "One availability request goes to all teachers, and the admin sees a live table",
+      "See today's classes with Now and Next labels, plus the teacher and room",
+      "Get a notification as soon as the routine changes",
+      "Switch between today and the full week in one tap",
     ],
   },
   {
     short: "Exams",
     icon: "trophy",
-    title: "Online Exams and Leaderboards",
+    title: "Online exams that show where you stand",
+    soon: true,
     points: [
-      "MCQ and CQ exams with timer, random order and auto-submit",
-      "Daily, weekly and monthly leaderboards with friends ranking",
-      "Private progress graph for every student",
+      "Take daily, weekly and monthly MCQ exams on your phone, with a timer",
+      "See your score and the correct answers as soon as the exam ends",
+      "Climb the batch leaderboard and compare with your friends",
     ],
   },
   {
-    short: "AI Checking",
-    icon: "sparkles",
-    title: "AI-Assisted Script Checking",
+    short: "Progress",
+    icon: "chart",
+    title: "Watch your marks grow",
+    soon: true,
     points: [
-      "Students upload photos of handwritten CQ answers",
-      "AI suggests marks using a rubric and model answer",
-      "A teacher approves or corrects the marks before they are final",
+      "A private graph of your marks over time, subject by subject",
+      "Spot the subjects where your marks are dropping, before the board exam",
+      "Only you can see your progress",
+    ],
+  },
+  {
+    short: "Script checking",
+    icon: "sparkles",
+    title: "Faster marks on your CQ answers",
+    soon: true,
+    points: [
+      "Upload a photo of your handwritten CQ answer from your phone",
+      "AI suggests marks first, then your teacher checks and approves every mark",
+      "See marks for each part (a, b, c and d), so you know what to fix",
     ],
   },
 ];
@@ -59,18 +73,18 @@ export const roles = [
 export const problems = [
   {
     icon: "calendar",
-    title: "Routine on paper and WhatsApp",
-    text: "The daily routine is written on paper, photographed and posted in groups. To find a free teacher, the admin has to call everyone.",
+    title: "The routine changed and nobody told you",
+    text: "Class times get posted as a photo in a WhatsApp group and buried under other messages. You find out at the classroom door.",
+  },
+  {
+    icon: "trophy",
+    title: "You never know where you stand",
+    text: "Paper exams come back days later with only a number. No ranking, and no idea which subject pulled your marks down.",
   },
   {
     icon: "clipboard",
-    title: "Daily exams are ignored",
-    text: "Printed daily exams are not taken seriously, so students score poorly and the center gets little useful data.",
-  },
-  {
-    icon: "coins",
-    title: "Script checking is slow and costly",
-    text: "Checking about 200 scripts a month costs around 3,000 taka and takes days before students see their marks.",
+    title: "Waiting days for your CQ marks",
+    text: "Handwritten scripts pile up on the teacher's desk, so feedback arrives after you have already moved on.",
   },
 ];
 

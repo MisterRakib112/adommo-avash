@@ -6,9 +6,8 @@ const groups = [
   {
     title: "Product",
     links: [
-      { label: "Problems we solve", href: "/#problems" },
-      { label: "Three modules", href: "/#features" },
-      { label: "Roles", href: "/#roles" },
+      { label: "Why us", href: "/#problems" },
+      { label: "Features", href: "/#features" },
       { label: "Cost", href: "/#cost" },
     ],
   },

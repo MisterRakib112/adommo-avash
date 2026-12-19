@@ -7,9 +7,8 @@ import { ease, dur, exit } from "@/lib/motion";
 import Logo from "./Logo";
 
 const links = [
-  { label: "Problems", href: "/#problems" },
+  { label: "Why us", href: "/#problems" },
   { label: "Features", href: "/#features" },
-  { label: "Roles", href: "/#roles" },
   { label: "Cost", href: "/#cost" },
 ];
 
