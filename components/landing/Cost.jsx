@@ -69,10 +69,10 @@ export default function Cost() {
         />
 
         <div ref={ref} className="mx-auto max-w-3xl">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-3xl border border-line bg-surface/60 p-6 shadow-card sm:p-7">
               <p className="text-sm font-semibold uppercase tracking-wide text-muted">Checked by hand</p>
-              <p className="mt-3 text-4xl font-extrabold sm:text-5xl">
+              <p className="mt-3 text-4xl font-extrabold lg:text-5xl">
                 <Num value={manual} start={start} /> <span className="text-2xl text-muted">tk</span>
               </p>
               <p className="mt-1 text-muted">per month</p>
@@ -82,7 +82,7 @@ export default function Cost() {
                 <p className="text-sm font-semibold uppercase tracking-wide text-accent">Checked with AI help</p>
                 <Badge color="yellow">Coming soon</Badge>
               </div>
-              <p className="mt-3 text-4xl font-extrabold sm:text-5xl">
+              <p className="mt-3 text-4xl font-extrabold lg:text-5xl">
                 <Num value={aiLow} start={start} />
                 <span className="text-muted">–</span>
                 <Num value={aiHigh} start={start} /> <span className="text-2xl text-muted">tk</span>

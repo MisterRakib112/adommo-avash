@@ -71,7 +71,7 @@ export default function Hero() {
             </Link>
           </div>
           <p className="rise-in mt-5 text-sm text-muted" style={{ "--i": 11 }}>
-            Works on mobile and desktop, and can be installed on a phone.
+            Works in the browser on your phone or computer. Nothing to install.
           </p>
         </div>
 
