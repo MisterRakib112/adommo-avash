@@ -3,7 +3,7 @@
 "use client";
 import { useState } from "react";
 import {
-  Button, Input, Select, Textarea, Card, Badge, Chip, Section, Modal, Tabs, Table, Spinner,
+  Button, Input, Select, Textarea, Card, Badge, Chip, Section, Modal, Tabs, Table, Spinner, Switch,
   buttonClass, ToastProvider, useToast,
 } from "@/components/ui";
 
@@ -23,6 +23,7 @@ const rows = [
 function Kit({ theme }) {
   const [open, setOpen] = useState(false);
   const [role, setRole] = useState("Student");
+  const [on, setOn] = useState(true);
   const toast = useToast();
 
   return (
@@ -53,6 +54,13 @@ function Kit({ theme }) {
       <Card title="Badges">
         <div className="flex flex-wrap gap-2">
           {["gray", "green", "red", "yellow", "blue", "violet"].map((c) => <Badge key={c} color={c}>{c}</Badge>)}
+        </div>
+      </Card>
+
+      <Card title="Switch">
+        <div className="flex flex-wrap gap-x-6">
+          <Switch checked={on} onChange={setOn} label="Show on website" />
+          <Switch checked={false} onChange={() => {}} label="Disabled" disabled />
         </div>
       </Card>
 

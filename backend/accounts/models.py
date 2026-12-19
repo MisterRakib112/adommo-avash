@@ -53,9 +53,38 @@ class User(AbstractBaseUser, PermissionsMixin):
         return f"{self.name} ({self.phone})"
 
 
+class TeacherProfileManager(models.Manager):
+    """Leaves the photo bytes in the database until something reads profile.photo."""
+
+    def get_queryset(self):
+        return super().get_queryset().defer("photo")
+
+
 class TeacherProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="teacher_profile")
     subjects = models.ManyToManyField("academics.Subject", blank=True, related_name="teachers")
+
+    # "Meet your teachers" on the public website. The admin edits these on /admin/website.
+    designation = models.CharField(max_length=80, blank=True, default="")
+    education = models.CharField(max_length=120, blank=True, default="")
+    experience_years = models.PositiveSmallIntegerField(null=True, blank=True)
+    bio = models.CharField(max_length=220, blank=True, default="")
+    show_on_website = models.BooleanField(default=False)
+    display_order = models.IntegerField(default=0)
+    # Kept in the database because Render's free disk is wiped on every deploy. Max 300 KB each.
+    photo = models.BinaryField(null=True)
+    photo_type = models.CharField(max_length=20, blank=True, default="")  # e.g. image/webp
+    photo_updated_at = models.DateTimeField(null=True, blank=True, editable=False)  # null = no photo
+
+    objects = TeacherProfileManager()
+
+    class Meta:
+        base_manager_name = "objects"  # user.teacher_profile skips the photo too
+
+    @property
+    def photo_version(self):
+        """Changes with every new photo, so browsers can cache each one forever. None = no photo."""
+        return int(self.photo_updated_at.timestamp() * 1000) if self.photo_updated_at else None
 
     def __str__(self):
         return f"Teacher: {self.user.name}"

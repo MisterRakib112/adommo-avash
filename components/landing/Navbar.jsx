@@ -5,10 +5,13 @@ import { AnimatePresence, m } from "motion/react";
 import { buttonClass, Container } from "@/components/ui";
 import { ease, dur, exit } from "@/lib/motion";
 import Logo from "./Logo";
+import { useTeachers } from "./TeachersProvider";
 
-const links = [
+const TEACHERS = "/#teachers";
+const allLinks = [
   { label: "Why us", href: "/#problems" },
   { label: "Features", href: "/#features" },
+  { label: "Teachers", href: TEACHERS },
   { label: "Cost", href: "/#cost" },
 ];
 
@@ -16,6 +19,8 @@ const links = [
 // .scroll-progress in globals.css): they run off the main thread, with no scroll listener.
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const hasTeachers = useTeachers()?.length > 0;
+  const links = allLinks.filter((l) => l.href !== TEACHERS || hasTeachers); // no teachers, no section
   const menuButton = useRef(null);
 
   // Close on Escape and hand focus back to the button

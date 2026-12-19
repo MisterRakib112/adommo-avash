@@ -11,6 +11,7 @@ from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
 from questions.views import QuestionViewSet
 from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
+from website.views import public_teacher_photo, public_teachers
 
 from .dashboard import dashboard
 
@@ -37,6 +38,8 @@ api = [
     path("notifications/", my_notifications),
     path("notifications/read-all/", mark_all_read),
     path("dashboard/", dashboard),
+    path("public/teachers/", public_teachers),
+    path("public/teachers/<int:pk>/photo/", public_teacher_photo),
     path("", include(router.urls)),
 ]
 

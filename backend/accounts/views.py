@@ -1,11 +1,18 @@
+import base64
+
+from django.db import transaction
 from django.db.models import Q
+from django.http import Http404
+from django.utils import timezone
 from rest_framework import generics, permissions, status, viewsets
+from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
 
-from .models import User
+from .models import TeacherProfile, User
 from .permissions import IsAdmin
-from .serializers import LoginSerializer, RegisterSerializer, StudentSerializer, TeacherSerializer, tokens_for, user_payload
+from .serializers import (LoginSerializer, PhotoSerializer, RegisterSerializer, ReorderSerializer, StudentSerializer,
+                          TeacherSerializer, tokens_for, user_payload)
 
 
 class LoginView(TokenObtainPairView):
@@ -75,3 +82,32 @@ class TeacherViewSet(SoftDeleteMixin, viewsets.ModelViewSet):
         if params.get("search"):
             qs = qs.filter(Q(name__icontains=params["search"]) | Q(phone__icontains=params["search"]))
         return qs
+
+    @action(detail=True, methods=["get", "put", "delete"])
+    def photo(self, request, pk=None):
+        """GET -> {image: data URL} (works for hidden teachers too)   PUT {image: "<base64>"}   DELETE"""
+        teacher = self.get_object()
+        if request.method == "GET":
+            profile = TeacherProfile.objects.filter(user=teacher, photo__isnull=False).first()
+            if not profile:
+                raise Http404
+            return Response({"image": f"data:{profile.photo_type};base64,{base64.b64encode(profile.photo).decode()}"})
+
+        changes = {"photo": None, "photo_type": "", "photo_updated_at": None}
+        if request.method == "PUT":
+            serializer = PhotoSerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            changes = {**serializer.validated_data, "photo_updated_at": timezone.now()}
+        TeacherProfile.objects.update_or_create(user=teacher, defaults=changes)
+        return Response(self.get_serializer(self.get_object()).data)
+
+    @action(detail=False, methods=["post"])
+    def reorder(self, request):
+        """POST /api/teachers/reorder/ {ids: [...]}  -> the website shows teachers in this order"""
+        serializer = ReorderSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        ids = serializer.validated_data["ids"]
+        with transaction.atomic():
+            for order, pk in enumerate(ids, start=1):
+                TeacherProfile.objects.update_or_create(user_id=pk, defaults={"display_order": order})
+        return Response({"ids": ids})

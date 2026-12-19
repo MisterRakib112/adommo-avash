@@ -52,7 +52,7 @@ python manage.py runserver
 
 | Command | What it does |
 |---|---|
-| `python manage.py test` | Runs the API tests (`tests/test_api.py`) |
+| `python manage.py test` | Runs the API tests (`tests/`) |
 | `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 

@@ -278,6 +278,56 @@ body:has([data-public]) {
   70%, to { transform: scale(2.8); opacity: 0; }
 }
 
+/* ── Teacher cards (TeacherCard.jsx) ──
+   The photo sits in a thin conic ring. Only the landing section ([data-teachers]) rotates the ring,
+   lights the glow and tilts the card; the admin preview stays still. */
+.teacher-ring {
+  position: relative;
+  display: grid;
+  padding: 3px;
+  border-radius: 9999px;
+  isolation: isolate;
+}
+.teacher-ring::before,
+.teacher-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(var(--brand-cyan), var(--brand-violet), var(--brand-pink), var(--brand-cyan));
+}
+.teacher-ring::after {
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-teachers] li:hover > .teacher-card .teacher-ring::after {
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-teachers] .teacher-ring::before {
+    animation: ring-spin 8s linear infinite;
+  }
+  [data-teachers][data-offscreen] .teacher-ring::before {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-teachers] .teacher-card {
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    /* Hover is on the list item, which stays still, so a lifting card cannot slip off the cursor */
+    [data-teachers] li:hover > .teacher-card {
+      transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+  }
+}
+@keyframes ring-spin {
+  to { rotate: 1turn; }
+}
+
 /* ── Page transitions (React <ViewTransition>, see components/landing/PageTransition.jsx) ──
    The old page leaves fast; the new one fades in and rises 12px once it has gone.
    The navbar is pinned so it reads as the fixed point while the content changes. */

@@ -48,3 +48,4 @@ backend/.env
 backend/venv/
 backend/.venv/
 backend/staticfiles/
+local_test.sqlite3

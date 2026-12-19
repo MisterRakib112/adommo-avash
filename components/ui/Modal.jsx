@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useId } from "react";
 
-const widths = { md: "max-w-md", lg: "max-w-2xl" };
+const widths = { md: "max-w-md", lg: "max-w-2xl", xl: "max-w-4xl" };
 
-// size = "md" (default) or "lg" for long forms
+// size = "md" (default), "lg" for long forms, "xl" for a form with a preview beside it
 export default function Modal({ open, onClose, title, children, footer, size = "md" }) {
   const titleId = useId();
   // Close on Escape key

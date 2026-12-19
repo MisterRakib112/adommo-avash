@@ -1,3 +1,6 @@
+import base64
+import binascii
+
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
 from rest_framework import serializers
@@ -99,16 +102,72 @@ class StudentSerializer(serializers.ModelSerializer):
         return user
 
 
+MAX_PHOTO_BYTES = 300 * 1024
+
+
+def image_type(data):
+    """The real type, read from the file's first bytes. None if it is not a photo we accept."""
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+class PhotoSerializer(serializers.Serializer):
+    """{image: "<base64>"} -> validated_data = {"photo": bytes, "photo_type": "image/webp"}"""
+
+    image = serializers.CharField()
+
+    def validate_image(self, value):
+        too_big = serializers.ValidationError("This photo is too large. The limit is 300 KB.")
+        if len(value) > MAX_PHOTO_BYTES * 4 / 3 + 4:  # do not even decode it
+            raise too_big
+        try:
+            data = base64.b64decode(value, validate=True)
+        except (binascii.Error, ValueError):
+            raise serializers.ValidationError("This photo could not be read.")
+        if len(data) > MAX_PHOTO_BYTES:
+            raise too_big
+        if image_type(data) is None:
+            raise serializers.ValidationError("Use a JPG, PNG or WebP photo.")
+        return data
+
+    def validate(self, attrs):
+        return {"photo": attrs["image"], "photo_type": image_type(attrs["image"])}
+
+
+class ReorderSerializer(serializers.Serializer):
+    """{ids: [...]}: teacher ids in the order the website should show them"""
+
+    ids = serializers.ListField(child=serializers.IntegerField(), allow_empty=False)
+
+    def validate_ids(self, ids):
+        if len(set(ids)) != len(ids) or User.objects.filter(role=User.Role.TEACHER, id__in=ids).count() != len(ids):
+            raise serializers.ValidationError("The teacher list has changed. Reload the page and try again.")
+        return ids
+
+
 class TeacherSerializer(serializers.ModelSerializer):
-    """Admin: list, add and edit teachers."""
+    """Admin: list, add and edit teachers, with their website profile."""
 
     subjects = serializers.PrimaryKeyRelatedField(source="teacher_profile.subjects", queryset=Subject.objects.all(), many=True)
     subject_names = serializers.SerializerMethodField()
     password = serializers.CharField(write_only=True, required=False, min_length=6)
+    designation = serializers.CharField(source="teacher_profile.designation", required=False, allow_blank=True, max_length=80)
+    education = serializers.CharField(source="teacher_profile.education", required=False, allow_blank=True, max_length=120)
+    experience_years = serializers.IntegerField(source="teacher_profile.experience_years", required=False, allow_null=True, min_value=1, max_value=60)
+    bio = serializers.CharField(source="teacher_profile.bio", required=False, allow_blank=True, max_length=220)
+    show_on_website = serializers.BooleanField(source="teacher_profile.show_on_website", required=False)
+    display_order = serializers.IntegerField(source="teacher_profile.display_order", required=False, min_value=0, max_value=100_000)
+    photo_version = serializers.IntegerField(source="teacher_profile.photo_version", read_only=True)
 
     class Meta:
         model = User
-        fields = ["id", "name", "phone", "subjects", "subject_names", "is_active", "date_joined", "password"]
+        fields = ["id", "name", "phone", "subjects", "subject_names", "is_active", "date_joined", "password",
+                  "designation", "education", "experience_years", "bio", "show_on_website", "display_order", "photo_version"]
         read_only_fields = ["date_joined"]
 
     def get_subject_names(self, user):
@@ -123,10 +182,11 @@ class TeacherSerializer(serializers.ModelSerializer):
 
     @transaction.atomic
     def create(self, data):
-        subjects = data.pop("teacher_profile", {}).get("subjects", [])
+        profile = data.pop("teacher_profile", {})
+        subjects = profile.pop("subjects", [])
         password = data.pop("password")
         user = User.objects.create_user(password=password, role=User.Role.TEACHER, **data)
-        TeacherProfile.objects.create(user=user).subjects.set(subjects)
+        TeacherProfile.objects.create(user=user, **profile).subjects.set(subjects)
         return user
 
     @transaction.atomic
@@ -138,6 +198,10 @@ class TeacherSerializer(serializers.ModelSerializer):
         if password:
             user.set_password(password)
         user.save()
-        if profile is not None and "subjects" in profile:
-            TeacherProfile.objects.get_or_create(user=user)[0].subjects.set(profile["subjects"])
+        if profile:
+            subjects = profile.pop("subjects", None)
+            saved, _ = TeacherProfile.objects.update_or_create(user=user, defaults=profile)
+            if subjects is not None:
+                saved.subjects.set(subjects)
+            user.teacher_profile = saved  # so the response shows the new values
         return user
