@@ -27,7 +27,8 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            Coaching Center Management System: routines, online exams, leaderboards and AI-assisted script checking.
+            Your class routine on your phone, for SSC and HSC students. Online exams, the leaderboard and faster CQ
+            marks are coming soon.
           </p>
         </div>
         {groups.map((g) => (

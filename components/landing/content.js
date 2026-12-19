@@ -54,19 +54,19 @@ export const roles = [
     name: "Student",
     icon: "cap",
     color: "#22d3ee",
-    text: "Checks the routine, takes exams online, views the leaderboard and tracks progress.",
+    text: "Check today's classes or the full week, with the teacher and room for each one.",
   },
   {
     name: "Teacher",
     icon: "board",
     color: "#a855f7",
-    text: "Sees the routine, replies to availability requests and approves graded scripts.",
+    text: "See your classes and share when you are free. AI-assisted CQ checking is coming soon.",
   },
   {
     name: "Admin",
     icon: "shield",
     color: "#fbbf24",
-    text: "Creates routines, sends availability requests, manages exams and reviews results.",
+    text: "Create the routine, ask teachers when they are free, and manage exams.",
   },
 ];
 
@@ -95,5 +95,5 @@ export const routine = [
   { time: "7:00 PM", start: 19 * 60, batch: "SSC 26", subject: "Math", teacher: "Mr. Karim" },
 ];
 
-// Monthly estimate for about 200 scripts with 3 CQ each (taka)
+// The coaching center's monthly estimate for about 200 scripts with 3 CQ each (taka), not student fees
 export const cost = { manual: 3000, aiLow: 800, aiHigh: 1600 };
