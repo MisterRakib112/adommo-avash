@@ -2,14 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { Chip, Container } from "@/components/ui";
-import { API_URL } from "@/lib/api";
 import { dur, ease, exit } from "@/lib/motion";
 import { RevealGroup, RevealItem, SectionHeader } from "./Reveal";
 import TeacherCard from "./TeacherCard";
 import { useTeachers } from "./TeachersProvider";
 
 const ALL = "All";
-const SITE = API_URL.replace(/\/api\/?$/, ""); // photoUrl already starts with /api
 const MAX_TILT = 6; // degrees
 
 // Phones: a swipe row that bleeds to the screen edges. From 640px: centred rows of 2, then 3.
@@ -75,7 +73,8 @@ export default function Teachers() {
               <RevealGroup as="ul" className={row} {...(filtered && { initial: false })}>
                 {shown.map((t) => (
                   <RevealItem as="li" key={t.id} className={cell} onPointerMove={tilt}>
-                    <TeacherCard {...t} photo={t.photoUrl && SITE + t.photoUrl} />
+                    {/* Loaded from this website, not the API: app/api/public/teachers/[id]/photo */}
+                    <TeacherCard {...t} photo={t.photoUrl?.replace("/?", "?")} />
                   </RevealItem>
                 ))}
               </RevealGroup>
