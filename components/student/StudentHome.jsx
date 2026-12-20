@@ -177,9 +177,9 @@ function Week({ days, today, streak }) {
 }
 
 const ACTIONS = [
-  { label: "Practice 10 questions", href: "/student/practice", icon: "pencil", color: "var(--metric-questions)", soon: true },
+  { label: "Practice 10 questions", href: "/student/practice", icon: "pencil", color: "var(--metric-questions)" },
   { label: "My routine", href: "/student/routine", icon: "calendar", color: "var(--metric-study)" },
-  { label: "Mistake book", href: "/student/mistakes", icon: "book", color: "var(--metric-wrong)", soon: true },
+  { label: "Mistake book", href: "/student/mistakes", icon: "book", color: "var(--metric-wrong)" },
   { label: "Ask a teacher", href: "/student/ask", icon: "ask", color: "var(--metric-exams)", soon: true },
 ];
 

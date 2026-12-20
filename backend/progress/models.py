@@ -48,3 +48,48 @@ class DailyActivity(models.Model):
     @property
     def has_activity(self):
         return self.questions_answered > 0 or self.study_minutes > 0
+
+
+class PracticeSet(models.Model):
+    """One round of practice: the questions the server gave to one student."""
+
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="practice_sets")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Set {self.pk} of {self.student_id}"
+
+
+class PracticeAnswer(models.Model):
+    """One question of a set. The row is made with the set and filled once, so an answer cannot count twice."""
+
+    practice_set = models.ForeignKey(PracticeSet, on_delete=models.CASCADE, related_name="answers")
+    # CASCADE: practice must not stop a teacher from deleting a question
+    question = models.ForeignKey("questions.Question", on_delete=models.CASCADE, related_name="practice_answers")
+    chosen = models.CharField(max_length=1, blank=True, default="")  # the option label; options are remade on every edit
+    is_correct = models.BooleanField(default=False)
+    seconds = models.PositiveIntegerField(default=0)
+    answered_at = models.DateTimeField(null=True, blank=True)  # null = not answered yet
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["practice_set", "question"], name="question_once_per_set")]
+
+
+class Mistake(models.Model):
+    """The mistake book. A wrong answer adds the question; one correct answer, anywhere in practice, removes it."""
+
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="mistakes")
+    question = models.ForeignKey("questions.Question", on_delete=models.CASCADE)
+    wrong_at = models.DateTimeField()  # the last time it was answered wrong
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["student", "question"], name="one_mistake_per_question")]
+
+
+class Bookmark(models.Model):
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="bookmarks")
+    question = models.ForeignKey("questions.Question", on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["student", "question"], name="one_bookmark_per_question")]
