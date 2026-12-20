@@ -1,14 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Badge, Card } from "@/components/ui";
+import { Badge, Card, buttonClass } from "@/components/ui";
 import EmptyState from "@/components/EmptyState";
 import LoadState from "@/components/LoadState";
 import Icon from "@/components/landing/Icon";
 import { Heatmap, RingProgress, WeekStrip } from "@/components/charts";
 import ProgressTabs from "@/components/student/ProgressTabs";
+import { STUDY_EVENT } from "@/components/student/StudyTracker";
 import { useAuth } from "@/context/AuthContext";
-import { dhakaClock, formatExamTime, formatTime, timeUntil, toMinutes } from "@/lib/time";
+import { dhakaClock, formatDay, formatExamTime, formatTime, timeUntil, toMinutes } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
 import { useNow } from "@/lib/useNow";
 
@@ -16,7 +17,7 @@ import { useNow } from "@/lib/useNow";
 export default function StudentHome() {
   const { user } = useAuth();
   const now = useNow();
-  const { data, error, reload } = useApi("/student/overview/");
+  const { data, error, reload, setData } = useApi("/student/overview/");
   const clock = now && dhakaClock(now);
   const minutes = clock?.minutes;
 
@@ -28,9 +29,21 @@ export default function StudentHome() {
     if (stale) reload();
   }, [stale, minutes, reload]);
 
+  // Study time grows on the page as the tracker saves it. When the day's goal is met, the streak and week change too.
+  const metToday = data?.week.some((d) => d.date === data.today.date && d.status === "met");
+  useEffect(() => {
+    const onStudy = ({ detail }) => {
+      setData((d) => (d?.today.date === detail.date ? { ...d, today: { ...d.today, studyMinutes: detail.studyMinutes } } : d));
+      if (detail.goalMet && !metToday) reload();
+    };
+    window.addEventListener(STUDY_EVENT, onStudy);
+    return () => window.removeEventListener(STUDY_EVENT, onStudy);
+  }, [metToday, reload, setData]);
+
   return (
     <div className="mx-auto max-w-6xl space-y-4 md:space-y-6">
-      <Greeting name={user.name} batch={user.batchName} minutes={minutes} streak={data?.streak.current} />
+      <Greeting name={user.name} batch={user.batchName} minutes={minutes} streak={data?.streak.current} badges={data?.badgeCount} />
+      {data?.catchUp && <CatchUp name={user.name} lastStudied={data.catchUp.lastStudied} />}
       {/* With data on screen, a failed refresh stays silent; the next one fixes it */}
       <LoadState loading={false} error={data ? null : error} onRetry={reload}>
         {data ? (
@@ -51,10 +64,12 @@ export default function StudentHome() {
   );
 }
 
+const textLink = "inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-4 hover:underline";
+
 // "Md. Rakib Khan" -> "Rakib"
 const firstName = (name) => name.split(/\s+/).find((w) => !/^(md|mst|mr|mrs|ms|dr)\.?$/i.test(w)) ?? name;
 
-function Greeting({ name, batch, minutes, streak }) {
+function Greeting({ name, batch, minutes, streak, badges }) {
   const part = minutes >= 17 * 60 || minutes < 4 * 60 ? "evening" : minutes >= 12 * 60 ? "afternoon" : "morning";
   return (
     <div>
@@ -69,8 +84,30 @@ function Greeting({ name, batch, minutes, streak }) {
             {streak ? `${streak}-day streak` : "Start your streak today"}
           </span>
         )}
+        {badges > 0 && (
+          <Link href="/student/profile" className="press relative inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold before:absolute before:-inset-y-1 before:inset-x-0">
+            <Icon name="trophy" size={16} className="text-(--metric-exams)" />
+            {badges} {badges === 1 ? "badge" : "badges"}
+          </Link>
+        )}
       </div>
     </div>
+  );
+}
+
+// After a missed study day, until they study again
+function CatchUp({ name, lastStudied }) {
+  return (
+    <section aria-label="Catch up" className="flex flex-col gap-4 rounded-2xl border border-accent bg-accent/10 p-5 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 className="text-lg font-semibold wrap-break-word">Let&apos;s catch up, {firstName(name)}</h2>
+        <p className="mt-1 text-sm text-muted">Your work up to {formatDay(lastStudied)} is all saved. A short session today gets you going again.</p>
+      </div>
+      <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+        <Link href="/student/focus" className={buttonClass("primary")}>Start the focus timer</Link>
+        <Link href="/student/practice" className={buttonClass("outline")}>Practice 10 questions</Link>
+      </div>
+    </section>
   );
 }
 
@@ -96,7 +133,7 @@ function NextClass({ next, minutes }) {
         <p className="text-lg font-semibold tabular-nums">
           {live ? `Ends in ${duration(toMinutes(next.end) - minutes)}` : `Starts in ${duration(toMinutes(next.start) - minutes)}`}
         </p>
-        <Link href={routine.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-4 hover:underline">{routine.label}</Link>
+        <Link href={routine.href} className={textLink}>{routine.label}</Link>
       </div>
     </Card>
   );
@@ -113,13 +150,14 @@ function Goals({ today, metrics, userId }) {
   const done = list.some((m) => m.key !== "video" && m.value >= m.goal);
   const started = list.some((m) => m.value > 0);
   return (
-    <Card title="Today's goals">
+    <Card title="Today's goals" action={<Link href="/student/profile" className={textLink}>Change goals</Link>}>
       <div className="flex flex-wrap justify-around gap-4">
         {list.map((m) => <GoalRing key={m.key} {...m} storageKey={`avash_goal_${userId}_${m.key}_${today.date}`} />)}
       </div>
       <p className="mt-4 text-center text-sm text-muted">
         {done ? "Goal met today. Great work!" : started ? "Good start! Reach one of these goals and today counts." : "A fresh day. One question is enough to get going."}
       </p>
+      <p className="mt-1 text-center"><Link href="/student/focus" className={textLink}>Start the focus timer</Link></p>
     </Card>
   );
 }

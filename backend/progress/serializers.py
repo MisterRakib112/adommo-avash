@@ -4,7 +4,7 @@ from questions.models import Question
 from questions.serializers import OptionSerializer
 
 from . import services
-from .models import DailyActivity, StudentGoal
+from .models import DailyActivity, FocusTimer, StudentGoal
 
 
 class StudentGoalSerializer(serializers.ModelSerializer):
@@ -16,7 +16,18 @@ class StudentGoalSerializer(serializers.ModelSerializer):
 class ActivityDaySerializer(serializers.ModelSerializer):
     class Meta:
         model = DailyActivity
-        fields = ["date", "questions_answered", "questions_correct", "study_minutes"]
+        fields = ["date", "questions_answered", "questions_correct", "study_minutes", "focus_minutes"]
+
+
+class HeartbeatSerializer(serializers.Serializer):
+    seconds = serializers.IntegerField(min_value=1)  # the server caps it
+
+
+class FocusTimerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FocusTimer
+        fields = ["minutes", "started_at", "ends_at"]
+        read_only_fields = ["started_at"]
 
 
 class PracticeOptionSerializer(OptionSerializer):

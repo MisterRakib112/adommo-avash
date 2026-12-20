@@ -10,8 +10,8 @@ from availability.views import AvailabilityRequestViewSet
 from exams import student_views as student_exams
 from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
-from progress.views import (activity, bookmark, bookmarks, goals, mistakes, overview, practice, practice_answer,
-                            practice_sets)
+from progress.views import (activity, badges, bookmark, bookmarks, focus, focus_log, goals, heartbeat, mistakes, overview,
+                            practice, practice_answer, practice_sets)
 from questions.views import QuestionViewSet
 from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
 from website.views import FeePlanViewSet, public_fees, public_teacher_photo, public_teachers
@@ -45,6 +45,10 @@ api = [
     path("student/overview/", overview),
     path("student/activity/", activity),
     path("student/goals/", goals),
+    path("student/heartbeat/", heartbeat),
+    path("student/focus/", focus),
+    path("student/focus/log/", focus_log),
+    path("student/badges/", badges),
     path("student/practice/", practice),
     path("student/practice/sets/", practice_sets),
     path("student/practice/sets/<int:pk>/answer/", practice_answer),

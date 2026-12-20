@@ -17,7 +17,10 @@ const ANSWERS = [
   { name: "Wrong", color: "var(--metric-wrong)" },
 ];
 const MARKS = [{ name: "Marks", color: "var(--metric-exams)" }];
-const STUDY = [{ name: "Study time", color: "var(--metric-study)" }];
+const STUDY = [
+  { name: "On this site", color: "var(--metric-study)" },
+  { name: "Focus timer (logged by you)", color: "var(--metric-focus)" },
+];
 
 export default function ProgressTabs({ studyGoal }) {
   const id = useId();
@@ -110,7 +113,11 @@ function Charts({ rows, study, studyGoal }) {
         series={STUDY}
         unit="min"
         target={{ label: "Goal", value: studyGoal }}
-        data={rows.map((d) => ({ ...base(d), values: [d.studyMinutes] }))}
+        data={rows.map(({ focusMinutes = 0, ...d }) => ({ // 0: the site can be newer than the API for a few minutes
+          ...base(d),
+          values: [d.studyMinutes - focusMinutes, focusMinutes],
+          text: focusMinutes ? `${formatDay(d.date)}: ${d.studyMinutes} min, ${focusMinutes} with the focus timer` : `${formatDay(d.date)}: ${d.studyMinutes} min`,
+        }))}
       />
     );
   }

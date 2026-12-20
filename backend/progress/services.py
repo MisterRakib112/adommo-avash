@@ -3,17 +3,22 @@ from datetime import timedelta
 
 from django.db import transaction
 from django.db.models import Exists, F, OuterRef, Sum
+from django.db.models.functions import Greatest
 from django.utils import timezone
 
 from exams.models import ExamQuestion, open_exam_ids
 from questions.models import ENABLED_LEVELS, Question
 
-from .models import DailyActivity, Mistake, PracticeAnswer, PracticeSet, StudentGoal
+from .models import DailyActivity, FocusTimer, Mistake, PracticeAnswer, PracticeSet, StudentGoal
 
 FRIDAY = 4
 HEATMAP_WEEKS = 12
 SET_SIZE = 10
 MAX_ANSWER_SECONDS = 120  # a longer wait on one question is not study time
+MAX_BEAT_SECONDS = 60
+MAX_DAY_SECONDS = 12 * 60 * 60  # tracked and focus time together
+TIMER_KEPT = timedelta(hours=12)  # a focus timer nobody logged is forgotten after this
+REAL_STUDY_MINUTES = 10  # just opening the site is not a study day yet
 
 
 def goal_for(student):
@@ -53,6 +58,65 @@ def record_activity(student, *, questions_answered=0, questions_correct=0, pract
     )
     return refresh_goal_met(student, date)
 
+
+# ---- Study time ----
+
+def lock_day(student, date):
+    """The row of one day, locked until the transaction ends."""
+    DailyActivity.objects.get_or_create(student=student, date=date)
+    return DailyActivity.objects.select_for_update().get(student=student, date=date)
+
+
+def within_day_limit(day, seconds):
+    return max(0, min(seconds, MAX_DAY_SECONDS - day.active_seconds - day.focus_seconds))
+
+
+@transaction.atomic
+def heartbeat(student, seconds):
+    """Active time on the site since the last heartbeat. Never more than the time that really passed,
+    so two open tabs or a repeated request cannot count twice."""
+    now = timezone.now()
+    day = lock_day(student, timezone.localdate(now))
+    passed = round((now - day.last_beat_at).total_seconds()) if day.last_beat_at else MAX_BEAT_SECONDS
+    seconds = within_day_limit(day, min(seconds, MAX_BEAT_SECONDS, passed))
+    DailyActivity.objects.filter(pk=day.pk).update(last_beat_at=now)
+    timer = focus_timer(student)
+    if timer and now < timer.ends_at:
+        during = min(seconds, int((now - timer.started_at).total_seconds()))
+        FocusTimer.objects.filter(pk=timer.pk).update(counted_seconds=F("counted_seconds") + during)
+    return record_activity(student, active_seconds=seconds)
+
+
+def focus_timer(student):
+    return FocusTimer.objects.filter(student=student, started_at__gt=timezone.now() - TIMER_KEPT).first()
+
+
+def start_focus(student, minutes):
+    """A timer that is already there stays, so a double tap or a second phone cannot restart it."""
+    now = timezone.now()
+    FocusTimer.objects.filter(student=student, started_at__lte=now - TIMER_KEPT).delete()
+    return FocusTimer.objects.get_or_create(student=student, defaults={"minutes": minutes, "started_at": now})[0]
+
+
+@transaction.atomic
+def log_focus(student):
+    """Add the focus time to the day it started and remove the timer. Returns the seconds of the session,
+    0 when there is no timer (a repeated request)."""
+    timer = focus_timer(student)
+    if not timer:
+        return 0
+    date = timezone.localdate(timer.started_at)
+    day = lock_day(student, date)  # the day first, the same order as heartbeat
+    timer = FocusTimer.objects.filter(pk=timer.pk).first()
+    if not timer:
+        return 0
+    seconds = min(int((timezone.now() - timer.started_at).total_seconds()), timer.minutes * 60)
+    timer.delete()
+    record_activity(student, focus_seconds=within_day_limit(day, seconds - timer.counted_seconds), date=date)
+    return seconds
+
+
+# ---- Streak and calendar ----
 
 def study_day_before(day):
     """The day before, jumping over Friday."""
@@ -98,6 +162,18 @@ def week_strip(days, today):
     return [{"date": d, "status": status(d)} for d in (start + timedelta(days=i) for i in range(7))]
 
 
+def catch_up(days, today):
+    """The last study day of a student who missed at least one since, else None. days = {date: DailyActivity}.
+    None again as soon as they study today, and on Fridays."""
+    def studied(day):
+        return day.questions_answered > 0 or day.study_minutes >= REAL_STUDY_MINUTES
+
+    last = max((date for date, day in days.items() if studied(day)), default=None)
+    if last is None or today.weekday() == FRIDAY or last >= study_day_before(today):
+        return None
+    return {"last_studied": last}
+
+
 def heatmap_start(today):
     return saturday_of(today) - timedelta(weeks=HEATMAP_WEEKS - 1)
 
@@ -123,6 +199,31 @@ def next_class(sessions, now):
     s = left[0]
     return {"subject": s["subject_name"], "teacher": s["teacher_name"], "room": s["room_name"],
             "start": s["start_time"], "end": s["end_time"], "is_live": s["start_time"] <= clock}
+
+
+# ---- Badges ----
+
+# (what is counted, how much is needed, name). Read from the saved activity, so there is nothing to keep in step.
+BADGES = [
+    ("questions", 10, "First ten"), ("questions", 100, "Century"), ("questions", 1000, "Thousand club"),
+    ("study", 1, "First hour"), ("study", 10, "Ten hours"), ("study", 100, "Hundred hours"),
+    ("streak", 3, "Warming up"), ("streak", 6, "Full week"), ("streak", 30, "On fire"),
+    ("exams", 1, "First exam"), ("exams", 5, "Regular"), ("exams", 20, "Exam pro"),
+]
+
+
+def badges(student, best_streak):
+    on_site = Greatest(F("active_seconds"), F("practice_seconds") + F("exam_seconds") + F("video_seconds"))
+    total = DailyActivity.objects.filter(student=student).aggregate(
+        questions=Sum("questions_answered"), seconds=Sum(on_site + F("focus_seconds")))
+    values = {
+        "questions": total["questions"] or 0,
+        "study": (total["seconds"] or 0) // 3600,
+        "streak": best_streak,
+        "exams": student.exam_attempts.filter(counted_at__isnull=False).count(),
+    }
+    return [{"metric": metric, "target": target, "name": name, "value": min(values[metric], target),
+             "earned": values[metric] >= target} for metric, target, name in BADGES]
 
 
 # ---- Practice ----

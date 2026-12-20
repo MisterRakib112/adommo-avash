@@ -50,7 +50,7 @@ class ProgressBase(Base):
 
 class AccessTests(ProgressBase):
     def test_students_only(self):
-        for path in ("overview/", "activity/", "goals/"):
+        for path in ("overview/", "activity/", "goals/", "heartbeat/", "focus/", "focus/log/", "badges/"):
             self.client.credentials()
             self.get(path, 401)
             for who in (ADMIN, KARIM):
@@ -223,6 +223,135 @@ class GoalAndActivityTests(ProgressBase):
         self.assertEqual(rows[-1]["date"], TUE.isoformat())
         self.assertEqual(len(self.get("activity/?days=30")), 30)
         self.get("activity/?days=9999", 400)
+
+
+class StudyTimeTests(ProgressBase):
+    def setUp(self):
+        super().setUp()
+        self.login(RAFI)  # on Tuesday at 12:00
+
+    def beat(self, seconds=30):
+        res = self.client.post("/api/student/heartbeat/", {"seconds": seconds}, format="json")
+        self.assertEqual(res.status_code, 200, res.content)
+        return res.json()
+
+    def focus(self, method="get", path="", status=200, **data):
+        res = getattr(self.client, method)(f"/api/student/focus/{path}", data or None, format="json")
+        self.assertEqual(res.status_code, status, res.content)
+        return res.json()
+
+    def row(self, day=TUE):
+        return DailyActivity.objects.get(student=self.rafi, date=day)
+
+    def test_heartbeat_limits(self):
+        self.beat(9999)
+        self.assertEqual(self.row().active_seconds, 60)  # at most 60 each time
+        self.beat(30)
+        self.assertEqual(self.row().active_seconds, 60)  # no time has passed: a second tab or a repeat
+        self.at(TUE, "12:01")
+        self.assertEqual(self.beat(30), {"date": TUE.isoformat(), "studyMinutes": 1, "goalMet": False})
+        self.assertEqual(self.row().active_seconds, 90)
+        for bad in (0, -5, "abc"):
+            self.assertEqual(self.client.post("/api/student/heartbeat/", {"seconds": bad}, format="json").status_code, 400)
+
+    def test_day_limit(self):
+        DailyActivity.objects.create(student=self.rafi, date=TUE, active_seconds=11 * 3600, focus_seconds=3600 - 20)
+        self.beat(60)
+        self.assertEqual(self.row().active_seconds, 11 * 3600 + 20)
+
+    def test_focus_timer_counts_once(self):
+        self.assertIsNone(self.focus()["timer"])
+        self.focus("post", minutes=25)
+        self.at(TUE, "12:05")
+        self.assertEqual(self.focus("post", minutes=60)["timer"]["minutes"], 25)  # the running one stays
+        self.at(TUE, "13:30")
+        done = self.focus("post", "log/")
+        self.assertEqual((done["loggedMinutes"], done["focusMinutesToday"], done["timer"]), (25, 25, None))
+        self.assertEqual(self.focus("post", "log/")["loggedMinutes"], 0)
+        self.assertEqual(self.row().focus_seconds, 25 * 60)
+
+    def test_site_time_during_the_timer_is_not_counted_twice(self):
+        self.focus("post", minutes=15)
+        self.at(TUE, "12:01")
+        self.beat(60)  # inside the timer
+        self.at(TUE, "12:20")
+        self.beat(60)  # after it ended
+        self.focus("post", "log/")
+        day = self.row()
+        self.assertEqual((day.active_seconds, day.focus_seconds, day.study_minutes), (120, 14 * 60, 16))
+
+    def test_stopping_early_and_throwing_away(self):
+        self.focus("post", minutes=45)
+        self.at(TUE, "12:10")
+        self.assertEqual(self.focus("post", "log/")["loggedMinutes"], 10)
+        self.focus("post", minutes=45)
+        self.at(TUE, "12:30")
+        self.assertIsNone(self.focus("delete")["timer"])
+        self.assertEqual(self.row().focus_seconds, 600)
+
+    def test_focus_counts_for_the_day_it_started(self):
+        self.at(TUE, "23:50")
+        self.focus("post", minutes=60)
+        self.at(WED, "01:00")
+        self.assertEqual(self.focus("post", "log/")["focusMinutesToday"], 0)
+        self.assertTrue(self.row().goal_met)
+
+    def test_forgotten_timer(self):
+        self.focus("post", minutes=25)
+        self.at(WED, "00:01")
+        self.assertIsNone(self.focus()["timer"])
+        self.assertEqual(self.focus("post", "log/")["loggedMinutes"], 0)
+        self.assertEqual(self.focus("post", minutes=15)["timer"]["minutes"], 15)
+
+    def test_timer_length(self):
+        for minutes in (4, 121, "abc"):
+            self.focus("post", status=400, minutes=minutes)
+        self.focus("post", status=400)
+
+    def test_focus_minutes_in_the_activity(self):
+        DailyActivity.objects.create(student=self.rafi, date=TUE, active_seconds=600, focus_seconds=900)
+        row = self.get("activity/?days=7")[-1]
+        self.assertEqual((row["studyMinutes"], row["focusMinutes"]), (25, 15))
+
+
+class CatchUpAndBadgeTests(ProgressBase):
+    def setUp(self):
+        super().setUp()
+        self.login(RAFI)
+
+    def studied(self, day, **data):
+        DailyActivity.objects.create(student=self.rafi, date=day, **(data or {"questions_answered": 1}))
+
+    def test_catch_up(self):
+        self.assertIsNone(self.get()["catchUp"])  # new students have nothing to catch up on
+        self.studied(SUN)
+        self.assertEqual(self.get()["catchUp"], {"lastStudied": SUN.isoformat()})
+        self.studied(MON, active_seconds=120)  # only opened the site
+        self.assertEqual(self.get()["catchUp"], {"lastStudied": SUN.isoformat()})
+        self.studied(TUE)  # back today
+        self.assertIsNone(self.get()["catchUp"])
+
+    def test_no_catch_up_over_a_friday(self):
+        self.studied(THU)
+        self.at(FRI)
+        self.assertIsNone(self.get()["catchUp"])
+        self.at(FRI + timedelta(days=1))
+        self.assertIsNone(self.get()["catchUp"])
+        self.at(FRI + timedelta(days=2))
+        self.assertIsNotNone(self.get()["catchUp"])
+
+    def earned(self):
+        return [b["name"] for b in self.get("badges/") if b["earned"]]
+
+    def test_badges(self):
+        self.met(SAT, SUN, MON, student=self.other)
+        self.assertEqual((self.earned(), self.get()["badgeCount"]), ([], 0))
+        for day in (SAT, SUN, MON):
+            self.studied(day, questions_answered=4, active_seconds=900, practice_seconds=600, focus_seconds=600, goal_met=True)
+        self.assertEqual(self.earned(), ["First ten", "First hour", "Warming up"])
+        self.assertEqual(self.get()["badgeCount"], 3)
+        century = next(b for b in self.get("badges/") if b["name"] == "Century")
+        self.assertEqual((century["value"], century["target"]), (12, 100))
 
 
 class SeedTests(ProgressBase):

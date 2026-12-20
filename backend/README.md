@@ -89,6 +89,9 @@ All start with `/api/`. Every request except login, register and the batch list 
 | `student/overview/` | students | Everything on the student home page |
 | `student/activity/?days=7` or `30` | students | Daily rows for the charts |
 | `student/goals/` | students | Read and change daily goals |
+| `student/heartbeat/` | students | Adds active study time, sent every 30 seconds |
+| `student/focus/`, `student/focus/log/` | students | Focus timer: start, see, throw away; add its time to the day |
+| `student/badges/` | students | Badges and how far each one is |
 | `student/practice/` | students | Subjects and chapters to practise |
 | `student/practice/sets/` | students | POST: a new set of up to 10 questions, without answers |
 | `student/practice/sets/{id}/answer/` | students | POST one answer, get the correct option and explanation |
