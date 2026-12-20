@@ -8,6 +8,9 @@ import { Badge, Button } from "@/components/ui";
 import { NAV, ROLE_LABEL } from "@/lib/navConfig";
 import NotificationBell from "@/components/NotificationBell";
 import Logo from "@/components/landing/Logo";
+import Icon from "@/components/landing/Icon";
+import { TeacherPhoto } from "@/components/landing/TeacherCard";
+import TabBar from "@/components/student/TabBar";
 
 // The frame around every dashboard page: sidebar + top bar.
 // Used by app/admin/layout.jsx, app/teacher/layout.jsx and app/student/layout.jsx.
@@ -55,6 +58,9 @@ function Shell({ role, children }) {
     router.replace("/login");
   }
 
+  // Students get a bottom tab bar on phones instead of the slide-in menu
+  const isStudent = role === "student";
+
   return (
     <div className="flex min-h-dvh bg-canvas text-ink">
       {/* Desktop sidebar */}
@@ -63,7 +69,7 @@ function Shell({ role, children }) {
       </aside>
 
       {/* Mobile drawer: stays mounted so it can slide out as well as in; inert while closed */}
-      <div data-open={menuOpen} inert={!menuOpen} className="group/menu fixed inset-0 z-40 not-data-[open=true]:pointer-events-none md:hidden">
+      {!isStudent && <div data-open={menuOpen} inert={!menuOpen} className="group/menu fixed inset-0 z-40 not-data-[open=true]:pointer-events-none md:hidden">
         <div
           className="absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-[170ms] ease-out group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:duration-(--dur-base)"
           onClick={() => setMenuOpen(false)}
@@ -74,11 +80,13 @@ function Shell({ role, children }) {
         >
           <Sidebar role={role} pathname={pathname} onNavigate={() => setMenuOpen(false)} />
         </aside>
-      </div>
+      </div>}
+      {isStudent && <TabBar pathname={pathname} onLogout={handleLogout} />}
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line bg-surface px-4 md:px-6">
-          <button
+          {isStudent && <div className="md:hidden"><Logo href="/student" /></div>}
+          {!isStudent && <button
             ref={menuButton}
             className="press -ml-2 grid size-11 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-ink md:hidden"
             onClick={() => setMenuOpen(true)}
@@ -88,22 +96,22 @@ function Shell({ role, children }) {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-          </button>
+          </button>}
           <div className="hidden md:block" />
 
           <div className="flex items-center gap-2 sm:gap-3">
             <NotificationBell />
-            <div className="hidden text-right sm:block">
+            {!isStudent && <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold leading-tight">{user?.name}</p>
               <Badge color="violet">{ROLE_LABEL[role]}</Badge>
-            </div>
-            <Button variant="outline" size="sm" onClick={handleLogout}>
+            </div>}
+            <Button variant="outline" size="sm" onClick={handleLogout} className={isStudent ? "max-md:hidden" : ""}>
               Log out
             </Button>
           </div>
         </header>
 
-        <main ref={main} className="flex-1 p-4 md:p-6 lg:p-8">
+        <main ref={main} className={`flex-1 p-4 md:p-6 lg:p-8 ${isStudent ? "max-md:pb-[calc(5.5rem+env(safe-area-inset-bottom))]" : ""}`}>
           {children}
         </main>
       </div>
@@ -112,11 +120,21 @@ function Shell({ role, children }) {
 }
 
 function Sidebar({ role, pathname, onNavigate }) {
+  const { user } = useAuth();
   return (
     <nav aria-label="Dashboard" className="flex h-full flex-col">
       <div className="flex h-16 items-center border-b border-line px-5">
         <Logo href={`/${role}`} onClick={onNavigate} />
       </div>
+      {role === "student" && (
+        <div className="mx-3 mt-3 flex items-center gap-3 rounded-2xl border border-line bg-surface-2 p-3">
+          <span className="teacher-ring shrink-0"><TeacherPhoto name={user.name} className="size-11 text-sm" /></span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-xs text-muted">{user.batchName}</p>
+          </div>
+        </div>
+      )}
       <ul className="flex-1 space-y-1 overflow-y-auto p-3">
         {NAV[role].map((item) => {
           const active = pathname === item.href;
@@ -126,12 +144,13 @@ function Sidebar({ role, pathname, onNavigate }) {
                 href={item.href}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                className={`press relative flex min-h-11 items-center rounded-xl px-3 text-sm font-medium [--press-scale:0.98] ${
+                className={`press relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium [--press-scale:0.98] ${
                   active
                     ? "bg-accent/10 font-semibold text-accent before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-accent"
                     : "text-muted hover:bg-surface-2 hover:text-ink"
                 }`}
               >
+                {item.icon && <Icon name={item.icon} size={20} />}
                 {item.label}
               </Link>
             </li>

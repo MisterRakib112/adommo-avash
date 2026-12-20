@@ -1,5 +1,5 @@
-import DashboardHome from "@/components/DashboardHome";
+import StudentHome from "@/components/student/StudentHome";
 
 export default function Page() {
-  return <DashboardHome role="student" />;
+  return <StudentHome />;
 }

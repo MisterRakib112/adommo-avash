@@ -13,6 +13,16 @@
   --brand-amber: #fbbf24;
   --brand-green: #34d399;
 
+  /* Student progress: one meaning per colour, everywhere. Charts use only these. */
+  --metric-questions: var(--brand-violet);
+  --metric-study: var(--brand-cyan);
+  --metric-video: var(--brand-pink);
+  --metric-exams: var(--brand-amber);
+  --metric-correct: var(--brand-green);
+  --metric-wrong: #f87171;
+  --metric-streak-from: var(--brand-amber);
+  --metric-streak-to: var(--brand-pink);
+
   /* Motion. lib/motion.ts holds the same values for Motion (JS). Keep both in step. */
   --dur-press: 140ms;   /* :active feedback */
   --dur-fast: 180ms;    /* hover, chips, tooltips, all dashboard feedback */
@@ -147,8 +157,13 @@
 
 /* ---------- Public site ---------- */
 /* Dark page colour reaches the overscroll area too */
-body:has([data-public]) {
+body:has([data-public], [data-student]) {
   background: var(--brand-bg);
+}
+@media (width < 48rem) {
+  body:has([data-student]) {
+    --toast-bottom: calc(5rem + env(safe-area-inset-bottom)); /* above the bottom tab bar */
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:has([data-public]) {
@@ -181,6 +196,72 @@ body:has([data-public]) {
 @keyframes progress-grow {
   from { scale: 0 1; }
   to { scale: 1 1; }
+}
+
+/* ---------- Charts (components/charts) ----------
+   [data-draw] is on the chart until its first animation ends, so each chart draws only once. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.count-up {
+  counter-reset: count var(--count);
+}
+.count-up::after {
+  content: counter(count);
+}
+.ring-value {
+  stroke-dasharray: 100;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ring-value {
+    transition: stroke-dashoffset var(--dur-base) var(--ease-out);
+  }
+  [data-draw] :is(.ring-value, .chart-line) {
+    stroke-dasharray: 100;
+    animation: chart-draw 560ms var(--ease-out);
+  }
+  [data-draw] .chart-bars {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: chart-grow 560ms var(--ease-out);
+  }
+  [data-draw] .chart-fade {
+    animation: fade-in 560ms var(--ease-out);
+  }
+  [data-draw] .count-up {
+    animation: count-up 560ms var(--ease-out);
+  }
+  /* A daily goal was reached: the ring pops and glows once */
+  .ring-done {
+    position: relative;
+    animation: ring-pop 560ms var(--ease-out);
+  }
+  .ring-done::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    box-shadow: 0 0 32px 4px var(--metric-correct);
+    opacity: 0;
+    animation: ring-glow 560ms var(--ease-out);
+  }
+}
+@keyframes chart-draw {
+  from { stroke-dashoffset: 100; }
+}
+@keyframes chart-grow {
+  from { transform: scaleY(0); }
+}
+@keyframes count-up {
+  from { --count: 0; }
+}
+@keyframes ring-pop {
+  45% { transform: scale(1.08); }
+}
+@keyframes ring-glow {
+  45% { opacity: 0.8; }
 }
 
 /* ---------- Hero ---------- */

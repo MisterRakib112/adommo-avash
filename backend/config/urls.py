@@ -9,6 +9,7 @@ from accounts.views import LoginView, MeView, RegisterView, StudentViewSet, Teac
 from availability.views import AvailabilityRequestViewSet
 from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
+from progress.views import activity, goals, overview
 from questions.views import QuestionViewSet
 from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
 from website.views import FeePlanViewSet, public_fees, public_teacher_photo, public_teachers
@@ -39,6 +40,9 @@ api = [
     path("notifications/", my_notifications),
     path("notifications/read-all/", mark_all_read),
     path("dashboard/", dashboard),
+    path("student/overview/", overview),
+    path("student/activity/", activity),
+    path("student/goals/", goals),
     path("public/teachers/", public_teachers),
     path("public/teachers/<int:pk>/photo/", public_teacher_photo),
     path("public/fees/", public_fees),
