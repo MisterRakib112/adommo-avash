@@ -248,5 +248,5 @@ class QueryCountTests(PracticeBase):
         add(practice_set["questions"][1:])
         self.add_questions(3, chapter="Sound")
         self.assertEqual({name: self.count(call) for name, call in calls.items()}, few)
-        self.assertLessEqual(max(few.values()), 8)
+        self.assertLessEqual(max(few.values()), 10)
         self.assertEqual(PracticeAnswer.objects.filter(answered_at__isnull=False).count(), 10)

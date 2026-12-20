@@ -4,7 +4,7 @@ import { Card } from "@/components/ui";
 import EmptyState from "@/components/EmptyState";
 import LoadState from "@/components/LoadState";
 import { BarChart } from "@/components/charts";
-import { formatDay, weekdayShort } from "@/lib/time";
+import { dhakaClock, formatDay, weekdayShort } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
 
 const TABS = [
@@ -16,6 +16,7 @@ const ANSWERS = [
   { name: "Correct", color: "var(--metric-correct)" },
   { name: "Wrong", color: "var(--metric-wrong)" },
 ];
+const MARKS = [{ name: "Marks", color: "var(--metric-exams)" }];
 const STUDY = [{ name: "Study time", color: "var(--metric-study)" }];
 
 export default function ProgressTabs({ studyGoal }) {
@@ -58,7 +59,7 @@ export default function ProgressTabs({ studyGoal }) {
       </div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${TABS[tab].key}`} className="min-h-66 pt-4">
         {TABS[tab].key === "exams" ? (
-          <EmptyState icon="clipboard" text="Your exam marks will appear here after your first online exam." />
+          <Exams />
         ) : (
           <LoadState loading={!data} error={error} onRetry={reload}>
             {/* While the other period loads, the old chart stays, dimmed */}
@@ -69,6 +70,31 @@ export default function ProgressTabs({ studyGoal }) {
         )}
       </div>
     </Card>
+  );
+}
+
+// The last 10 exams, oldest first, in percent, because not every exam has the same full marks
+function Exams() {
+  const { data, error, reload } = useApi("/student/results/");
+  const exams = data?.slice(0, 10).reverse() ?? [];
+  return (
+    <LoadState loading={!data} error={data ? null : error} onRetry={reload}>
+      {exams.length === 0 ? (
+        <EmptyState icon="clipboard" text="Your exam marks will appear here after your first online exam." action={{ href: "/student/exams", label: "See exams" }} />
+      ) : (
+        <BarChart
+          label={`Exam marks, last ${exams.length} ${exams.length === 1 ? "exam" : "exams"}`}
+          series={MARKS}
+          unit="%"
+          target={{ label: "Full marks", value: 100 }}
+          data={exams.map((e) => {
+            const day = formatDay(dhakaClock(new Date(e.startAt).getTime()).date);
+            const percent = Math.round((100 * e.score) / e.totalMarks);
+            return { label: `${e.title}, ${day}`, tick: day, values: [percent], text: `${e.title}: ${e.score} of ${e.totalMarks}` };
+          })}
+        />
+      )}
+    </LoadState>
   );
 }
 

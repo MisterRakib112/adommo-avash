@@ -44,7 +44,7 @@ class Question(models.Model):
     text = models.TextField()
     explanation = models.TextField(blank=True)
 
-    # How students did on this question (updated with every practice answer, see progress/services.py)
+    # How students did on this question (updated with every practice answer and finished exam)
     attempts = models.PositiveIntegerField(default=0)
     correct = models.PositiveIntegerField(default=0)
 

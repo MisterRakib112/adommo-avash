@@ -17,7 +17,7 @@ export const modules = [
     short: "Exams",
     icon: "trophy",
     title: "Online exams that show where you stand",
-    soon: true,
+    soon: false,
     points: [
       "Take daily, weekly and monthly MCQ exams on your phone, with a timer",
       "See your score and the correct answers as soon as the exam ends",

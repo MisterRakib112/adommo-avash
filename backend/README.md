@@ -11,7 +11,7 @@ The API for the Adommo Avash website. The Next.js frontend (the folder above thi
 | `routine` | Weekly class sessions (the admin's draft), published copies, clash check (`routine/clash.py`) |
 | `availability` | Availability requests, one reply per teacher, free time slots |
 | `questions` | Question bank (MCQ, versions, SSC/HSC sections, measured difficulty) |
-| `exams` | Exams built from the bank, published to batches |
+| `exams` | Exams built from the bank, published to batches; students' attempts, marks, ranks and leaderboard (rules in `exams/services.py`) |
 | `notifications` | In-app notifications (bell icon) |
 
 ## First-time setup (Windows, PowerShell)
@@ -55,6 +55,7 @@ python manage.py runserver
 | `python manage.py test` | Runs the API tests (`tests/`) |
 | `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again |
 | `python manage.py seed_activity_demo` | 60 days of made-up study activity for the demo students. Local SQLite only |
+| `python manage.py seed_exam_demo --minutes 10` | Made-up exams and marks for the demo students, one running now. After `seed_activity_demo`. Local SQLite only |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 
 ## Demo accounts (from `seed_demo`)
@@ -93,3 +94,23 @@ All start with `/api/`. Every request except login, register and the batch list 
 | `student/practice/sets/{id}/answer/` | students | POST one answer, get the correct option and explanation |
 | `student/mistakes/` | students | Mistake book: in after a wrong answer, out after one correct answer |
 | `student/bookmarks/`, `student/bookmarks/{question id}/` | students | List; PUT adds, DELETE removes |
+| `student/exams/`, `student/exams/{id}/` | students | Exams of the own batch; one exam, with its questions (no answers) while the student takes it |
+| `student/exams/{id}/start/`, `student/exams/{id}/submit/` | students | POST: start or go on; hand in |
+| `student/exams/{id}/answers/` | students | PUT `{answers: [{question, option}]}`: save. 409 = not open any more |
+| `student/results/`, `student/results/{exam id}/` | students | Marks and rank in batch, after the exam is over; one result with the correct answers |
+| `student/leaderboard/?period=daily`, `weekly` or `monthly` | students | Exam marks added up: first name, batch, marks |
+
+## Online exams: the rules
+
+- One try per exam. It ends at `start_at` + `duration_minutes` for everyone, also for a student who starts late.
+- The server keeps the time. Answers are still taken 30 seconds after the end (`GRACE` in `exams/models.py`), for slow networks.
+  Marks, ranks and correct answers are sent only after that.
+- Every answer is saved at once. An attempt that was never handed in counts with its saved answers.
+- There is no background worker. Finished attempts are added to activity, mistake book and question numbers when a student
+  opens a page (`count_finished_exams`): their own first, then up to 20 in total.
+- They count for the Dhaka day the exam started on. A past day can become a goal-met day this way, but never loses it.
+- A question without an answer gets 0 marks. It is not counted as answered and does not go into the mistake book.
+- Rank in batch: equal marks share a rank and the next one is skipped (1, 1, 3). Only students who took the exam are ranked.
+- Leaderboard: marks of all finished exams that started today, this week (from Saturday) or this month, for students of the
+  same level and version. Top 10 and the student's own place. Students with 0 marks are not listed.
+- The questions of an exam that is not over, drafts too, are left out of practice, mistake book and bookmarks.

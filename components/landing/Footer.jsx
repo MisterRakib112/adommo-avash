@@ -26,8 +26,8 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            Your class routine on your phone, for SSC and HSC students. Online exams, the leaderboard and faster CQ
-            marks are coming soon.
+            Your class routine on your phone, for SSC and HSC students, with online exams and a leaderboard for SSC.
+            Faster CQ marks are coming soon.
           </p>
         </div>
         {groups.map((g) => (
