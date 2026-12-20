@@ -280,6 +280,27 @@ class ExamTests(Base):
         self.assertEqual(self.client.post(f"/api/exams/{past}/publish/").status_code, 400)
 
 
+    def test_teacher_makes_exams_for_own_subjects_only(self):
+        self.login(ADMIN)
+        other = self.exam(title="Made by the admin").json()["id"]
+        self.login(KARIM)
+        res = self.exam()
+        self.assertEqual((res.status_code, res.json()["createdByName"]), (201, "Mr. Karim"), res.content)
+        mine = f"/api/exams/{res.json()['id']}/"
+        self.assertEqual([e["id"] for e in self.client.get("/api/exams/").json()], [res.json()["id"]])
+        self.assertIn("subject", self.exam(subject="Chemistry", questionIds=[]).json())
+        self.assertIn("subject", self.client.patch(mine, {"subject": "Chemistry", "questionIds": []}, format="json").json())
+        self.assertEqual(self.client.patch(mine, {"title": "Better title"}, format="json").status_code, 200)
+        for method, path in (("get", ""), ("patch", ""), ("delete", ""), ("post", "publish/")):
+            self.assertEqual(getattr(self.client, method)(f"/api/exams/{other}/{path}").status_code, 404, method)
+        self.login(NUSRAT)
+        self.assertEqual(self.client.post(f"{mine}publish/").status_code, 404)
+        self.login(KARIM)
+        self.assertEqual(self.client.post(f"{mine}publish/").json()["notified"], 1)
+        self.login(RAFI)
+        self.assertEqual(self.client.get("/api/exams/").status_code, 403)
+
+
 class DashboardTests(Base):
     def test_admin_and_teacher_dashboard(self):
         self.login(ADMIN)
