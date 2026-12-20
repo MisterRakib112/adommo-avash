@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 
-const SPIN = (Math.PI * 2) / 45; // idle auto-rotation: one turn in 45 s
+const SPIN = (Math.PI * 2) / 30; // idle auto-rotation: one turn in 30 s
 const TILT = THREE.MathUtils.degToRad(15); // most the scene turns towards the cursor
 const PLANET_COLORS = ["#22d3ee", "#a855f7", "#ec4899", "#fbbf24"];
 const FORMULAS = [
@@ -19,7 +19,7 @@ const FORMULAS = [
 ];
 
 /**
- * accent:  hex colour of the active role (platform, rings, light tween towards it)
+ * accent:  hex colour of the platform, rings, light and label borders
  * modules: [{ title, text }], one orbiting planet each
  * active:  false stops the render loop (hero off screen)
  * reducedMotion: nothing moves by itself and drags have no inertia. Cursor tilt, drag and planets still work
@@ -34,7 +34,7 @@ export default function HeroScene({ accent, modules, active, reducedMotion, tipR
       camera={{ fov: 38, near: 0.1, far: 100, position: [0, 1.4, 15] }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => (gl.toneMappingExposure = 1.1)}
-      style={{ touchAction: "pan-y" }}
+      style={{ touchAction: "pan-y", cursor: "grab" }}
       aria-hidden="true"
     >
       {/* Drop resolution when the GPU struggles, raise it back when it recovers */}
@@ -57,7 +57,6 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
   const dna = useRef();
   const particles = useRef();
   const platformRing = useRef();
-  const accentLight = useRef();
   const planets = useRef([]);
   const halos = useRef([]);
   const labels = useRef([]);
@@ -68,17 +67,14 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
 
   const small = size.width < 600;
   const glow = useMemo(() => makeGlowTexture(), []);
-  const color = useMemo(() => new THREE.Color(accent), []); // eslint-disable-line react-hooks/exhaustive-deps -- tweened in useFrame
-  const target = useMemo(() => new THREE.Color(), []);
-  useEffect(() => void target.set(accent), [target, accent]);
 
-  // Materials that follow the accent colour
+  // Materials in the accent colour
   const accentMats = useMemo(
     () => ({
-      platform: new THREE.MeshBasicMaterial({ map: glow, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
-      ring: new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.6 }),
+      platform: new THREE.MeshBasicMaterial({ color: accent, map: glow, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
+      ring: new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.6 }),
     }),
-    [glow]
+    [glow, accent]
   );
 
   // Camera distance follows the canvas shape, so phones see the whole orbit
@@ -116,6 +112,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
       }
     };
     const down = (e) => {
+      if (e.button !== 0) return; // a right-click menu can swallow the release and leave the drag stuck
       s.dragging = true;
       s.vel = 0; // grabbing it stops any leftover slide
       s.lastX = e.clientX;
@@ -124,7 +121,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     };
     const up = (e) => {
       s.dragging = false;
-      el.style.cursor = "";
+      el.style.cursor = ""; // back to the grab cursor set on <Canvas>
       resumeIn(e.pointerType === "mouse" ? 1500 : 2000);
     };
     const listeners = { pointerenter: enter, pointerleave: leave, pointermove: move, pointerdown: down, pointerup: up, pointercancel: up };
@@ -134,7 +131,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     };
   }, [gl]);
 
-  // Planet labels redraw when the role colour changes
+  // Planet name tags
   useEffect(() => {
     labels.current.forEach((label, i) => {
       setSpriteText(label, modules[i].title, { color: "#ffffff", fontSize: 56, weight: 700, bg: "rgba(20,11,54,.82)", border: accent, height: 0.36 });
@@ -148,11 +145,6 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     const dt = reducedMotion ? 0 : Math.min(delta, 0.05); // 0 freezes everything driven by time
     const time = (t.current += dt);
     const s = input.current;
-
-    color.lerp(target, 0.06);
-    accentMats.platform.color.copy(color);
-    accentMats.ring.color.copy(color);
-    accentLight.current.color.copy(color);
 
     center.current.rotation.y += dt * 0.3;
     center.current.position.y = Math.sin(time * 1.2) * 0.12;
@@ -215,7 +207,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
 
   function hover(i) {
     hovered.current = i;
-    gl.domElement.style.cursor = i >= 0 ? "pointer" : "";
+    if (!input.current.dragging) gl.domElement.style.cursor = i >= 0 ? "pointer" : "";
     const tip = tipRef.current;
     if (!tip) return;
     if (i >= 0) {
@@ -229,7 +221,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
     <>
       <ambientLight color="#c7bfff" intensity={0.75} />
       <directionalLight position={[4, 8, 7]} intensity={1.7} />
-      <pointLight ref={accentLight} position={[-6, 2, 4]} intensity={2.4} decay={0} />
+      <pointLight color={accent} position={[-6, 2, 4]} intensity={2.4} decay={0} />
       <pointLight color="#22d3ee" position={[6, -3, 3]} intensity={1.6} decay={0} />
 
       <group ref={root} scale={small ? 0.8 : 1}>

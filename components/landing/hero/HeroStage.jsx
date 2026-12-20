@@ -117,11 +117,6 @@ export default function HeroStage({ accent, modules }) {
             <b className="block font-semibold" />
             <span className="text-muted" />
           </div>
-          {ready && (
-            <p className="absolute inset-x-0 -bottom-2 text-center text-xs text-muted">
-              Drag to rotate · <span className="pointer-fine:hidden">tap</span><span className="hidden pointer-fine:inline">hover</span> a module
-            </p>
-          )}
         </SceneBoundary>
       )}
     </div>

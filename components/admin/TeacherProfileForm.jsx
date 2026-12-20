@@ -29,13 +29,17 @@ export default function TeacherProfileForm({ teacher, onClose, onSaved }) {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [flipped, setFlipped] = useState(false); // the preview shows the side being edited
   const fileInput = useRef(null);
 
   const photo = newPhoto === undefined ? savedPhoto : newPhoto;
   const field = (name) => ({
     value: values[name],
     error: errors[name],
-    onChange: (e) => setValues((v) => ({ ...v, [name]: e.target.value })),
+    onChange: (e) => {
+      setValues((v) => ({ ...v, [name]: e.target.value }));
+      setFlipped(name !== "designation");
+    },
   });
 
   async function pickPhoto(e) {
@@ -113,7 +117,7 @@ export default function TeacherProfileForm({ teacher, onClose, onSaved }) {
         <div>
           <p className="mb-2 text-sm font-medium">How it looks on the website</p>
           <div data-theme="dark" className="rounded-3xl bg-canvas p-4">
-            <TeacherCard {...values} name={teacher.name} subjects={teacher.subjectNames} experienceYears={Number(values.experienceYears)} photo={photo} />
+            <TeacherCard {...values} name={teacher.name} subjects={teacher.subjectNames} experienceYears={Number(values.experienceYears)} photo={photo} flipped={flipped} onFlip={setFlipped} />
           </div>
         </div>
       </div>
