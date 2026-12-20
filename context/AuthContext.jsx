@@ -7,19 +7,41 @@ import { api, getTokens, setTokens, clearTokens, LOGOUT_EVENT } from "@/lib/api"
 // After login the tokens are kept in localStorage, so a page reload keeps you logged in.
 
 const AuthContext = createContext(null);
+const RETRY = 3000;
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   // If there is a saved token we must ask the server who we are, so start in "loading"
   const [loading, setLoading] = useState(() => typeof window !== "undefined" && Boolean(getTokens()));
+  const [offline, setOffline] = useState(false); // the server did not answer that question yet
 
   useEffect(() => {
     if (!getTokens()) return;
-    api
-      .get("/auth/me/")
-      .then(setUser)
-      .catch(() => clearTokens())
-      .finally(() => setLoading(false));
+    let cancelled = false;
+    let timer;
+    async function load() {
+      try {
+        const me = await api.get("/auth/me/");
+        if (cancelled) return;
+        setUser(me);
+      } catch (err) {
+        if (cancelled) return;
+        // Only a 401 means "not logged in". A bad connection or a server error: keep the login and ask again.
+        if (err.status !== 401) {
+          setOffline(true);
+          timer = setTimeout(load, RETRY);
+          return;
+        }
+        clearTokens();
+      }
+      setOffline(false);
+      setLoading(false);
+    }
+    load();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, []);
 
   // lib/api.js fires this when the session has fully expired
@@ -57,7 +79,7 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading: loading && !user, offline, login, register, logout }}>{children}</AuthContext.Provider>;
 }
 
 // Usage: const { user, login, logout } = useAuth();
