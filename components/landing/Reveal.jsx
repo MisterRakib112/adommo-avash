@@ -56,12 +56,13 @@ export function RevealItem({ as = "div", className = "", children, ...props }) {
 }
 
 // Eyebrow + title + lead for a landing section, revealed as one group
-export function SectionHeader({ eyebrow, title, lead, align = "center", className = "" }) {
+export function SectionHeader({ eyebrow, title, lead, align = "center", className = "", ...props }) {
   return (
     <RevealGroup
       as="header"
       gap={stagger.landing}
       className={`mb-12 max-w-2xl ${align === "center" ? "mx-auto text-center" : ""} ${className}`}
+      {...props}
     >
       {eyebrow && (
         <RevealItem as="p" className="text-sm font-semibold uppercase tracking-[0.12em] text-accent">

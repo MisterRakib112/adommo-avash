@@ -266,47 +266,8 @@ body:has([data-public]) {
 }
 
 /* ── Teacher cards (TeacherCard.jsx) ──
-   The person and their details share one grid cell, so every card in a row is the same size and only
-   the content changes. Here they crossfade: that is what reduced motion and the admin preview get.
-   The landing section ([data-teachers]) adds movement, the rotating photo ring and its glow. */
-.teacher-card {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 1.5rem;
-}
-button.teacher-card {
-  cursor: pointer;
-}
-.teacher-body {
-  display: grid;
-  height: 100%;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-  color: var(--ink);
-  text-align: center;
-}
-.teacher-face {
-  grid-area: 1 / 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.5rem;
-  transition: opacity 200ms var(--ease-out);
-}
-.teacher-details {
-  justify-content: center;
-}
-.teacher-details,
-[aria-pressed="true"] .teacher-person {
-  opacity: 0;
-}
-[aria-pressed="true"] .teacher-details {
-  opacity: 1;
-}
+   The photo sits in a thin conic ring. Only the landing section ([data-teachers]) rotates the ring,
+   lights the glow and lifts the card; the admin preview stays still. */
 .teacher-ring {
   position: relative;
   display: grid;
@@ -329,7 +290,7 @@ button.teacher-card {
   transition: opacity var(--dur-base) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  [data-teachers] .teacher-card:hover .teacher-ring::after {
+  [data-teachers] li:hover > .teacher-card .teacher-ring::after {
     opacity: 0.8;
   }
 }
@@ -340,37 +301,12 @@ button.teacher-card {
   [data-teachers][data-offscreen] .teacher-ring::before {
     animation-play-state: paused;
   }
-  [data-teachers] .teacher-body {
-    transition: translate var(--dur-fast) var(--ease-out);
-  }
-  /* The person glides up and out; the details rise in line by line, and leave together, faster */
-  [data-teachers] .teacher-person {
-    transition:
-      opacity 200ms var(--ease-out),
-      translate var(--dur-slow) var(--ease-out);
-  }
-  [data-teachers] [aria-pressed="true"] .teacher-person {
-    translate: 0 -24px;
-  }
-  [data-teachers] .teacher-details > * {
-    opacity: 0;
-    translate: 0 20px;
-    transition:
-      opacity 140ms var(--ease-out),
-      translate 280ms var(--ease-out);
-  }
-  [data-teachers] [aria-pressed="true"] .teacher-details > * {
-    opacity: 1;
-    translate: none;
-    transition-duration: var(--dur-slow);
-    transition-delay: calc(var(--line-no, 0) * 45ms + 80ms);
-  }
-  .teacher-details > :nth-child(2) { --line-no: 1; }
-  .teacher-details > :nth-child(3) { --line-no: 2; }
-  .teacher-details > :nth-child(4) { --line-no: 3; }
-  .teacher-details > :nth-child(5) { --line-no: 4; }
   @media (hover: hover) and (pointer: fine) {
-    [data-teachers] .teacher-card:hover > .teacher-body {
+    [data-teachers] .teacher-card {
+      transition: translate var(--dur-fast) var(--ease-out);
+    }
+    /* Hover is on the list item, which stays still, so a lifting card cannot slip off the cursor */
+    [data-teachers] li:hover > .teacher-card {
       translate: 0 -4px;
     }
   }
