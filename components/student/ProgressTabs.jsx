@@ -113,10 +113,10 @@ function Charts({ rows, study, studyGoal }) {
         series={STUDY}
         unit="min"
         target={{ label: "Goal", value: studyGoal }}
-        data={rows.map((d) => ({
+        data={rows.map(({ focusMinutes = 0, ...d }) => ({ // 0: the site can be newer than the API for a few minutes
           ...base(d),
-          values: [d.studyMinutes - d.focusMinutes, d.focusMinutes],
-          text: d.focusMinutes ? `${formatDay(d.date)}: ${d.studyMinutes} min, ${d.focusMinutes} with the focus timer` : `${formatDay(d.date)}: ${d.studyMinutes} min`,
+          values: [d.studyMinutes - focusMinutes, focusMinutes],
+          text: focusMinutes ? `${formatDay(d.date)}: ${d.studyMinutes} min, ${focusMinutes} with the focus timer` : `${formatDay(d.date)}: ${d.studyMinutes} min`,
         }))}
       />
     );
