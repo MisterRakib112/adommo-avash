@@ -48,28 +48,6 @@ export const modules = [
   },
 ];
 
-// color: the hero accent while this role is selected (EduHero palette)
-export const roles = [
-  {
-    name: "Student",
-    icon: "cap",
-    color: "#22d3ee",
-    text: "Check today's classes or the full week, with the teacher and room for each one.",
-  },
-  {
-    name: "Teacher",
-    icon: "board",
-    color: "#a855f7",
-    text: "See your classes and share when you are free. AI-assisted CQ checking is coming soon.",
-  },
-  {
-    name: "Admin",
-    icon: "shield",
-    color: "#fbbf24",
-    text: "Create the routine, ask teachers when they are free, and manage exams.",
-  },
-];
-
 export const problems = [
   {
     icon: "calendar",

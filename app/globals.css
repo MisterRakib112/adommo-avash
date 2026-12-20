@@ -235,23 +235,10 @@ body:has([data-public]) {
   background-clip: text;
   color: transparent;
 }
-.caret {
-  display: inline-block;
-  width: 0.07em;
-  height: 0.85em;
-  margin-left: 0.06em;
-  vertical-align: -0.08em;
-  background: var(--accent);
-  animation: blink 0.8s steps(1) infinite;
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-grid::before { animation: none; }
   .rise-in { animation-name: fade-in; }
-  .caret { animation: none; }
 }
 
 /* ── Live class marker: a dot with a soft ring that grows and fades (transform + opacity) ── */
@@ -278,9 +265,46 @@ body:has([data-public]) {
   70%, to { transform: scale(2.8); opacity: 0; }
 }
 
-/* ── Teacher cards (TeacherCard.jsx) ──
-   The photo sits in a thin conic ring. Only the landing section ([data-teachers]) rotates the ring,
-   lights the glow and tilts the card; the admin preview stays still. */
+/* ── Teacher flashcards (TeacherCard.jsx) ──
+   Both faces share one grid cell, so they are always the same size. Here the back fades in over the
+   front: that is what reduced motion and the admin preview get. The landing section ([data-teachers])
+   turns the card instead, rotates the photo ring and lights its glow. */
+.teacher-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.5rem;
+}
+button.teacher-card {
+  cursor: pointer;
+}
+.teacher-turn {
+  display: grid;
+  height: 100%;
+}
+.teacher-face {
+  grid-area: 1 / 1;
+  isolation: isolate; /* or the photo ring shows through the back */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  color: var(--ink);
+  text-align: center;
+}
+.teacher-back {
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+[aria-pressed="true"] > .teacher-turn > .teacher-back {
+  opacity: 1;
+}
 .teacher-ring {
   position: relative;
   display: grid;
@@ -303,7 +327,7 @@ body:has([data-public]) {
   transition: opacity var(--dur-base) var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  [data-teachers] li:hover > .teacher-card .teacher-ring::after {
+  [data-teachers] .teacher-card:hover .teacher-ring::after {
     opacity: 0.8;
   }
 }
@@ -314,13 +338,28 @@ body:has([data-public]) {
   [data-teachers][data-offscreen] .teacher-ring::before {
     animation-play-state: paused;
   }
+  [data-teachers] .teacher-card {
+    perspective: 1200px;
+  }
+  [data-teachers] .teacher-turn {
+    transform-style: preserve-3d;
+    transition:
+      transform 500ms var(--ease-in-out),
+      translate var(--dur-fast) var(--ease-out);
+  }
+  [data-teachers] [aria-pressed="true"] > .teacher-turn {
+    transform: rotateY(180deg);
+  }
+  [data-teachers] .teacher-face {
+    backface-visibility: hidden;
+  }
+  [data-teachers] .teacher-back {
+    transform: rotateY(180deg);
+    opacity: 1;
+  }
   @media (hover: hover) and (pointer: fine) {
-    [data-teachers] .teacher-card {
-      transition: transform var(--dur-fast) var(--ease-out);
-    }
-    /* Hover is on the list item, which stays still, so a lifting card cannot slip off the cursor */
-    [data-teachers] li:hover > .teacher-card {
-      transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    [data-teachers] .teacher-card:hover > .teacher-turn {
+      translate: 0 -4px;
     }
   }
 }

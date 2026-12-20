@@ -8,25 +8,17 @@ import TeacherCard from "./TeacherCard";
 import { useTeachers } from "./WebsiteProvider";
 
 const ALL = "All";
-const MAX_TILT = 6; // degrees
 
-// Phones: a swipe row that bleeds to the screen edges. From 640px: centred rows of 2, then 3.
-const row = "-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 py-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0";
+// Phones: a swipe row that bleeds to the screen edges, with room above and below for the near edge of a
+// turning card (the row cuts off what sticks out). From 640px: centred rows of 2, then 3.
+const row = "-mx-5 -my-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 py-8 sm:m-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0 sm:py-4";
 const cell = "w-[80vw] shrink-0 snap-center first:ml-auto last:mr-auto sm:mx-0! sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]";
-
-// Mouse only: the CSS reads --rx/--ry inside @media (hover: hover), see .teacher-card
-function tilt(e) {
-  const box = e.currentTarget.getBoundingClientRect();
-  const x = (e.clientX - box.left) / box.width - 0.5;
-  const y = (e.clientY - box.top) / box.height - 0.5;
-  e.currentTarget.style.setProperty("--rx", `${(-y * 2 * MAX_TILT).toFixed(2)}deg`);
-  e.currentTarget.style.setProperty("--ry", `${(x * 2 * MAX_TILT).toFixed(2)}deg`);
-}
 
 export default function Teachers() {
   const teachers = useTeachers();
   const [filter, setFilter] = useState(ALL);
   const [filtered, setFiltered] = useState(false); // after the first filter click, cards stop rising in
+  const [flipped, setFlipped] = useState(null); // id of the one card showing its back
   const section = useRef(null);
   const empty = teachers?.length === 0;
 
@@ -55,7 +47,7 @@ export default function Teachers() {
         {subjects.length > 1 && (
           <div role="group" aria-label="Filter teachers by subject" className="mb-6 flex flex-wrap justify-center gap-2">
             {[ALL, ...subjects].map((s) => (
-              <Chip key={s} selected={s === filter} onClick={() => { setFilter(s); setFiltered(true); }}>
+              <Chip key={s} selected={s === filter} onClick={() => { setFilter(s); setFiltered(true); setFlipped(null); }}>
                 {s}
               </Chip>
             ))}
@@ -72,9 +64,14 @@ export default function Teachers() {
             {teachers ? (
               <RevealGroup as="ul" className={row} {...(filtered && { initial: false })}>
                 {shown.map((t) => (
-                  <RevealItem as="li" key={t.id} className={cell} onPointerMove={tilt}>
+                  <RevealItem as="li" key={t.id} className={cell}>
                     {/* Loaded from this website, not the API: app/api/public/teachers/[id]/photo */}
-                    <TeacherCard {...t} photo={t.photoUrl?.replace("/?", "?")} />
+                    <TeacherCard
+                      {...t}
+                      photo={t.photoUrl?.replace("/?", "?")}
+                      flipped={flipped === t.id}
+                      onFlip={(on) => setFlipped((id) => (on ? t.id : id === t.id ? null : id))}
+                    />
                   </RevealItem>
                 ))}
               </RevealGroup>
