@@ -54,6 +54,7 @@ python manage.py runserver
 |---|---|
 | `python manage.py test` | Runs the API tests (`tests/`) |
 | `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again |
+| `python manage.py seed_activity_demo` | 60 days of made-up study activity for the demo students. Local SQLite only |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 
 ## Demo accounts (from `seed_demo`)
@@ -84,3 +85,6 @@ All start with `/api/`. Every request except login, register and the batch list 
 | `exams/` (+ `{id}/publish/`) | admin + teachers | Exams |
 | `notifications/`, `notifications/read-all/` | logged in | Bell icon |
 | `dashboard/` | logged in | Numbers for the dashboard |
+| `student/overview/` | students | Everything on the student home page |
+| `student/activity/?days=7` or `30` | students | Daily rows for the charts |
+| `student/goals/` | students | Read and change daily goals |

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "exams",
     "notifications",
     "website",
+    "progress",
 ]
 
 MIDDLEWARE = [

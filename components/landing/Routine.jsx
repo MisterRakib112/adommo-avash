@@ -1,24 +1,11 @@
 "use client";
-import { useSyncExternalStore } from "react";
 import { Badge, Container } from "@/components/ui";
+import { dhakaClock } from "@/lib/time";
+import { useNow } from "@/lib/useNow";
 import { routine } from "./content";
 import { RevealGroup, RevealItem, SectionHeader } from "./Reveal";
 
 const SLOT = 90; // minutes; the last class is treated as running this long
-
-// Minutes after midnight in Dhaka, refreshed every 30 s. The server has no clock for the
-// visitor, so it renders no live marker (null) and the browser fills it in after hydration.
-const subscribe = (cb) => {
-  const id = setInterval(cb, 30_000);
-  return () => clearInterval(id);
-};
-const dhakaMinutes = () => {
-  const [h, m] = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-    .format(new Date())
-    .split(":")
-    .map(Number);
-  return h * 60 + m;
-};
 
 // Index of the class running now, or of the next one, and which it is
 export function currentClass(now) {
@@ -30,8 +17,8 @@ export function currentClass(now) {
 }
 
 export default function Routine() {
-  const now = useSyncExternalStore(subscribe, dhakaMinutes, () => null);
-  const cur = currentClass(now);
+  const now = useNow();
+  const cur = currentClass(now && dhakaClock(now).minutes);
 
   return (
     <section id="routine" className="scroll-mt-20 py-20 sm:py-28">

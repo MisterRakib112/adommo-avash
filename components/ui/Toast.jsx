@@ -4,8 +4,9 @@ import { createContext, useCallback, useContext, useState } from "react";
 const ToastContext = createContext(null);
 
 const colors = {
-  success: "bg-success text-white",
-  error: "bg-danger text-white",
+  // The dark theme has light greens and reds, so the text turns dark there
+  success: "bg-success text-white in-data-[theme=dark]:text-canvas",
+  error: "bg-danger text-white in-data-[theme=dark]:text-canvas",
   info: "bg-ink text-surface",
 };
 
@@ -22,7 +23,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      <div role="status" aria-live="polite" className="fixed bottom-4 right-4 left-4 z-50 flex flex-col items-end gap-2 sm:left-auto">
+      <div role="status" aria-live="polite" className="fixed bottom-(--toast-bottom,1rem) right-4 left-4 z-50 flex flex-col items-end gap-2 sm:left-auto">
         {toasts.map((t) => (
           <div
             key={t.id}

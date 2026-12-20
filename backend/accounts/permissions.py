@@ -15,6 +15,13 @@ class IsTeacher(BasePermission):
         return bool(request.user and request.user.is_authenticated and request.user.role == "teacher")
 
 
+class IsStudent(BasePermission):
+    message = "Only students can do this."
+
+    def has_permission(self, request, view):
+        return bool(request.user and request.user.is_authenticated and request.user.role == "student")
+
+
 class IsAdminOrTeacher(BasePermission):
     message = "Only the admin or a teacher can do this."
 
