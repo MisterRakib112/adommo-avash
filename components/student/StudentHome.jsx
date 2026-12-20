@@ -10,7 +10,7 @@ import ProgressTabs from "@/components/student/ProgressTabs";
 import { STUDY_EVENT } from "@/components/student/StudyTracker";
 import VideoRow from "@/components/student/VideoRow";
 import { useAuth } from "@/context/AuthContext";
-import { dhakaClock, formatDay, formatExamTime, formatTime, timeUntil, toMinutes } from "@/lib/time";
+import { dhakaClock, formatDay, formatExamTime, formatTime, partOfDay, timeUntil, toMinutes } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
 import { useNow } from "@/lib/useNow";
 import { WATCH_EVENT } from "@/lib/youtube";
@@ -79,10 +79,9 @@ const textLink = "inline-flex min-h-11 items-center text-sm font-semibold text-a
 const firstName = (name) => name.split(/\s+/).find((w) => !/^(md|mst|mr|mrs|ms|dr)\.?$/i.test(w)) ?? name;
 
 function Greeting({ name, batch, minutes, streak, badges }) {
-  const part = minutes >= 17 * 60 || minutes < 4 * 60 ? "evening" : minutes >= 12 * 60 ? "afternoon" : "morning";
   return (
     <div>
-      <h1 className="text-2xl font-bold wrap-break-word md:text-3xl">Good {part}, {firstName(name)}</h1>
+      <h1 className="text-2xl font-bold wrap-break-word md:text-3xl">Good {partOfDay(minutes)}, {firstName(name)}</h1>
       <div className="mt-3 flex min-h-9 flex-wrap items-center gap-2">
         {batch && <span className="rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium">{batch}</span>}
         {streak !== undefined && (

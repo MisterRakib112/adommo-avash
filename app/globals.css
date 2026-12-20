@@ -21,6 +21,7 @@
   --metric-exams: var(--brand-amber);
   --metric-correct: var(--brand-green);
   --metric-wrong: #f87171;
+  --metric-students: var(--brand-purple); /* admin: how many students */
   --metric-streak-from: var(--brand-amber);
   --metric-streak-to: var(--brand-pink);
 

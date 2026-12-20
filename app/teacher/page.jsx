@@ -1,5 +1,5 @@
 import DashboardHome from "@/components/DashboardHome";
 
 export default function Page() {
-  return <DashboardHome role="teacher" />;
+  return <DashboardHome />;
 }

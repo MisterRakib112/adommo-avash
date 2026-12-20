@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 from django.db import transaction
-from django.db.models import Exists, F, OuterRef, Sum
+from django.db.models import Count, Exists, F, OuterRef, Q, Sum
 from django.db.models.functions import Greatest
 from django.utils import timezone
 
@@ -19,6 +19,8 @@ MAX_BEAT_SECONDS = 60
 MAX_DAY_SECONDS = 12 * 60 * 60  # tracked and focus time together
 TIMER_KEPT = timedelta(hours=12)  # a focus timer nobody logged is forgotten after this
 REAL_STUDY_MINUTES = 10  # just opening the site is not a study day yet
+# DailyActivity.study_seconds, for the database
+STUDY_SECONDS = Greatest(F("active_seconds"), F("practice_seconds") + F("exam_seconds") + F("video_seconds")) + F("focus_seconds")
 
 
 def goal_for(student):
@@ -174,6 +176,17 @@ def catch_up(days, today):
     return {"last_studied": last}
 
 
+def students_per_day(days):
+    """How many students studied on each of the last days, oldest first. For the admin."""
+    today = timezone.localdate()
+    first = today - timedelta(days=days - 1)
+    counts = dict(
+        DailyActivity.objects.filter(date__range=(first, today)).annotate(study=STUDY_SECONDS)
+        .filter(Q(questions_answered__gt=0) | Q(study__gte=REAL_STUDY_MINUTES * 60))
+        .values_list("date").annotate(Count("student")).order_by())
+    return [{"date": d, "students": counts.get(d, 0)} for d in (first + timedelta(days=i) for i in range(days))]
+
+
 def heatmap_start(today):
     return saturday_of(today) - timedelta(weeks=HEATMAP_WEEKS - 1)
 
@@ -213,9 +226,8 @@ BADGES = [
 
 
 def badges(student, best_streak):
-    on_site = Greatest(F("active_seconds"), F("practice_seconds") + F("exam_seconds") + F("video_seconds"))
     total = DailyActivity.objects.filter(student=student).aggregate(
-        questions=Sum("questions_answered"), seconds=Sum(on_site + F("focus_seconds")))
+        questions=Sum("questions_answered"), seconds=Sum(STUDY_SECONDS))
     values = {
         "questions": total["questions"] or 0,
         "study": (total["seconds"] or 0) // 3600,

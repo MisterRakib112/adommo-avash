@@ -1,5 +1,5 @@
-import DashboardHome from "@/components/DashboardHome";
+import AdminHome from "@/components/admin/AdminHome";
 
 export default function Page() {
-  return <DashboardHome role="admin" />;
+  return <AdminHome />;
 }
