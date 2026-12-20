@@ -1,14 +1,19 @@
-"""The rules for goals, streaks and study time. All dates are Dhaka dates (settings.TIME_ZONE)."""
+"""The rules for goals, streaks, study time and practice. All dates are Dhaka dates (settings.TIME_ZONE)."""
 from datetime import timedelta
 
 from django.db import transaction
-from django.db.models import F
+from django.db.models import Exists, F, OuterRef, Sum
 from django.utils import timezone
 
-from .models import DailyActivity, StudentGoal
+from questions.models import ENABLED_LEVELS, Question
+
+from .models import DailyActivity, Mistake, PracticeAnswer, PracticeSet, StudentGoal
 
 FRIDAY = 4
 HEATMAP_WEEKS = 12
+SET_SIZE = 10
+MAX_ANSWER_SECONDS = 120  # a longer wait on one question is not study time
+LONGEST_EXAM = timedelta(minutes=240)  # the limit in exams/serializers.py
 
 
 def goal_for(student):
@@ -115,3 +120,60 @@ def next_class(sessions, now):
     s = left[0]
     return {"subject": s["subject_name"], "teacher": s["teacher_name"], "room": s["room_name"],
             "start": s["start_time"], "end": s["end_time"], "is_live": s["start_time"] <= clock}
+
+
+# ---- Practice ----
+
+def practice_questions(batch):
+    """The MCQs a student of this batch may practise. Questions of an exam that is not over yet are left out,
+    because practice shows the answers."""
+    if not batch or batch.level not in ENABLED_LEVELS:
+        return Question.objects.none()
+    return (Question.objects.filter(level=batch.level, version=batch.version, type=Question.Type.MCQ)
+            .exclude(exam_uses__exam__start_at__gt=timezone.now() - LONGEST_EXAM))
+
+
+def new_first(questions, student):
+    """Questions this student has not answered yet come first, in random order."""
+    answered = PracticeAnswer.objects.filter(practice_set__student=student, question=OuterRef("pk"), answered_at__isnull=False)
+    return questions.order_by(Exists(answered), "?")
+
+
+@transaction.atomic
+def start_set(student, questions):
+    """Save a set with the first SET_SIZE questions. Returns (set, questions)."""
+    questions = list(questions.select_related("subject").prefetch_related("options")[:SET_SIZE])
+    if not questions:
+        return None, []
+    practice_set = PracticeSet.objects.create(student=student)
+    PracticeAnswer.objects.bulk_create([PracticeAnswer(practice_set=practice_set, question=q) for q in questions])
+    return practice_set, questions
+
+
+def correct_answer(question):
+    label = next((o.label for o in question.options.all() if o.is_correct), None)
+    return {"correct_option": label, "explanation": question.explanation}
+
+
+@transaction.atomic
+def save_answer(answer, option, seconds):
+    """Check one answer, save it and count it everywhere. Only the first answer to a question of a set counts."""
+    student, question, now = answer.practice_set.student, answer.question, timezone.now()
+    is_correct = option == correct_answer(question)["correct_option"]
+    # The time of a whole set can never be more than the time since the set was started
+    counted = answer.practice_set.answers.aggregate(total=Sum("seconds"))["total"]
+    left = int((now - answer.practice_set.created_at).total_seconds()) - counted
+    seconds = max(0, min(seconds, MAX_ANSWER_SECONDS, left))
+
+    # The database lets only one request fill the empty row, so a double tap or a repeated request adds nothing
+    first = PracticeAnswer.objects.filter(pk=answer.pk, answered_at__isnull=True).update(
+        chosen=option, is_correct=is_correct, seconds=seconds, answered_at=now)
+    if first:
+        Question.objects.filter(pk=question.pk).update(attempts=F("attempts") + 1, correct=F("correct") + int(is_correct))
+        if is_correct:
+            Mistake.objects.filter(student=student, question=question).delete()
+        else:
+            Mistake.objects.update_or_create(student=student, question=question, defaults={"wrong_at": now})
+        record_activity(student, questions_answered=1, questions_correct=int(is_correct), practice_seconds=seconds)
+    answer.refresh_from_db(fields=["chosen", "is_correct"])
+    return answer

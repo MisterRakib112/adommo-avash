@@ -1,5 +1,9 @@
 from rest_framework import serializers
 
+from questions.models import Question
+from questions.serializers import OptionSerializer
+
+from . import services
 from .models import DailyActivity, StudentGoal
 
 
@@ -13,3 +17,49 @@ class ActivityDaySerializer(serializers.ModelSerializer):
     class Meta:
         model = DailyActivity
         fields = ["date", "questions_answered", "questions_correct", "study_minutes"]
+
+
+class PracticeOptionSerializer(OptionSerializer):
+    class Meta(OptionSerializer.Meta):
+        fields = ["id", "text"]  # never is_correct
+
+
+class PracticeQuestionSerializer(serializers.ModelSerializer):
+    """A question as a student sees it before answering: no correct option, no explanation.
+    context["bookmarked"] = ids of the questions this student saved."""
+
+    subject = serializers.CharField(source="subject.name")
+    options = PracticeOptionSerializer(many=True)
+    bookmarked = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Question
+        fields = ["id", "version", "subject", "chapter", "text", "options", "bookmarked"]
+
+    def get_bookmarked(self, question):
+        return question.id in self.context["bookmarked"]
+
+
+class SavedQuestionSerializer(PracticeQuestionSerializer):
+    """For the mistake book and bookmarks. `answer` stays null until this student has answered the question.
+    context["answered"] = ids of the questions they answered."""
+
+    answer = serializers.SerializerMethodField()
+
+    class Meta(PracticeQuestionSerializer.Meta):
+        fields = [*PracticeQuestionSerializer.Meta.fields, "answer"]
+
+    def get_answer(self, question):
+        return services.correct_answer(question) if question.id in self.context["answered"] else None
+
+
+class NewSetSerializer(serializers.Serializer):
+    source = serializers.ChoiceField(["chapter", "mistakes", "bookmarks"], default="chapter")
+    subject = serializers.IntegerField(required=False)  # subject and chapter only for source "chapter"
+    chapter = serializers.CharField(required=False)
+
+
+class AnswerSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    option = serializers.CharField(max_length=1)
+    seconds = serializers.IntegerField(min_value=0, default=0)
