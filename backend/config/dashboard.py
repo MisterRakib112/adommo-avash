@@ -4,6 +4,7 @@ from rest_framework.response import Response
 
 from accounts.models import User
 from availability.models import AvailabilityRequest
+from doubts.models import Doubt
 from exams.models import Exam
 from questions.models import Question
 from routine.views import published_sessions_for
@@ -36,6 +37,7 @@ def dashboard(request):
         stats = [
             {"label": "My classes today", "value": len(today_classes)},
             {"label": "Availability replies needed", "value": pending, "key": "pendingAvailability"},
+            {"label": "Student questions to answer", "value": Doubt.objects.filter(subject__teachers__user=user, answered_at=None).count()},
             {"label": "My questions", "value": Question.objects.filter(created_by=user).count()},
             {"label": "My upcoming exams", "value": Exam.objects.filter(created_by=user, status="published", start_at__gt=now).count()},
         ]

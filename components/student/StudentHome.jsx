@@ -227,7 +227,7 @@ const ACTIONS = [
   { label: "Practice 10 questions", href: "/student/practice", icon: "pencil", color: "var(--metric-questions)" },
   { label: "My routine", href: "/student/routine", icon: "calendar", color: "var(--metric-study)" },
   { label: "Mistake book", href: "/student/mistakes", icon: "book", color: "var(--metric-wrong)" },
-  { label: "Ask a teacher", href: "/student/ask", icon: "ask", color: "var(--metric-exams)", soon: true },
+  { label: "Ask a teacher", href: "/student/ask", icon: "ask", color: "var(--metric-exams)" },
 ];
 
 function QuickActions() {
@@ -237,10 +237,7 @@ function QuickActions() {
         {ACTIONS.map((a) => (
           <li key={a.href}>
             <Link href={a.href} className="press lift flex h-full min-h-24 flex-col justify-between gap-3 rounded-2xl border border-line bg-surface-2 p-3 text-sm font-semibold">
-              <span className="flex items-start justify-between">
-                <span style={{ color: a.color }}><Icon name={a.icon} /></span>
-                {a.soon && <Badge>Soon</Badge>}
-              </span>
+              <span style={{ color: a.color }}><Icon name={a.icon} /></span>
               {a.label}
             </Link>
           </li>

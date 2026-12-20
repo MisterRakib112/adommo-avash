@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "website",
     "progress",
     "videos",
+    "doubts",
 ]
 
 MIDDLEWARE = [
