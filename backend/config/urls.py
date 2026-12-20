@@ -7,6 +7,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from academics.views import BatchViewSet, RoomViewSet, SubjectViewSet
 from accounts.views import LoginView, MeView, RegisterView, StudentViewSet, TeacherViewSet
 from availability.views import AvailabilityRequestViewSet
+from doubts.views import DoubtViewSet
 from exams import student_views as student_exams
 from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
@@ -31,6 +32,7 @@ router.register("questions", QuestionViewSet, basename="question")
 router.register("exams", ExamViewSet, basename="exam")
 router.register("fees", FeePlanViewSet, basename="fee")
 router.register("videos", VideoViewSet, basename="video")
+router.register("doubts", DoubtViewSet, basename="doubt")
 
 api = [
     path("auth/login/", LoginView.as_view()),
