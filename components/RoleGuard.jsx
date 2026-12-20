@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Spinner } from "@/components/ui";
@@ -9,7 +10,7 @@ import { DASHBOARD_PATH } from "@/lib/mockData";
 // - not logged in      -> goes to /login
 // - wrong role         -> goes to that user's own dashboard
 export default function RoleGuard({ role, children }) {
-  const { user, loading } = useAuth();
+  const { user, loading, offline } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -20,8 +21,14 @@ export default function RoleGuard({ role, children }) {
 
   if (loading || !user || (role && user.role !== role)) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
         <Spinner className="text-accent" size={32} />
+        {loading && offline && (
+          <p role="status" className="text-sm text-muted">
+            Cannot reach the server. Trying again...{" "}
+            <Link href="/login" className="font-semibold text-accent underline-offset-4 hover:underline">Log in again</Link>
+          </p>
+        )}
       </div>
     );
   }
