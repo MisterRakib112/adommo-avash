@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "notifications",
     "website",
     "progress",
+    "videos",
 ]
 
 MIDDLEWARE = [

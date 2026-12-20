@@ -8,10 +8,12 @@ import Icon from "@/components/landing/Icon";
 import { Heatmap, RingProgress, WeekStrip } from "@/components/charts";
 import ProgressTabs from "@/components/student/ProgressTabs";
 import { STUDY_EVENT } from "@/components/student/StudyTracker";
+import VideoRow from "@/components/student/VideoRow";
 import { useAuth } from "@/context/AuthContext";
 import { dhakaClock, formatDay, formatExamTime, formatTime, timeUntil, toMinutes } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
 import { useNow } from "@/lib/useNow";
+import { WATCH_EVENT } from "@/lib/youtube";
 
 // The student's home page. Everything except the progress charts comes from GET /api/student/overview/.
 export default function StudentHome() {
@@ -37,7 +39,11 @@ export default function StudentHome() {
       if (detail.goalMet && !metToday) reload();
     };
     window.addEventListener(STUDY_EVENT, onStudy);
-    return () => window.removeEventListener(STUDY_EVENT, onStudy);
+    window.addEventListener(WATCH_EVENT, reload);
+    return () => {
+      window.removeEventListener(STUDY_EVENT, onStudy);
+      window.removeEventListener(WATCH_EVENT, reload);
+    };
   }, [metToday, reload, setData]);
 
   return (
@@ -52,6 +58,9 @@ export default function StudentHome() {
             <Goals key={data.today.date} today={data.today} metrics={data.enabledMetrics} userId={user.id} />
             <Week days={data.week} today={data.today.date} streak={data.streak.current} />
             <QuickActions />
+            {data.continueVideo && (
+              <div className="min-w-0 lg:col-span-2"><Card title="Continue watching"><VideoRow video={data.continueVideo} note={data.continueVideo.subject} /></Card></div>
+            )}
             <div className="min-w-0 lg:col-span-2"><UpcomingExams exams={data.upcomingExams} now={now} /></div>
             <ProgressTabs studyGoal={data.today.goals.dailyStudyMinutes} />
             <StudyMap days={data.heatmap} />
@@ -155,7 +164,7 @@ function Goals({ today, metrics, userId }) {
         {list.map((m) => <GoalRing key={m.key} {...m} storageKey={`avash_goal_${userId}_${m.key}_${today.date}`} />)}
       </div>
       <p className="mt-4 text-center text-sm text-muted">
-        {done ? "Goal met today. Great work!" : started ? "Good start! Reach one of these goals and today counts." : "A fresh day. One question is enough to get going."}
+        {done ? "Goal met today. Great work!" : started ? "Good start! Reach your questions or study goal and today counts." : "A fresh day. One question is enough to get going."}
       </p>
       <p className="mt-1 text-center"><Link href="/student/focus" className={textLink}>Start the focus timer</Link></p>
     </Card>

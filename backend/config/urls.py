@@ -14,6 +14,7 @@ from progress.views import (activity, badges, bookmark, bookmarks, focus, focus_
                             practice, practice_answer, practice_sets)
 from questions.views import QuestionViewSet
 from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
+from videos.views import VideoViewSet, student_videos, student_watch
 from website.views import FeePlanViewSet, public_fees, public_teacher_photo, public_teachers
 
 from .dashboard import dashboard
@@ -29,6 +30,7 @@ router.register("availability/requests", AvailabilityRequestViewSet, basename="a
 router.register("questions", QuestionViewSet, basename="question")
 router.register("exams", ExamViewSet, basename="exam")
 router.register("fees", FeePlanViewSet, basename="fee")
+router.register("videos", VideoViewSet, basename="video")
 
 api = [
     path("auth/login/", LoginView.as_view()),
@@ -55,6 +57,8 @@ api = [
     path("student/mistakes/", mistakes),
     path("student/bookmarks/", bookmarks),
     path("student/bookmarks/<int:question_id>/", bookmark),
+    path("student/videos/", student_videos),
+    path("student/videos/<int:pk>/watch/", student_watch),
     path("student/exams/", student_exams.exams),
     path("student/exams/<int:pk>/", student_exams.exam),
     path("student/exams/<int:pk>/start/", student_exams.exam_start),

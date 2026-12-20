@@ -5,7 +5,8 @@ import { api } from "@/lib/api";
 export const STUDY_EVENT = "avash-study"; // detail = { date, studyMinutes, goalMet } of today
 const IDLE = 2 * 60_000;
 const BEAT = 30; // seconds
-const INPUTS = ["pointerdown", "pointermove", "keydown", "scroll", "touchmove"];
+export const ACTIVE_EVENT = "avash-active"; // a playing video sends this, because nobody touches the screen then
+const INPUTS = [ACTIVE_EVENT, "pointerdown", "pointermove", "keydown", "scroll", "touchmove"];
 
 // Counts the seconds a student is really here: the tab is visible and they did something in the last
 // 2 minutes. Sends them every 30 seconds; the server decides how much of it counts.

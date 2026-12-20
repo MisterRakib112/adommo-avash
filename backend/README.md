@@ -97,6 +97,8 @@ All start with `/api/`. Every request except login, register and the batch list 
 | `student/practice/sets/{id}/answer/` | students | POST one answer, get the correct option and explanation |
 | `student/mistakes/` | students | Mistake book: in after a wrong answer, out after one correct answer |
 | `student/bookmarks/`, `student/bookmarks/{question id}/` | students | List; PUT adds, DELETE removes |
+| `videos/` | admin | The YouTube videos for students |
+| `student/videos/`, `student/videos/{id}/watch/` | students | Videos of the own level and version; POST what was played |
 | `student/exams/`, `student/exams/{id}/` | students | Exams of the own batch; one exam, with its questions (no answers) while the student takes it |
 | `student/exams/{id}/start/`, `student/exams/{id}/submit/` | students | POST: start or go on; hand in |
 | `student/exams/{id}/answers/` | students | PUT `{answers: [{question, option}]}`: save. 409 = not open any more |
