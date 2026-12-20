@@ -73,6 +73,8 @@ All start with `/api/`. Every request except login, register and the batch list 
 |---|---|---|
 | `POST auth/login/`, `POST auth/register/`, `GET auth/me/`, `POST auth/refresh/` | anyone / logged in | Login with phone + password, JWT tokens |
 | `students/`, `teachers/` | admin | List, add, edit; DELETE deactivates |
+| `public/teachers/`, `public/fees/` | anyone | What the website shows |
+| `fees/` (+ `reorder/`, `{id}/duplicate/`) | admin | Courses and fees on the website |
 | `batches/`, `subjects/`, `rooms/` | read: logged in, change: admin | Academic setup |
 | `routine/sessions/` | admin | The draft routine (server checks clashes) |
 | `routine/status/`, `routine/publish/`, `routine/discard/` | admin | Draft vs published |

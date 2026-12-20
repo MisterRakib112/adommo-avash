@@ -11,7 +11,7 @@ from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
 from questions.views import QuestionViewSet
 from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
-from website.views import public_teacher_photo, public_teachers
+from website.views import FeePlanViewSet, public_fees, public_teacher_photo, public_teachers
 
 from .dashboard import dashboard
 
@@ -25,6 +25,7 @@ router.register("routine/sessions", ClassSessionViewSet, basename="class-session
 router.register("availability/requests", AvailabilityRequestViewSet, basename="availability-request")
 router.register("questions", QuestionViewSet, basename="question")
 router.register("exams", ExamViewSet, basename="exam")
+router.register("fees", FeePlanViewSet, basename="fee")
 
 api = [
     path("auth/login/", LoginView.as_view()),
@@ -40,6 +41,7 @@ api = [
     path("dashboard/", dashboard),
     path("public/teachers/", public_teachers),
     path("public/teachers/<int:pk>/photo/", public_teacher_photo),
+    path("public/fees/", public_fees),
     path("", include(router.urls)),
 ]
 

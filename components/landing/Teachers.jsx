@@ -5,7 +5,7 @@ import { Chip, Container } from "@/components/ui";
 import { dur, ease, exit } from "@/lib/motion";
 import { RevealGroup, RevealItem, SectionHeader } from "./Reveal";
 import TeacherCard from "./TeacherCard";
-import { useTeachers } from "./TeachersProvider";
+import { useTeachers } from "./WebsiteProvider";
 
 const ALL = "All";
 const MAX_TILT = 6; // degrees

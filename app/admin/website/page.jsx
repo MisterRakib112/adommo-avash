@@ -1,4 +1,5 @@
 "use client";
+import WebsiteFees from "@/components/admin/WebsiteFees";
 import WebsiteTeachers from "@/components/admin/WebsiteTeachers";
 import { Tabs } from "@/components/ui";
 
@@ -10,7 +11,12 @@ export default function WebsitePage() {
         <h1 className="text-2xl font-bold">Website</h1>
         <p className="text-sm text-muted">Choose what visitors see on the home page.</p>
       </div>
-      <Tabs tabs={[{ key: "teachers", label: "Teachers", content: <WebsiteTeachers /> }]} />
+      <Tabs
+        tabs={[
+          { key: "teachers", label: "Teachers", content: <WebsiteTeachers /> },
+          { key: "fees", label: "Courses & fees", content: <WebsiteFees /> },
+        ]}
+      />
     </div>
   );
 }
