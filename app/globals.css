@@ -265,10 +265,10 @@ body:has([data-public]) {
   70%, to { transform: scale(2.8); opacity: 0; }
 }
 
-/* ── Teacher flashcards (TeacherCard.jsx) ──
-   Both faces share one grid cell, so they are always the same size. Here the back fades in over the
-   front: that is what reduced motion and the admin preview get. The landing section ([data-teachers])
-   turns the card instead, rotates the photo ring and lights its glow. */
+/* ── Teacher cards (TeacherCard.jsx) ──
+   The person and their details share one grid cell, so every card in a row is the same size and only
+   the content changes. Here they crossfade: that is what reduced motion and the admin preview get.
+   The landing section ([data-teachers]) adds movement, the rotating photo ring and its glow. */
 .teacher-card {
   display: block;
   width: 100%;
@@ -278,18 +278,9 @@ body:has([data-public]) {
 button.teacher-card {
   cursor: pointer;
 }
-.teacher-turn {
+.teacher-body {
   display: grid;
   height: 100%;
-}
-.teacher-face {
-  grid-area: 1 / 1;
-  isolation: isolate; /* or the photo ring shows through the back */
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 1.5rem;
   background: var(--surface);
@@ -297,12 +288,23 @@ button.teacher-card {
   color: var(--ink);
   text-align: center;
 }
-.teacher-back {
-  justify-content: center;
-  opacity: 0;
+.teacher-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
   transition: opacity 200ms var(--ease-out);
 }
-[aria-pressed="true"] > .teacher-turn > .teacher-back {
+.teacher-details {
+  justify-content: center;
+}
+.teacher-details,
+[aria-pressed="true"] .teacher-person {
+  opacity: 0;
+}
+[aria-pressed="true"] .teacher-details {
   opacity: 1;
 }
 .teacher-ring {
@@ -338,27 +340,37 @@ button.teacher-card {
   [data-teachers][data-offscreen] .teacher-ring::before {
     animation-play-state: paused;
   }
-  [data-teachers] .teacher-card {
-    perspective: 1200px;
+  [data-teachers] .teacher-body {
+    transition: translate var(--dur-fast) var(--ease-out);
   }
-  [data-teachers] .teacher-turn {
-    transform-style: preserve-3d;
+  /* The person glides up and out; the details rise in line by line, and leave together, faster */
+  [data-teachers] .teacher-person {
     transition:
-      transform 500ms var(--ease-in-out),
-      translate var(--dur-fast) var(--ease-out);
+      opacity 200ms var(--ease-out),
+      translate var(--dur-slow) var(--ease-out);
   }
-  [data-teachers] [aria-pressed="true"] > .teacher-turn {
-    transform: rotateY(180deg);
+  [data-teachers] [aria-pressed="true"] .teacher-person {
+    translate: 0 -24px;
   }
-  [data-teachers] .teacher-face {
-    backface-visibility: hidden;
+  [data-teachers] .teacher-details > * {
+    opacity: 0;
+    translate: 0 20px;
+    transition:
+      opacity 140ms var(--ease-out),
+      translate 280ms var(--ease-out);
   }
-  [data-teachers] .teacher-back {
-    transform: rotateY(180deg);
+  [data-teachers] [aria-pressed="true"] .teacher-details > * {
     opacity: 1;
+    translate: none;
+    transition-duration: var(--dur-slow);
+    transition-delay: calc(var(--line-no, 0) * 45ms + 80ms);
   }
+  .teacher-details > :nth-child(2) { --line-no: 1; }
+  .teacher-details > :nth-child(3) { --line-no: 2; }
+  .teacher-details > :nth-child(4) { --line-no: 3; }
+  .teacher-details > :nth-child(5) { --line-no: 4; }
   @media (hover: hover) and (pointer: fine) {
-    [data-teachers] .teacher-card:hover > .teacher-turn {
+    [data-teachers] .teacher-card:hover > .teacher-body {
       translate: 0 -4px;
     }
   }

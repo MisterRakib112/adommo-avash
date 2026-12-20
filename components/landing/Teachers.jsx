@@ -9,16 +9,15 @@ import { useTeachers } from "./WebsiteProvider";
 
 const ALL = "All";
 
-// Phones: a swipe row that bleeds to the screen edges, with room above and below for the near edge of a
-// turning card (the row cuts off what sticks out). From 640px: centred rows of 2, then 3.
-const row = "-mx-5 -my-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 py-8 sm:m-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0 sm:py-4";
+// Phones: a swipe row that bleeds to the screen edges. From 640px: centred rows of 2, then 3.
+const row = "-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 py-4 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-5 sm:overflow-visible sm:px-0";
 const cell = "w-[80vw] shrink-0 snap-center first:ml-auto last:mr-auto sm:mx-0! sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]";
 
 export default function Teachers() {
   const teachers = useTeachers();
   const [filter, setFilter] = useState(ALL);
   const [filtered, setFiltered] = useState(false); // after the first filter click, cards stop rising in
-  const [flipped, setFlipped] = useState(null); // id of the one card showing its back
+  const [open, setOpen] = useState(null); // id of the one card showing its details
   const section = useRef(null);
   const empty = teachers?.length === 0;
 
@@ -47,7 +46,7 @@ export default function Teachers() {
         {subjects.length > 1 && (
           <div role="group" aria-label="Filter teachers by subject" className="mb-6 flex flex-wrap justify-center gap-2">
             {[ALL, ...subjects].map((s) => (
-              <Chip key={s} selected={s === filter} onClick={() => { setFilter(s); setFiltered(true); setFlipped(null); }}>
+              <Chip key={s} selected={s === filter} onClick={() => { setFilter(s); setFiltered(true); setOpen(null); }}>
                 {s}
               </Chip>
             ))}
@@ -69,8 +68,8 @@ export default function Teachers() {
                     <TeacherCard
                       {...t}
                       photo={t.photoUrl?.replace("/?", "?")}
-                      flipped={flipped === t.id}
-                      onFlip={(on) => setFlipped((id) => (on ? t.id : id === t.id ? null : id))}
+                      open={open === t.id}
+                      onOpen={(on) => setOpen((id) => (on ? t.id : id === t.id ? null : id))}
                     />
                   </RevealItem>
                 ))}
