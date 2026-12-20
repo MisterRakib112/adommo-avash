@@ -7,6 +7,7 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from academics.views import BatchViewSet, RoomViewSet, SubjectViewSet
 from accounts.views import LoginView, MeView, RegisterView, StudentViewSet, TeacherViewSet
 from availability.views import AvailabilityRequestViewSet
+from exams import student_views as student_exams
 from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
 from progress.views import (activity, bookmark, bookmarks, goals, mistakes, overview, practice, practice_answer,
@@ -50,6 +51,14 @@ api = [
     path("student/mistakes/", mistakes),
     path("student/bookmarks/", bookmarks),
     path("student/bookmarks/<int:question_id>/", bookmark),
+    path("student/exams/", student_exams.exams),
+    path("student/exams/<int:pk>/", student_exams.exam),
+    path("student/exams/<int:pk>/start/", student_exams.exam_start),
+    path("student/exams/<int:pk>/answers/", student_exams.exam_answers),
+    path("student/exams/<int:pk>/submit/", student_exams.exam_submit),
+    path("student/results/", student_exams.results),
+    path("student/results/<int:pk>/", student_exams.result),
+    path("student/leaderboard/", student_exams.leaderboard),
     path("public/teachers/", public_teachers),
     path("public/teachers/<int:pk>/photo/", public_teacher_photo),
     path("public/fees/", public_fees),

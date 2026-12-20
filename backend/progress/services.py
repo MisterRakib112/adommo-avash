@@ -5,6 +5,7 @@ from django.db import transaction
 from django.db.models import Exists, F, OuterRef, Sum
 from django.utils import timezone
 
+from exams.models import ExamQuestion, open_exam_ids
 from questions.models import ENABLED_LEVELS, Question
 
 from .models import DailyActivity, Mistake, PracticeAnswer, PracticeSet, StudentGoal
@@ -13,7 +14,6 @@ FRIDAY = 4
 HEATMAP_WEEKS = 12
 SET_SIZE = 10
 MAX_ANSWER_SECONDS = 120  # a longer wait on one question is not study time
-LONGEST_EXAM = timedelta(minutes=240)  # the limit in exams/serializers.py
 
 
 def goal_for(student):
@@ -25,20 +25,23 @@ def meets_goal(day, goal):
     return day.questions_answered >= goal.daily_questions or day.study_minutes >= goal.daily_study_minutes
 
 
-def refresh_goal_met(student):
-    """Check today again, after new activity or a changed goal. Past days keep their result."""
-    day = DailyActivity.objects.filter(student=student, date=timezone.localdate()).first()
+def refresh_goal_met(student, date=None):
+    """Check today again, after new activity or a changed goal. A past day can become met, but never lose it."""
+    today = timezone.localdate()
+    day = DailyActivity.objects.filter(student=student, date=date or today).first()
     if day:
-        day.goal_met = meets_goal(day, goal_for(student))
+        day.goal_met = meets_goal(day, goal_for(student)) or (day.date < today and day.goal_met)
         day.save(update_fields=["goal_met", "updated_at"])
     return day
 
 
 @transaction.atomic
 def record_activity(student, *, questions_answered=0, questions_correct=0, practice_seconds=0, exam_seconds=0,
-                    video_seconds=0, focus_seconds=0, active_seconds=0):
-    """Add to today's row. F() lets the database do the sum, so two requests at once both count."""
-    day, _ = DailyActivity.objects.get_or_create(student=student, date=timezone.localdate())
+                    video_seconds=0, focus_seconds=0, active_seconds=0, date=None):
+    """Add to the row of one day, today if no date is given (exams give the day of the exam).
+    F() lets the database do the sum, so two requests at once both count."""
+    date = date or timezone.localdate()
+    day, _ = DailyActivity.objects.get_or_create(student=student, date=date)
     DailyActivity.objects.filter(pk=day.pk).update(
         questions_answered=F("questions_answered") + questions_answered,
         questions_correct=F("questions_correct") + questions_correct,
@@ -48,7 +51,7 @@ def record_activity(student, *, questions_answered=0, questions_correct=0, pract
         focus_seconds=F("focus_seconds") + focus_seconds,
         active_seconds=F("active_seconds") + active_seconds,
     )
-    return refresh_goal_met(student)
+    return refresh_goal_met(student, date)
 
 
 def study_day_before(day):
@@ -130,7 +133,20 @@ def practice_questions(batch):
     if not batch or batch.level not in ENABLED_LEVELS:
         return Question.objects.none()
     return (Question.objects.filter(level=batch.level, version=batch.version, type=Question.Type.MCQ)
-            .exclude(exam_uses__exam__start_at__gt=timezone.now() - LONGEST_EXAM))
+            .exclude(exam_uses__exam__in=open_exam_ids()))
+
+
+def not_in_open_exam(rows):
+    """rows = Mistake or Bookmark. Left out until the exam is over, because these lists show the answers."""
+    return rows.exclude(question__exam_uses__exam__in=open_exam_ids())
+
+
+def answered_ids(student, question_ids):
+    """Which of these questions the student has answered in practice or had in an exam that is over."""
+    practised = PracticeAnswer.objects.filter(practice_set__student=student, question__in=question_ids, answered_at__isnull=False)
+    examined = (ExamQuestion.objects.filter(exam__attempts__student=student, question__in=question_ids)
+                .exclude(exam__in=open_exam_ids()))
+    return {*practised.values_list("question_id", flat=True), *examined.values_list("question_id", flat=True)}
 
 
 def new_first(questions, student):

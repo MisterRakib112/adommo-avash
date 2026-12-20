@@ -63,7 +63,7 @@ export default function PracticeSet({ practice, onExit }) {
       });
       setResults((r) => (r.length > index ? r : [...r, res]));
     } catch (err) {
-      toast(`${err.message} Tap your answer again.`, "error");
+      toast(err.status === 400 ? err.message : `${err.message} Tap your answer again.`, "error");
     }
     setPending(null);
   }

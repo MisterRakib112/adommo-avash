@@ -4,7 +4,7 @@ from rest_framework import serializers
 from academics.models import Batch, Subject
 from questions.models import Question
 
-from .models import Exam, ExamQuestion
+from .models import LONGEST_EXAM, Exam, ExamQuestion
 
 
 class ExamSerializer(serializers.ModelSerializer):
@@ -34,7 +34,7 @@ class ExamSerializer(serializers.ModelSerializer):
         return sum(eq.marks for eq in exam.exam_questions.all())
 
     def validate_duration_minutes(self, value):
-        if not 5 <= value <= 240:
+        if not 5 <= value <= LONGEST_EXAM.total_seconds() / 60:
             raise serializers.ValidationError("Duration must be between 5 and 240 minutes.")
         return value
 
@@ -92,3 +92,12 @@ class ExamSerializer(serializers.ModelSerializer):
         if ids is not None:
             self._save_questions(exam, ids)
         return exam
+
+
+class PickSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    option = serializers.CharField(max_length=1)
+
+
+class SaveAnswersSerializer(serializers.Serializer):
+    answers = PickSerializer(many=True, allow_empty=False)

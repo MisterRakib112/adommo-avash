@@ -20,7 +20,7 @@ const bangla = Hind_Siliguri({
 
 export const metadata: Metadata = {
   title: "Adommo Avash | Your coaching center, on your phone",
-  description: "Your class routine on your phone, for SSC and HSC students. Online exams, the leaderboard and faster CQ marks are coming soon.",
+  description: "Your class routine on your phone, for SSC and HSC students, with online exams and a leaderboard for SSC. Faster CQ marks are coming soon.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

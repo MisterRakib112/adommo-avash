@@ -8,7 +8,7 @@ import Icon from "@/components/landing/Icon";
 import { Heatmap, RingProgress, WeekStrip } from "@/components/charts";
 import ProgressTabs from "@/components/student/ProgressTabs";
 import { useAuth } from "@/context/AuthContext";
-import { dhakaClock, formatExamTime, formatTime, toMinutes } from "@/lib/time";
+import { dhakaClock, formatExamTime, formatTime, timeUntil, toMinutes } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
 import { useNow } from "@/lib/useNow";
 
@@ -203,16 +203,6 @@ function QuickActions() {
   );
 }
 
-// "in 25 min", "in 5 h", "tomorrow", "in 2 days" (Dhaka days)
-function timeUntil(ms, now) {
-  const min = Math.ceil((ms - now) / 60_000);
-  if (min <= 0) return "starting now";
-  if (min < 60) return `in ${min} min`;
-  if (min < 24 * 60) return `in ${Math.floor(min / 60)} h`;
-  const days = Math.round((new Date(dhakaClock(ms).date) - new Date(dhakaClock(now).date)) / 86_400_000);
-  return days === 1 ? "tomorrow" : `in ${days} days`;
-}
-
 function UpcomingExams({ exams, now }) {
   return (
     <Card title="Upcoming exams">
@@ -220,16 +210,23 @@ function UpcomingExams({ exams, now }) {
         <EmptyState icon="clipboard" text="No exams scheduled yet." />
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {exams.map((e) => (
-            <li key={e.id} className="rounded-2xl border border-line bg-surface-2 p-4">
-              <div className="flex items-start justify-between gap-3">
-                <p className="min-w-0 font-semibold wrap-break-word">{e.title}</p>
-                <Badge color="yellow" className="shrink-0">{timeUntil(new Date(e.startAt).getTime(), now)}</Badge>
-              </div>
-              <p className="mt-1 text-sm text-muted">{e.subject} · {e.durationMinutes} min</p>
-              <p className="mt-1 text-sm text-muted">{formatExamTime(e.startAt)}</p>
-            </li>
-          ))}
+          {exams.map((e) => {
+            const start = new Date(e.startAt).getTime();
+            return (
+              <li key={e.id}>
+                <Link href={`/student/exams/${e.id}`} className="press lift block h-full rounded-2xl border border-line bg-surface-2 p-4 [--press-scale:0.985]">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="min-w-0 font-semibold wrap-break-word">{e.title}</p>
+                    <Badge color="yellow" className="shrink-0">
+                      {now >= start ? <><span className="live-dot mr-1" aria-hidden="true" />Live now</> : timeUntil(start, now)}
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-sm text-muted">{e.subject} · {e.durationMinutes} min</p>
+                  <p className="mt-1 text-sm text-muted">{formatExamTime(e.startAt)}</p>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </Card>

@@ -11,7 +11,8 @@ from rest_framework.response import Response
 from academics.models import Subject
 from accounts.models import StudentProfile
 from accounts.permissions import IsStudent
-from exams.models import Exam
+from exams.models import LONGEST_EXAM, Exam, open_exam_ids
+from exams.services import count_finished_exams
 from questions.models import ENABLED_LEVELS, Question
 from routine.views import published_sessions_for
 
@@ -33,11 +34,14 @@ def overview(request):
     today = now.date()
     batch = batch_of(user)
     _, sessions = published_sessions_for(user)
+    count_finished_exams(user)
 
-    exams = Exam.objects.none()
-    if batch:
-        exams = (Exam.objects.filter(batches=batch, status=Exam.Status.PUBLISHED, start_at__gt=now)
-                 .select_related("subject").order_by("start_at")[:3])
+    exams = []
+    if batch:  # also the one running now, until the student has handed it in
+        exams = (Exam.objects.filter(batches=batch, status=Exam.Status.PUBLISHED, start_at__gt=now - LONGEST_EXAM)
+                 .exclude(attempts__in=user.exam_attempts.filter(submitted_at__isnull=False))
+                 .select_related("subject").order_by("start_at"))
+        exams = [e for e in exams if e.end_at > now][:3]
 
     rows = DailyActivity.objects.filter(student=user, date__gte=services.heatmap_start(today), date__lte=today)
     days = {row.date: row for row in rows}
@@ -71,6 +75,7 @@ def activity(request):
     count = request.query_params.get("days", "7")
     if count not in ("7", "30"):
         raise ValidationError({"days": ["Choose 7 or 30."]})
+    count_finished_exams(request.user)
     today = timezone.localdate()
     start = today - timedelta(days=int(count) - 1)
     rows = {r.date: r for r in DailyActivity.objects.filter(student=request.user, date__gte=start, date__lte=today)}
@@ -107,6 +112,7 @@ def bookmarked_ids(user):
 @permission_classes([IsStudent])
 def practice(request):
     """GET /api/student/practice/  -> the subjects and chapters this student can practise"""
+    count_finished_exams(request.user)
     batch = batch_of(request.user)
     chapters = {}
     rows = services.practice_questions(batch).order_by("chapter").values("subject_id", "chapter").annotate(count=Count("id"))
@@ -118,8 +124,8 @@ def practice(request):
         "level": batch.level if batch else None,
         "is_open": is_open,
         "subjects": [{"id": s.id, "name": s.name, "chapters": chapters.get(s.id, [])} for s in subjects],
-        "mistake_count": Mistake.objects.filter(student=request.user).count(),
-        "bookmark_count": Bookmark.objects.filter(student=request.user).count(),
+        "mistake_count": services.not_in_open_exam(Mistake.objects.filter(student=request.user)).count(),
+        "bookmark_count": services.not_in_open_exam(Bookmark.objects.filter(student=request.user)).count(),
     })
 
 
@@ -131,15 +137,17 @@ def practice_sets(request):
     serializer = NewSetSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
     data, user = serializer.validated_data, request.user
+    count_finished_exams(user)
     if data["source"] == "chapter":
         questions = services.new_first(
             services.practice_questions(batch_of(user)).filter(subject=data.get("subject"), chapter=data.get("chapter")), user)
         empty = "There are no questions in this chapter yet. Try another one."
     elif data["source"] == "mistakes":  # the ones waiting longest first
-        questions = Question.objects.filter(mistake__student=user).order_by("mistake__wrong_at")
+        questions = (Question.objects.filter(mistake__student=user).exclude(exam_uses__exam__in=open_exam_ids())
+                     .order_by("mistake__wrong_at"))
         empty = "Your mistake book is empty."
     else:
-        questions = services.new_first(Question.objects.filter(bookmark__student=user), user)
+        questions = services.new_first(Question.objects.filter(bookmark__student=user).exclude(exam_uses__exam__in=open_exam_ids()), user)
         empty = "You have no bookmarks yet."
     practice_set, questions = services.start_set(user, questions)
     if not practice_set:
@@ -161,15 +169,17 @@ def practice_answer(request, pk):
     answer = get_object_or_404(rows, practice_set=pk, practice_set__student=request.user, question=data["question"])
     if data["option"] not in [o.label for o in answer.question.options.all()]:
         raise ValidationError({"option": ["Choose one of the options."]})
+    if answer.question.exam_uses.filter(exam__in=open_exam_ids()).exists():  # put in an exam after the set was made
+        raise ValidationError({"detail": "This question is not available right now. End this set and start a new one."})
     answer = services.save_answer(answer, data["option"], data["seconds"])
     return Response({"is_correct": answer.is_correct, "chosen": answer.chosen, **services.correct_answer(answer.question)})
 
 
 def saved_questions(user, rows):
     """rows = Mistake or Bookmark, newest first"""
+    rows = services.not_in_open_exam(rows)
     questions = [r.question for r in rows.select_related("question__subject").prefetch_related("question__options")[:LIST_LIMIT]]
-    answered = PracticeAnswer.objects.filter(practice_set__student=user, question__in=questions, answered_at__isnull=False)
-    context = {"bookmarked": bookmarked_ids(user), "answered": set(answered.values_list("question_id", flat=True))}
+    context = {"bookmarked": bookmarked_ids(user), "answered": services.answered_ids(user, [q.id for q in questions])}
     return Response({"count": rows.count(), "questions": SavedQuestionSerializer(questions, many=True, context=context).data})
 
 
@@ -177,6 +187,7 @@ def saved_questions(user, rows):
 @permission_classes([IsStudent])
 def mistakes(request):
     """GET /api/student/mistakes/  -> questions whose last answer was wrong, with the correct answer"""
+    count_finished_exams(request.user)
     return saved_questions(request.user, Mistake.objects.filter(student=request.user).order_by("-wrong_at"))
 
 
@@ -195,7 +206,8 @@ def bookmark(request, question_id):
         Bookmark.objects.filter(student=request.user, question=question_id).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     # Only questions this student was given, so ids cannot be guessed to read the rest of the bank
-    if not PracticeAnswer.objects.filter(practice_set__student=request.user, question=question_id).exists():
-        raise NotFound("This question is not in your practice.")
+    given = PracticeAnswer.objects.filter(practice_set__student=request.user, question=question_id)
+    if not given.exists() and not services.answered_ids(request.user, [question_id]):
+        raise NotFound("This question is not in your practice or your finished exams.")
     Bookmark.objects.get_or_create(student=request.user, question_id=question_id)
     return Response({"bookmarked": True})

@@ -134,8 +134,9 @@ function Points({ label, points, width, perColumn }) {
 
 // ---- Shared by BarChart and LineChart ----
 
-// data = [{ label: "12 Dec", tick: "Sat", values: [18, 4] }]   series = [{ name: "Correct", color: "var(--metric-correct)" }]
+// data = [{ label: "12 Dec", tick: "Sat", values: [18, 4] }], with an optional text for the tooltip   series = [{ name: "Correct", color: "var(--metric-correct)" }]
 function pointText(row, series, unit) {
+  if (row.text) return row.text;
   if (row.values.every((v) => v === 0)) return `${row.label}: nothing logged`;
   if (series.length === 1) return `${row.label}: ${row.values[0]} ${unit}`;
   return `${row.label}: ${row.values.map((v, i) => `${v} ${series[i].name.toLowerCase()}`).join(", ")}`;

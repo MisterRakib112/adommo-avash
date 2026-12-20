@@ -76,7 +76,7 @@ class PracticeAnswer(models.Model):
 
 
 class Mistake(models.Model):
-    """The mistake book. A wrong answer adds the question; one correct answer, anywhere in practice, removes it."""
+    """The mistake book. A wrong answer in practice or an exam adds the question; one correct answer removes it."""
 
     student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="mistakes")
     question = models.ForeignKey("questions.Question", on_delete=models.CASCADE)
