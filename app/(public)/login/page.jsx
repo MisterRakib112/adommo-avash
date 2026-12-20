@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -32,6 +32,14 @@ export default function LoginPage() {
   useEffect(() => {
     if (!loading && user) router.replace(DASHBOARD_PATH[user.role]);
   }, [user, loading, router]);
+
+  // Next.js keeps visited pages mounted but hidden, so empty the form on leaving the page:
+  // the next person on this computer must not find the password here.
+  useLayoutEffect(() => () => {
+    setPhone("");
+    setPassword("");
+    setErrors({});
+  }, []);
 
   function validate() {
     const e = {};

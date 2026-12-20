@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -11,19 +11,14 @@ import AuthShell, { authLink, formError } from "@/components/landing/AuthShell";
 import PageTransition from "@/components/landing/PageTransition";
 
 const PHONE_REGEX = /^01[3-9]\d{8}$/;
+const EMPTY_FORM = { name: "", phone: "", batch: "", password: "", confirm: "" };
 
 export default function RegisterPage() {
   const { user, loading, register } = useAuth();
   const router = useRouter();
   const toast = useToast();
 
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    batch: "",
-    password: "",
-    confirm: "",
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const batches = useApi("/batches/"); // public list, no login needed
@@ -31,6 +26,13 @@ export default function RegisterPage() {
   useEffect(() => {
     if (!loading && user) router.replace(DASHBOARD_PATH[user.role]);
   }, [user, loading, router]);
+
+  // Next.js keeps visited pages mounted but hidden, so empty the form on leaving the page:
+  // the next person on this computer must not find the password here.
+  useLayoutEffect(() => () => {
+    setForm(EMPTY_FORM);
+    setErrors({});
+  }, []);
 
   // One handler for all fields: <input name="phone"> updates form.phone
   function handleChange(e) {
