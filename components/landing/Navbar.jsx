@@ -5,22 +5,20 @@ import { AnimatePresence, m } from "motion/react";
 import { buttonClass, Container } from "@/components/ui";
 import { ease, dur, exit } from "@/lib/motion";
 import Logo from "./Logo";
-import { useTeachers } from "./TeachersProvider";
-
-const TEACHERS = "/#teachers";
-const allLinks = [
-  { label: "Why us", href: "/#problems" },
-  { label: "Features", href: "/#features" },
-  { label: "Teachers", href: TEACHERS },
-  { label: "Cost", href: "/#cost" },
-];
+import { useFees, useTeachers } from "./WebsiteProvider";
 
 // The solid background and the progress bar are CSS scroll-driven animations (.nav-backdrop,
 // .scroll-progress in globals.css): they run off the main thread, with no scroll listener.
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const hasTeachers = useTeachers()?.length > 0;
-  const links = allLinks.filter((l) => l.href !== TEACHERS || hasTeachers); // no teachers, no section
+  const hasFees = useFees()?.length > 0;
+  const links = [
+    { label: "Why us", href: "/#problems" },
+    { label: "Features", href: "/#features" },
+    hasTeachers && { label: "Teachers", href: "/#teachers" }, // an empty section hides, so its link does too
+    hasFees && { label: "Fees", href: "/#fees" },
+  ].filter(Boolean);
   const menuButton = useRef(null);
 
   // Close on Escape and hand focus back to the button

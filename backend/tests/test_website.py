@@ -1,7 +1,8 @@
-"""Teacher profiles on the public website: the public API, and the admin endpoints that fill it."""
+"""Teachers and fees on the public website: the public API, and the admin endpoints that fill it."""
 import base64
 
 from accounts.models import TeacherProfile, User
+from website.models import FeePlan
 
 from .test_api import ADMIN, KARIM, RAFI, Base
 
@@ -166,3 +167,92 @@ class WebsiteTests(Base):
             self.login(who)
             self.assertEqual([c().status_code for c in calls], [403] * 5)
         self.assertFalse(TeacherProfile.objects.get(user=self.karim).show_on_website)
+
+
+class FeeTests(Base):
+    PLAN = {"title": "Test course", "kind": "course", "level": "hsc", "mode": "offline", "price": 100, "priceUnit": "per_month"}
+
+    def add(self, **fields):
+        res = self.client.post("/api/fees/", {**self.PLAN, **fields}, format="json")
+        self.assertEqual(res.status_code, 201, res.content)
+        return res.json()
+
+    def public(self):
+        self.client.credentials()  # logged out
+        res = self.client.get("/api/public/fees/")
+        self.assertEqual(res.status_code, 200, res.content)
+        return res
+
+    def test_demo_data_has_no_prices(self):
+        self.assertEqual(self.public().json(), [])
+
+    def test_public_list_hides_plans_turned_off(self):
+        self.login(ADMIN)
+        shown = self.add(features=["Live classes", "  ", " Notes "])
+        self.add(title="Hidden", isVisible=False)
+        res = self.public()
+        self.assertEqual([p["id"] for p in res.json()], [shown["id"]])
+        self.assertEqual(set(res.json()[0]), {"id", "title", "kind", "level", "mode", "price", "regularPrice", "priceUnit",
+                                              "duration", "description", "features", "isPopular"})
+        self.assertEqual(res.json()[0]["features"], ["Live classes", "Notes"])
+        self.assertEqual(res["Cache-Control"], "public, max-age=60")
+
+    def test_regular_price_is_public_only_when_higher(self):
+        self.login(ADMIN)
+        for regular in (99, 100, 101, None):
+            self.assertEqual(self.add(regularPrice=regular)["regularPrice"], regular)  # all allowed for the admin
+        self.assertEqual([p["regularPrice"] for p in self.public().json()], [None, None, 101, None])
+
+    def test_validation_in_plain_english(self):
+        self.login(ADMIN)
+        whole = "Price must be a whole number of taka."
+        bad = [
+            ("price", -5, "Price must be at least 1 taka."), ("price", 0, "Price must be at least 1 taka."),
+            ("price", 1_000_001, "Price cannot be more than 10,00,000 taka."), ("price", "12.5", whole), ("price", "abc", whole),
+            ("price", None, "Enter the price."), ("regularPrice", "x", "Regular price must be a whole number of taka."),
+            ("title", " ", "Enter a name."), ("level", "", "Please choose one."), ("mode", "zoom", "Please choose one."),
+            ("features", ["a"] * 7, "You can add up to 6 lines."), ("features", ["a" * 81], "Each line can have up to 80 letters."),
+            ("features", "text", "What's included must be a list of short lines."), ("features", [1], "What's included must be a list of short lines."),
+        ]
+        for field, value, message in bad:
+            with self.subTest(field=field, value=value):
+                res = self.client.post("/api/fees/", {**self.PLAN, field: value}, format="json")
+                self.assertEqual((res.status_code, res.json()), (400, {field: [message]}))
+        self.assertEqual(FeePlan.objects.count(), 0)
+        self.add(price=1_000_000, features=["a" * 80] * 6)  # exactly at the limits is fine
+
+    def test_edit_reorder_duplicate_delete(self):
+        self.login(ADMIN)
+        a, b, c = self.add(title="A"), self.add(title="B" * 80, isPopular=True, features=["x"]), self.add(title="C")
+        self.assertEqual([p["displayOrder"] for p in (a, b, c)], [1, 2, 3])
+        res = self.client.patch(f"/api/fees/{a['id']}/", {"isPopular": True}, format="json")
+        self.assertEqual({**res.json(), "updatedAt": 0}, {**a, "isPopular": True, "updatedAt": 0})
+
+        self.assertEqual(self.client.post("/api/fees/reorder/", {"ids": [c["id"], a["id"], b["id"]]}, format="json").status_code, 200)
+        copy = self.client.post(f"/api/fees/{b['id']}/duplicate/")
+        self.assertEqual(copy.status_code, 201, copy.content)
+        self.assertEqual({**copy.json(), "updatedAt": 0}, {**b, "id": copy.json()["id"], "title": "B" * 73 + " (copy)", "isVisible": False, "displayOrder": 4, "updatedAt": 0})
+        self.assertEqual([p["id"] for p in self.client.get("/api/fees/").json()], [c["id"], a["id"], b["id"], copy.json()["id"]])
+        for wrong in ([a["id"], a["id"]], [999999], [], "x"):
+            self.assertEqual(self.client.post("/api/fees/reorder/", {"ids": wrong}, format="json").status_code, 400, wrong)
+
+        self.assertEqual(self.client.delete(f"/api/fees/{c['id']}/").status_code, 204)
+        self.assertEqual([p["id"] for p in self.public().json()], [a["id"], b["id"]])
+
+    def test_only_admin_can_see_or_change(self):
+        self.login(ADMIN)
+        url = f"/api/fees/{self.add()['id']}/"
+        calls = [
+            lambda: self.client.get("/api/fees/"),
+            lambda: self.client.post("/api/fees/", self.PLAN, format="json"),
+            lambda: self.client.patch(url, {"price": 1}, format="json"),
+            lambda: self.client.delete(url),
+            lambda: self.client.post(f"{url}duplicate/"),
+            lambda: self.client.post("/api/fees/reorder/", {"ids": [1]}, format="json"),
+        ]
+        self.client.credentials()
+        self.assertEqual([c().status_code for c in calls], [401] * 6)
+        for who in (KARIM, RAFI):
+            self.login(who)
+            self.assertEqual([c().status_code for c in calls], [403] * 6)
+        self.assertEqual(FeePlan.objects.get().price, 100)

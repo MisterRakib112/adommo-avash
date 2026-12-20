@@ -8,7 +8,6 @@ const groups = [
     links: [
       { label: "Why us", href: "/#problems" },
       { label: "Features", href: "/#features" },
-      { label: "Cost", href: "/#cost" },
     ],
   },
   {

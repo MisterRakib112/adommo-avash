@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import TeacherProfileForm, { useTeacherPhoto } from "./TeacherProfileForm";
 
-const SAVED = "Saved. The website will update within about 5 minutes.";
+export const SAVED = "Saved. The website will update within about 5 minutes.";
 
 // "Teachers" tab of /admin/website: who is on the home page, in which order, with what profile
 export default function WebsiteTeachers() {
@@ -131,7 +131,7 @@ function TeacherRow({ teacher, first, last, onShown, onMove, onEdit }) {
   );
 }
 
-function Arrow({ label, path, ...props }) {
+export function Arrow({ label, path, ...props }) {
   return (
     <button type="button" aria-label={label} {...props} className="press grid size-11 place-items-center rounded-xl border border-line-strong text-ink hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-35">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

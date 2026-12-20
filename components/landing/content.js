@@ -94,6 +94,3 @@ export const routine = [
   { time: "5:30 PM", start: 17 * 60 + 30, batch: "HSC 27 - B", subject: "ICT", teacher: "Ms. Nila" },
   { time: "7:00 PM", start: 19 * 60, batch: "SSC 26", subject: "Math", teacher: "Mr. Karim" },
 ];
-
-// The coaching center's monthly estimate for about 200 scripts with 3 CQ each (taka), not student fees
-export const cost = { manual: 3000, aiLow: 800, aiHigh: 1600 };
