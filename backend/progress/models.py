@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
@@ -28,6 +30,7 @@ class DailyActivity(models.Model):
     focus_seconds = models.PositiveIntegerField(default=0)  # logged by the student with the focus timer
     active_seconds = models.PositiveIntegerField(default=0)  # all time on the site
     goal_met = models.BooleanField(default=False)
+    last_beat_at = models.DateTimeField(null=True, blank=True)  # the last heartbeat of the study tracker
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -40,14 +43,39 @@ class DailyActivity(models.Model):
         return f"{self.student_id} {self.date}"
 
     @property
-    def study_minutes(self):
+    def study_seconds(self):
         # active_seconds already contains practice, exams and videos, so they are never added together
         on_site = max(self.active_seconds, self.practice_seconds + self.exam_seconds + self.video_seconds)
-        return (on_site + self.focus_seconds) // 60
+        return on_site + self.focus_seconds
+
+    @property
+    def study_minutes(self):
+        return self.study_seconds // 60
+
+    @property
+    def focus_minutes(self):
+        return self.focus_seconds // 60
 
     @property
     def has_activity(self):
         return self.questions_answered > 0 or self.study_minutes > 0
+
+
+class FocusTimer(models.Model):
+    """The focus timer a student has running now. The row goes away when the time is logged or thrown away."""
+
+    student = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="focus_timer")
+    minutes = models.PositiveIntegerField(validators=[MinValueValidator(5), MaxValueValidator(120)])
+    started_at = models.DateTimeField()
+    # Time the heartbeats already counted while the timer ran, so it is not counted again as focus time
+    counted_seconds = models.PositiveIntegerField(default=0)
+
+    @property
+    def ends_at(self):
+        return self.started_at + timedelta(minutes=self.minutes)
+
+    def __str__(self):
+        return f"Focus timer of {self.student_id}"
 
 
 class PracticeSet(models.Model):

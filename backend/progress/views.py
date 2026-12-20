@@ -17,9 +17,9 @@ from questions.models import ENABLED_LEVELS, Question
 from routine.views import published_sessions_for
 
 from . import services
-from .models import Bookmark, DailyActivity, Mistake, PracticeAnswer, StudentGoal
-from .serializers import (ActivityDaySerializer, AnswerSerializer, NewSetSerializer, PracticeQuestionSerializer,
-                          SavedQuestionSerializer, StudentGoalSerializer)
+from .models import Bookmark, DailyActivity, FocusTimer, Mistake, PracticeAnswer, StudentGoal
+from .serializers import (ActivityDaySerializer, AnswerSerializer, FocusTimerSerializer, HeartbeatSerializer,
+                          NewSetSerializer, PracticeQuestionSerializer, SavedQuestionSerializer, StudentGoalSerializer)
 
 # "video" joins when videos are built (phase 5)
 ENABLED_METRICS = ["questions", "study"]
@@ -46,6 +46,7 @@ def overview(request):
     rows = DailyActivity.objects.filter(student=user, date__gte=services.heatmap_start(today), date__lte=today)
     days = {row.date: row for row in rows}
     current = days.get(today) or DailyActivity(student=user, date=today)
+    streak = services.streak(user)
 
     return Response({
         "name": user.name,
@@ -62,7 +63,9 @@ def overview(request):
             "goals": StudentGoalSerializer(services.goal_for(user)).data,
         },
         "week": services.week_strip(days, today),
-        "streak": services.streak(user),
+        "streak": streak,
+        "catch_up": services.catch_up(days, today),
+        "badge_count": sum(b["earned"] for b in services.badges(user, streak["best"])),
         "heatmap": services.heatmap(days, today),
         "enabled_metrics": ENABLED_METRICS,
     })
@@ -93,6 +96,52 @@ def goals(request):
         StudentGoal.objects.update_or_create(student=request.user, defaults=serializer.validated_data)
         services.refresh_goal_met(request.user)
     return Response(StudentGoalSerializer(services.goal_for(request.user)).data)
+
+
+@api_view(["POST"])
+@permission_classes([IsStudent])
+def heartbeat(request):
+    """POST /api/student/heartbeat/  {seconds}  -> {date, studyMinutes, goalMet} of today"""
+    serializer = HeartbeatSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    day = services.heartbeat(request.user, serializer.validated_data["seconds"])
+    return Response({"date": day.date, "study_minutes": day.study_minutes, "goal_met": day.goal_met})
+
+
+def focus_state(user, **extra):
+    timer = services.focus_timer(user)
+    today = DailyActivity.objects.filter(student=user, date=timezone.localdate()).first()
+    return Response({"now": timezone.now(), "timer": FocusTimerSerializer(timer).data if timer else None,
+                     "focus_minutes_today": today.focus_minutes if today else 0, **extra})
+
+
+@api_view(["GET", "POST", "DELETE"])
+@permission_classes([IsStudent])
+def focus(request):
+    """GET /api/student/focus/, POST {minutes} starts a timer, DELETE throws it away. The server keeps the time."""
+    if request.method == "POST":
+        serializer = FocusTimerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        services.start_focus(request.user, serializer.validated_data["minutes"])
+    elif request.method == "DELETE":
+        FocusTimer.objects.filter(student=request.user).delete()
+    return focus_state(request.user)
+
+
+@api_view(["POST"])
+@permission_classes([IsStudent])
+def focus_log(request):
+    """POST /api/student/focus/log/  -> adds the time so far to the study time and stops the timer"""
+    seconds = services.log_focus(request.user)
+    return focus_state(request.user, logged_minutes=seconds // 60)
+
+
+@api_view(["GET"])
+@permission_classes([IsStudent])
+def badges(request):
+    """GET /api/student/badges/  -> every badge with {metric, name, target, value, earned}"""
+    count_finished_exams(request.user)
+    return Response(services.badges(request.user, services.streak(request.user)["best"]))
 
 
 # shortcut: the lists show the newest 100 questions, add pages when students have more than that

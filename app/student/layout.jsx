@@ -1,4 +1,5 @@
 import DashboardShell from "@/components/DashboardShell";
+import StudyTracker from "@/components/student/StudyTracker";
 import { ToastProvider } from "@/components/ui";
 
 // These pages only appear after login, so Next.js cannot pre-check them for
@@ -18,7 +19,10 @@ export default function Layout({ children }) {
       className="bg-canvas pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] text-ink"
     >
       <ToastProvider>
-        <DashboardShell role="student">{children}</DashboardShell>
+        <DashboardShell role="student">
+          <StudyTracker />
+          {children}
+        </DashboardShell>
       </ToastProvider>
     </div>
   );

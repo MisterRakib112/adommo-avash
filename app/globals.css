@@ -16,6 +16,7 @@
   /* Student progress: one meaning per colour, everywhere. Charts use only these. */
   --metric-questions: var(--brand-violet);
   --metric-study: var(--brand-cyan);
+  --metric-focus: color-mix(in srgb, var(--brand-cyan) 50%, var(--brand-bg2)); /* study time the student logged */
   --metric-video: var(--brand-pink);
   --metric-exams: var(--brand-amber);
   --metric-correct: var(--brand-green);
