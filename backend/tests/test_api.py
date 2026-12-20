@@ -2,15 +2,21 @@
 
 Each test starts from the demo data (seed_demo) in a fresh test database.
 """
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from django.core.management import call_command
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
+from academics.models import Subject
 from accounts.models import User
+from availability.models import AvailabilityRequest, AvailabilityResponse
+from doubts.models import Doubt
+from exams.models import Exam
 from notifications.models import Notification
+from progress.models import DailyActivity
 from questions.models import Question
+from routine.models import ClassSession
 
 ADMIN = ("01700000001", "admin123")
 KARIM = ("01700000002", "teacher123")  # Physics + ICT
@@ -310,3 +316,56 @@ class DashboardTests(Base):
         data = self.client.get("/api/dashboard/").json()
         pending = next(s for s in data["stats"] if s.get("key") == "pendingAvailability")
         self.assertEqual(pending["value"], 1)  # the open Physics request he has not answered
+
+    def admin(self):
+        return self.client.get("/api/dashboard/").json()
+
+    def test_what_waits_for_the_admin(self):
+        self.login(ADMIN)
+        before = self.admin()["waiting"]
+        self.assertFalse(before["routineChanged"])
+        self.assertEqual((before["questions"], before["oldestQuestionAt"], before["draftExams"]), (0, None, 0))
+
+        rafi, karim = User.objects.get(phone=RAFI[0]), User.objects.get(phone=KARIM[0])
+        physics = Subject.objects.get(name="Physics")
+        waiting = Doubt.objects.create(student=rafi, subject=physics, text="Why?")
+        Doubt.objects.create(student=rafi, subject=physics, text="How?", answer="Like this", answered_by=karim, answered_at=timezone.now())
+        request = AvailabilityRequest.objects.filter(status="open").exclude(responses__teacher=karim).get()
+        AvailabilityResponse.objects.create(request=request, teacher=karim, status="not_free")
+        ClassSession.objects.first().delete()
+        for title, days, status in (("Soon", 2, "draft"), ("Later", 30, "draft"), ("Out", 2, "published")):
+            Exam.objects.create(title=title, version="en", level="ssc", subject=physics, duration_minutes=20, status=status,
+                                start_at=timezone.now() + timedelta(days=days))
+
+        after = self.admin()["waiting"]
+        self.assertTrue(after["routineChanged"])
+        self.assertEqual((after["questions"], after["draftExams"]), (1, 1))
+        self.assertEqual(datetime.fromisoformat(after["oldestQuestionAt"]), waiting.created_at)
+        self.assertEqual(after["missingReplies"], before["missingReplies"] - 1)
+
+    def test_next_exams_for_the_admin(self):
+        now = timezone.now()
+        for title, start, status in (("Over", -60, "published"), ("Live", -10, "published"), ("Next", 60, "published"), ("Draft", 30, "draft")):
+            Exam.objects.create(title=title, version="en", level="ssc", subject=Subject.objects.get(name="Physics"), duration_minutes=20,
+                                status=status, start_at=now + timedelta(minutes=start))
+        self.login(ADMIN)
+        self.assertEqual([e["title"] for e in self.admin()["nextExams"]], ["Live", "Next"])
+
+    def test_students_per_day(self):
+        today = timezone.localdate()
+        students = list(User.objects.filter(role="student")[:4])
+        day = lambda student, ago=0, **data: DailyActivity.objects.create(student=student, date=today - timedelta(days=ago), **data)
+        day(students[0], questions_answered=1)
+        day(students[1], active_seconds=400, focus_seconds=200)
+        day(students[2], active_seconds=599)  # only looked around
+        day(students[0], ago=13, video_seconds=600)
+        day(students[0], ago=14, questions_answered=5)  # too long ago
+        self.login(ADMIN)
+        days = self.admin()["studentsPerDay"]
+        self.assertEqual([d["students"] for d in days], [1] + [0] * 12 + [2])
+        self.assertEqual(days[-1]["date"], today.isoformat())
+
+    def test_only_the_admin_gets_the_overview(self):
+        for who in (KARIM, RAFI):
+            self.login(who)
+            self.assertFalse({"waiting", "nextExams", "studentsPerDay"} & set(self.admin()), who)

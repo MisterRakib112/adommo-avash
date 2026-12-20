@@ -28,6 +28,11 @@ def comparable(sessions):
     return sorted((dict(s) for s in sessions), key=lambda s: s["id"])
 
 
+def unpublished_changes(draft, latest):
+    """Is the draft different from what teachers and students see now?"""
+    return comparable(draft) != comparable(latest.sessions if latest else [])
+
+
 @api_view(["GET"])
 @permission_classes([IsAdmin])
 def routine_status(request):
@@ -36,7 +41,7 @@ def routine_status(request):
     draft = current_snapshot()
     return Response({
         "published_at": latest.published_at if latest else None,
-        "has_changes": latest is None or comparable(draft) != comparable(latest.sessions),
+        "has_changes": latest is None or unpublished_changes(draft, latest),
         "session_count": len(draft),
     })
 

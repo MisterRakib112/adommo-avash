@@ -7,16 +7,15 @@ import LoadState from "@/components/LoadState";
 import { useApi } from "@/lib/useApi";
 import { formatTime, DAYS } from "@/lib/time";
 
-// Home page shared by the three dashboards. GET /api/dashboard/ returns the right numbers for each role.
-export default function DashboardHome({ role }) {
+// The teacher's home page. The admin has AdminHome, students have StudentHome.
+export default function DashboardHome() {
   const { user } = useAuth();
   const { data, loading, error, reload } = useApi("/dashboard/");
 
   const columns = [
     { key: "time", header: "Time", render: (c) => `${formatTime(c.startTime)} - ${formatTime(c.endTime)}` },
     { key: "subjectName", header: "Subject" },
-    ...(role !== "student" ? [{ key: "batchName", header: "Batch" }] : []),
-    ...(role !== "teacher" ? [{ key: "teacherName", header: "Teacher" }] : []),
+    { key: "batchName", header: "Batch" },
     { key: "roomName", header: "Room" },
   ];
   const pending = data?.stats.find((s) => s.key === "pendingAvailability")?.value ?? 0;
