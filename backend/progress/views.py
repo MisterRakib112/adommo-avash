@@ -15,13 +15,13 @@ from exams.models import LONGEST_EXAM, Exam, open_exam_ids
 from exams.services import count_finished_exams
 from questions.models import ENABLED_LEVELS, Question
 from routine.views import published_sessions_for
+from videos.services import continue_watching, videos_for
 
 from . import services
 from .models import Bookmark, DailyActivity, FocusTimer, Mistake, PracticeAnswer, StudentGoal
 from .serializers import (ActivityDaySerializer, AnswerSerializer, FocusTimerSerializer, HeartbeatSerializer,
                           NewSetSerializer, PracticeQuestionSerializer, SavedQuestionSerializer, StudentGoalSerializer)
 
-# "video" joins when videos are built (phase 5)
 ENABLED_METRICS = ["questions", "study"]
 
 
@@ -67,7 +67,9 @@ def overview(request):
         "catch_up": services.catch_up(days, today),
         "badge_count": sum(b["earned"] for b in services.badges(user, streak["best"])),
         "heatmap": services.heatmap(days, today),
-        "enabled_metrics": ENABLED_METRICS,
+        # No video ring for students who have no videos yet
+        "enabled_metrics": ENABLED_METRICS + (["video"] if videos_for(batch).exists() else []),
+        "continue_video": continue_watching(user, batch),
     })
 
 

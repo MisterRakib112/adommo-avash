@@ -15,10 +15,10 @@ import { useApi } from "@/lib/useApi";
 //   fields                form fields: [{ name, label, type, options, optional, createOnly, hint, placeholder }]
 //                         type: "text" | "tel" | "password" | "number" | "select" | "checkbox" | "multi"
 //   emptyItem             starting values for "Add"
-//   searchText(item)      text that the search box looks in
+//   searchText(item)      text that the search box looks in; searchPlaceholder says what that is
 //   filters               extra dropdown filters: [{ name, label, options, test(item, value) }]
 //   softDelete            true: "Deactivate"/"Activate" instead of delete (people keep their history)
-export default function CrudSection({ title, singular, path, columns, fields, emptyItem, searchText, filters = [], softDelete = false }) {
+export default function CrudSection({ title, singular, path, columns, fields, emptyItem, searchText, searchPlaceholder = "Name or phone", filters = [], softDelete = false }) {
   const toast = useToast();
   const { data, loading, error, reload } = useApi(path);
   const [search, setSearch] = useState("");
@@ -82,7 +82,7 @@ export default function CrudSection({ title, singular, path, columns, fields, em
       <div className="flex flex-wrap items-end gap-3">
         {searchText && (
           <div className="w-full sm:w-64">
-            <Input label="Search" name={`search-${singular}`} placeholder="Name or phone" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Input label="Search" name={`search-${singular}`} placeholder={searchPlaceholder} value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
         )}
         {filters.map((f) => (

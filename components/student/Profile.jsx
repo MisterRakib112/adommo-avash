@@ -35,10 +35,9 @@ export default function Profile() {
   );
 }
 
-// The video goal joins when videos are built (phase 5)
 function GoalForm({ goals }) {
   const toast = useToast();
-  const [values, setValues] = useState({ dailyQuestions: goals.dailyQuestions, dailyStudyMinutes: goals.dailyStudyMinutes });
+  const [values, setValues] = useState({ dailyQuestions: goals.dailyQuestions, dailyStudyMinutes: goals.dailyStudyMinutes, dailyVideoMinutes: goals.dailyVideoMinutes });
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const field = (name) => ({
@@ -63,12 +62,13 @@ function GoalForm({ goals }) {
 
   return (
     <form onSubmit={save}>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Input label="Questions a day" hint="5 to 200" min={5} max={200} {...field("dailyQuestions")} />
-        <Input label="Study minutes a day" hint="10 to 600" min={10} max={600} {...field("dailyStudyMinutes")} />
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Input label="Questions" hint="5 to 200" min={5} max={200} {...field("dailyQuestions")} />
+        <Input label="Study minutes" hint="10 to 600" min={10} max={600} {...field("dailyStudyMinutes")} />
+        <Input label="Video minutes" hint="5 to 300" min={5} max={300} {...field("dailyVideoMinutes")} />
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted">Reach one of them and the day counts for your streak.</p>
+        <p className="text-sm text-muted">Reach your questions or your study minutes and the day counts for your streak. Videos are part of study time.</p>
         <Button type="submit" loading={saving} className="max-sm:w-full">Save goals</Button>
       </div>
     </form>
