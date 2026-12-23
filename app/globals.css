@@ -369,24 +369,26 @@ body:has([data-public], [data-student], [data-admin][data-theme="dark"], [data-t
   .theme-icon { animation-name: fade-in; }
 }
 
-/* Scroll reveal (AdminHome.jsx cards): each card fades and rises as it scrolls into view.
-   Scroll-driven CSS runs on the compositor; cards already on screen show at once.
-   Without support the cards are simply there. With reduced motion they only fade. */
-@supports (animation-timeline: view()) {
-  .scroll-reveal {
-    animation: scroll-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 80%;
-  }
-  .scroll-reveal:nth-child(even) {
-    animation-range: entry 15% entry 95%; /* the right-hand card follows a beat later */
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-reveal { animation-name: fade-in; }
-  }
+/* Reveal (ScrollReveal.jsx): a card fades, rises and settles the first time it comes into view,
+   on page load as well as on scroll. Cards arriving together step in by --order.
+   With reduced motion it only fades. */
+.reveal {
+  transition:
+    opacity 700ms var(--ease-out),
+    translate 700ms var(--ease-out),
+    scale 700ms var(--ease-out);
+  transition-delay: calc(var(--order, 0) * 120ms);
 }
-@keyframes scroll-reveal {
-  from { opacity: 0; translate: 0 32px; scale: 0.97; }
+.reveal[data-shown="false"] {
+  opacity: 0;
+  translate: 0 40px;
+  scale: 0.96;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-shown="false"] {
+    translate: none;
+    scale: none;
+  }
 }
 
 /* ── Live class marker: a dot with a soft ring that grows and fades (transform + opacity) ── */
