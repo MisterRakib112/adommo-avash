@@ -159,7 +159,7 @@
 
 /* ---------- Public site ---------- */
 /* Dark page colour reaches the overscroll area too */
-body:has([data-public], [data-student]) {
+body:has([data-public], [data-student], [data-admin]) {
   background: var(--brand-bg);
 }
 @media (width < 48rem) {
