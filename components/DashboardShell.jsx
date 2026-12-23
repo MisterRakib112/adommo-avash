@@ -11,6 +11,7 @@ import Logo from "@/components/landing/Logo";
 import Icon from "@/components/landing/Icon";
 import { TeacherPhoto } from "@/components/landing/TeacherCard";
 import TabBar from "@/components/student/TabBar";
+import { useTheme } from "@/components/ThemeScope";
 
 // The frame around every dashboard page: sidebar + top bar.
 // Used by app/admin/layout.jsx, app/teacher/layout.jsx and app/student/layout.jsx.
@@ -100,6 +101,7 @@ function Shell({ role, children }) {
           <div className="hidden md:block" />
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeButton />
             <NotificationBell />
             {!isStudent && <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold leading-tight">{user?.name}</p>
@@ -116,6 +118,20 @@ function Shell({ role, children }) {
         </main>
       </div>
     </div>
+  );
+}
+
+// Dark/light switch; only in dashboards wrapped in ThemeScope (admin, teacher)
+function ThemeButton() {
+  const scope = useTheme();
+  if (!scope) return null;
+  const dark = scope.theme === "dark";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  return (
+    <button onClick={scope.toggle} aria-label={label} title={label} className="press grid size-11 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-ink">
+      {/* key: a new icon mounts on each switch, so it plays its turn-in */}
+      <span key={scope.theme} className="theme-icon grid"><Icon name={dark ? "sun" : "moon"} size={20} /></span>
+    </button>
   );
 }
 

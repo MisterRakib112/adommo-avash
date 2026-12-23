@@ -159,7 +159,7 @@
 
 /* ---------- Public site ---------- */
 /* Dark page colour reaches the overscroll area too */
-body:has([data-public], [data-student], [data-admin]) {
+body:has([data-public], [data-student], [data-admin][data-theme="dark"], [data-teacher][data-theme="dark"]) {
   background: var(--brand-bg);
 }
 @media (width < 48rem) {
@@ -325,23 +325,29 @@ body:has([data-public], [data-student], [data-admin]) {
 }
 
 /* ── Today's classes (RoomBoard.jsx): hour lines draw down, classes wipe in left to right
-   in the order of the day, then the "now" line drops in. Plays once, when the board appears. ── */
-@media (prefers-reduced-motion: no-preference) {
-  .board-line {
-    transform-origin: top;
-    animation: board-line 480ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
-  }
-  .board-class {
-    animation: board-class 560ms var(--ease-out) backwards; /* backwards: the clip goes once done, so the hover glow shows */
-    animation-delay: var(--d, 0ms);
-  }
+   in the order of the day, then the "now" line drops in. Plays once, when the board appears.
+   With reduced motion the same steps only fade in, in the same order, like .rise-in. ── */
+.board-line {
+  transform-origin: top;
+  animation: board-line 480ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.board-class {
+  animation: board-class 560ms var(--ease-out) backwards; /* backwards: the clip goes once done, so the hover glow shows */
+  animation-delay: var(--d, 0ms);
+}
+.board-now {
+  transform-origin: top;
+  animation: board-line 480ms var(--ease-out) 700ms both;
+}
+.board-now-label {
+  animation: fade-in var(--dur-base) var(--ease-out) 1000ms both; /* fade only: the label is centred with translate */
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-line,
+  .board-class,
   .board-now {
-    transform-origin: top;
-    animation: board-line 480ms var(--ease-out) 700ms both;
-  }
-  .board-now-label {
-    animation: fade-in var(--dur-base) var(--ease-out) 1000ms both; /* fade only: the label is centred with translate */
+    animation-name: fade-in;
   }
 }
 @keyframes board-line {
@@ -350,6 +356,17 @@ body:has([data-public], [data-student], [data-admin]) {
 @keyframes board-class {
   from { opacity: 0; clip-path: inset(0 100% 0 0 round 0.75rem); translate: -8px 0; }
   to { opacity: 1; clip-path: inset(0 0 0 0 round 0.75rem); }
+}
+
+/* Theme switch icon (DashboardShell.jsx): the new icon turns in; with reduced motion it only fades */
+.theme-icon {
+  animation: theme-icon var(--dur-base) var(--ease-out);
+}
+@keyframes theme-icon {
+  from { opacity: 0; rotate: -90deg; scale: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon { animation-name: fade-in; }
 }
 
 /* ── Live class marker: a dot with a soft ring that grows and fades (transform + opacity) ── */
