@@ -44,10 +44,10 @@ export default function AdminHome() {
             </Card>
             <div className="grid gap-4 md:gap-6 xl:grid-cols-5">
               {/* The site can be newer than the API for a few minutes, so these three may be missing */}
-              {data.waiting && <div className="min-w-0 xl:col-span-3"><Waiting waiting={data.waiting} /></div>}
-              {data.nextExams && <div className="min-w-0 xl:col-span-2"><NextExams exams={data.nextExams.filter((e) => now < new Date(e.endAt).getTime())} now={now} /></div>}
-              {data.studentsPerDay && <div className="min-w-0 xl:col-span-3"><Studying days={data.studentsPerDay} /></div>}
-              <div className="min-w-0 xl:col-span-2"><Totals stats={data.stats} /></div>
+              {data.waiting && <div className="scroll-reveal min-w-0 xl:col-span-3"><Waiting waiting={data.waiting} /></div>}
+              {data.nextExams && <div className="scroll-reveal min-w-0 xl:col-span-2"><NextExams exams={data.nextExams.filter((e) => now < new Date(e.endAt).getTime())} now={now} /></div>}
+              {data.studentsPerDay && <div className="scroll-reveal min-w-0 xl:col-span-3"><Studying days={data.studentsPerDay} /></div>}
+              <div className="scroll-reveal min-w-0 xl:col-span-2"><Totals stats={data.stats} /></div>
             </div>
           </>
         ) : (
