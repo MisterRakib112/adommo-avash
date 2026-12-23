@@ -324,6 +324,34 @@ body:has([data-public], [data-student], [data-admin]) {
   .rise-in { animation-name: fade-in; }
 }
 
+/* ── Today's classes (RoomBoard.jsx): hour lines draw down, classes wipe in left to right
+   in the order of the day, then the "now" line drops in. Plays once, when the board appears. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .board-line {
+    transform-origin: top;
+    animation: board-line 480ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .board-class {
+    animation: board-class 560ms var(--ease-out) backwards; /* backwards: the clip goes once done, so the hover glow shows */
+    animation-delay: var(--d, 0ms);
+  }
+  .board-now {
+    transform-origin: top;
+    animation: board-line 480ms var(--ease-out) 700ms both;
+  }
+  .board-now-label {
+    animation: fade-in var(--dur-base) var(--ease-out) 1000ms both; /* fade only: the label is centred with translate */
+  }
+}
+@keyframes board-line {
+  from { scale: 1 0; }
+}
+@keyframes board-class {
+  from { opacity: 0; clip-path: inset(0 100% 0 0 round 0.75rem); translate: -8px 0; }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 0.75rem); }
+}
+
 /* ── Live class marker: a dot with a soft ring that grows and fades (transform + opacity) ── */
 .live-dot {
   position: relative;
