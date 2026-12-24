@@ -25,11 +25,16 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// The first page of a part: what to know before its types
+// The first page of a part: what to know before its types. A part without types has only this page.
 export default async function PartPage({ params }) {
   const { chapter, index, part, chapterLink, href } = await load(params);
   const before = chapter.parts[index - 1];
+  const after = chapter.parts[index + 1];
   const [first] = part.types;
+
+  let next = { href: chapterLink, label: "সব ভাগ", title: chapter.title };
+  if (first) next = { href: `${href}/${first.number}`, label: "শুরু করো", title: first.title };
+  else if (after) next = { href: `${chapterLink}/${index + 2}`, label: "পরের ভাগ", title: after.title };
 
   return (
     <PageTransition>
@@ -40,22 +45,24 @@ export default async function PartPage({ params }) {
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-balance sm:text-4xl">{part.title}</h1>
           <NoteBody intro={part.intro} sections={part.sections} />
-          <section className="mt-8 rounded-2xl border border-line bg-canvas/50 p-4 sm:p-5">
-            <h2 className="mb-2 text-xl font-bold">এই ভাগের টাইপ</h2>
-            <ul className="gap-x-6 sm:columns-2">
-              {part.types.map(({ number, title }) => (
-                <li key={number} className="break-inside-avoid">
-                  <Link href={`${href}/${number}`} className="flex min-h-10 items-center py-1 text-muted hover:text-ink">{title}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {first && (
+            <section className="mt-8 rounded-2xl border border-line bg-canvas/50 p-4 sm:p-5">
+              <h2 className="mb-2 text-xl font-bold">এই ভাগের টাইপ</h2>
+              <ul className="gap-x-6 sm:columns-2">
+                {part.types.map(({ number, title }) => (
+                  <li key={number} className="break-inside-avoid">
+                    <Link href={`${href}/${number}`} className="flex min-h-10 items-center py-1 text-muted hover:text-ink">{title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
         <PageNumbers
           href={href}
           types={part.types}
           previous={before && { href: `${chapterLink}/${index}`, label: "আগের ভাগ", title: before.title }}
-          next={{ href: `${href}/${first.number}`, label: "শুরু করো", title: first.title }}
+          next={next}
         />
       </div>
     </PageTransition>

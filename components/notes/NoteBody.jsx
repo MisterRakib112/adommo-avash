@@ -52,7 +52,9 @@ const kinds = [
   ["points", /^- /],
   ["table", /^\| /],
   ["figures", /^<svg /],
-  ["problems", /^([০-৯]+|A)\. /],
+  ["solution", /^> /],
+  ["callout", /^(উত্তর|সূত্র|পরীক্ষা|বাড়তি|দ্রুত পথ|সাবধান|কেন ভাগ\?): /],
+  ["problems", /^([০-৯]+(\.[০-৯]+)?|A|ক)\. |^\((i|a)\) .+ \| /],
 ];
 const kindOf = (line) => kinds.find(([, start]) => start.test(line))?.[0] ?? "text";
 
@@ -65,6 +67,19 @@ const group = (items, begins) =>
   }, []);
 
 const cells = (row) => row.slice(2, -2).split(" | ");
+
+const tones = { সাবধান: "border-danger bg-danger/8", সূত্র: "border-accent bg-accent/8" };
+
+function Picture({ line }) {
+  const [svg, caption] = line.split("</svg>");
+  return (
+    <figure className="max-w-full">
+      {/* Safe as HTML: it comes from our own files in content/notes, never from a visitor */}
+      <div className="overflow-x-auto [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full" dangerouslySetInnerHTML={{ __html: `${svg}</svg>` }} />
+      {caption && <figcaption className="mt-2 text-center text-sm text-muted"><Rich text={caption.trim()} /></figcaption>}
+    </figure>
+  );
+}
 
 // Lines of the same kind that follow each other: one list, one table, one row of pictures
 const blocks = {
@@ -80,20 +95,27 @@ const blocks = {
   table: Table,
   figures: ({ lines }) => (
     <div className="flex flex-wrap items-end justify-center gap-x-10 gap-y-6 py-3">
-      {lines.map((line, i) => {
-        const [svg, caption] = line.split("</svg>");
-        return (
-          <figure key={i} className="max-w-full">
-            {/* Safe as HTML: it comes from our own files in content/notes, never from a visitor */}
-            <div className="overflow-x-auto [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full" dangerouslySetInnerHTML={{ __html: `${svg}</svg>` }} />
-            {caption && <figcaption className="mt-2 text-center text-sm text-muted"><Rich text={caption.trim()} /></figcaption>}
-          </figure>
-        );
-      })}
+      {lines.map((line, i) => <Picture key={i} line={line} />)}
     </div>
   ),
+  solution: ({ lines }) => (
+    <details className="rounded-xl border border-line bg-canvas/50 not-last:mb-6">
+      <summary className="cursor-pointer px-4 py-2.5 font-semibold text-accent">সমাধান</summary>
+      <div className="px-4 pb-4"><Lines lines={lines.map((line) => line.slice(2))} /></div>
+    </details>
+  ),
+  callout: ({ lines }) => lines.map((line, i) => {
+    const [label] = line.split(": ", 1);
+    return (
+      <div key={i} className={`max-w-full overflow-x-auto rounded-xl border-l-4 px-4 py-2.5 ${label === "উত্তর" ? "w-fit" : ""} ${tones[label] ?? "border-success bg-success/8"}`}>
+        {line.slice(label.length + 2).split(" | ").map((text, j) => (
+          <p key={j}>{j === 0 && <strong className="mr-3 font-semibold text-ink">{label}</strong>}<Rich text={text} /></p>
+        ))}
+      </div>
+    );
+  }),
   problems: ({ lines, linked }) => lines.map((line, i) => {
-    if (line.startsWith("A. ")) {
+    if (/^[Aক(]/.test(line)) {
       return (
         <ul key={i} className="grid gap-x-6 gap-y-1 pl-11 sm:grid-cols-2">
           {line.split(" | ").map((option) => <li key={option}><Rich text={option} /></li>)}
@@ -118,19 +140,51 @@ function Table({ lines }) {
   const row = `border-line not-last:border-b ${stacks ? "max-sm:grid max-sm:grid-cols-[2rem_1fr] max-sm:py-2" : ""}`;
   const cell = `px-3 py-2 text-left align-top ${stacks ? "max-sm:px-1 max-sm:py-0.5 max-sm:last:col-start-2 max-sm:last:text-muted" : ""}`;
   return (
-    <div className="overflow-x-auto rounded-xl border border-line">
+    <div className="overflow-x-auto rounded-xl border border-line [&_td_svg]:mx-0 [&_td_svg]:max-w-none">
       <table className={`w-full ${stacks ? "max-sm:block" : ""}`}>
         <thead className={`border-b border-line bg-surface-2/60 text-ink ${stacks ? "max-sm:block" : ""}`}>
           <tr className={row}>{head.map((text, i) => <th key={i} scope="col" className={`font-semibold ${cell}`}><Rich text={text} /></th>)}</tr>
         </thead>
         <tbody className={stacks ? "max-sm:block" : ""}>
           {rows.map((texts, i) => (
-            <tr key={i} className={row}>{texts.map((text, j) => <td key={j} className={cell}><Rich text={text} /></td>)}</tr>
+            <tr key={i} className={row}>{texts.map((text, j) => <td key={j} className={cell}>{text.startsWith("<svg ") ? <Picture line={text} /> : <Rich text={text} />}</td>)}</tr>
           ))}
         </tbody>
       </table>
     </div>
   );
+}
+
+// Five lines for each question: the question, its options, a hint, the answer and why.
+// A right choice shows the last two and a wrong one the hint, with CSS alone.
+function Quiz({ lines }) {
+  return group(lines, (line) => /^[০-৯]+\. /.test(line)).map(([question, options, hint, answer, why]) => {
+    const [number] = question.split(". ", 1);
+    const right = answer.match(/\((.)\)/)[1];
+    return (
+      <fieldset key={number} className="group border-line py-5 not-last:border-b">
+        <legend className="float-left mb-3 flex w-full gap-3">
+          <span className="min-w-8 shrink-0 text-right font-semibold text-accent">{number}.</span>
+          <span className="min-w-0"><Rich text={question.slice(number.length + 2)} /></span>
+        </legend>
+        <div className="clear-both grid gap-2 sm:grid-cols-2">
+          {options.split(" | ").map((option) => (
+            <label key={option} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line px-4 py-2 hover:bg-ink/6 has-checked:border-danger has-checked:bg-danger/8 has-[[data-right]:checked]:border-success has-[[data-right]:checked]:bg-success/8">
+              <input type="radio" name={`প্রশ্ন-${number}`} data-right={option[0] === right || undefined} className="shrink-0 accent-accent" />
+              <span className="min-w-0"><Rich text={option} /></span>
+            </label>
+          ))}
+        </div>
+        <div role="status" className="mt-3">
+          <p className="hidden rounded-xl border-l-4 border-danger bg-danger/8 px-4 py-2.5 group-has-[:checked:not([data-right])]:block"><strong className="font-semibold text-ink">মেলেনি।</strong> <Rich text={hint} /></p>
+          <div className="hidden rounded-xl border-l-4 border-success bg-success/8 px-4 py-2.5 group-has-[[data-right]:checked]:block">
+            <p><strong className="font-semibold text-ink">সঠিক।</strong> <Rich text={answer} /></p>
+            <p><Rich text={why} /></p>
+          </div>
+        </div>
+      </fieldset>
+    );
+  });
 }
 
 function Lines({ lines, linked }) {
@@ -155,8 +209,8 @@ export default function NoteBody({ intro, sections, children }) {
       {sections.map(({ heading, lines }) => (
         <section key={heading} className={`mt-8 overflow-x-auto overflow-y-hidden ${boxFor(heading) || "pb-1"}`}>
           <h2 className="mb-4 text-xl font-bold">{heading}</h2>
-          {group(lines, (line) => line.startsWith("### ")).map((part, i) => {
-            if (!part[0].startsWith("### ")) return <Lines key={i} lines={part} linked={heading === "এই টাইপের ম্যাথ"} />;
+          {heading.startsWith("কুইজ") ? <Quiz lines={lines} /> : group(lines, (line) => line.startsWith("### ")).map((part, i) => {
+            if (!part[0].startsWith("### ")) return <Lines key={i} lines={part} linked={heading.startsWith("এই টাইপের ম্যাথ")} />;
             const [title, ...body] = [part[0].slice(4), ...part.slice(1)];
             return (
               <div key={i} className={`mt-6 overflow-x-auto overflow-y-hidden ${boxFor(title) || "pb-1"}`}>

@@ -231,28 +231,57 @@ Find the centre and radius of $x^2 + y^2 - 4x + 6y - 12 = 0$.
 $2g = -4$ and $2f = 6$, so $g = -2$ and $f = 3$.
 Centre is $(2, -3)$ and radius is $\sqrt{4 + 9 + 12} = 5$.
 
-# Permutations and Combinations
-A permutation is an arrangement, where order matters. A combination is a selection, where order does not matter.
+# বিন্যাস ও সমাবেশ (Permutations and Combinations)
+টাইপ ধরে ধরে ম্যাথ: ২৯টি টাইপ বুঝিয়ে লেখা, সঙ্গে ১৯৮টি ম্যাথ ও সবগুলোর পূর্ণ সমাধান।
 
-## Key ideas
-- **Multiplication rule:** if one job can be done in $m$ ways and the next in $n$ ways, both can be done in $m \times n$ ways.
-- **Keep items together:** treat them as one item, then multiply by the ways to arrange them among themselves.
-- **Keep items apart:** arrange the other items first, then place these in the gaps.
-- **At least one:** count everything and subtract the case with none.
-- Use a permutation for words, numbers and seats. Use a combination for teams, committees and handshakes.
+## যেভাবে পড়বে
+১. টাইপের শুরুটা পড়ো: চেনার উপায়, ছবি, সূত্র।
+২. প্রথম দুইটি অংক সমাধান দেখে বোঝো।
+৩. ওই টাইপের বাকি অংক নিজে করো, আটকে গেলে **সমাধান** এ চাপ দাও।
+৪. শেষে [MATHEMATICS এর 16 শর্ত](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/3), [সৃজনশীল](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/4) ও [কুইজ](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/5)।
+**ছবিতে রঙের মানে:** লাল বর্ণ স্বরবর্ণ, নীল বর্ণ ব্যঞ্জনবর্ণ। হলুদ ঘর শর্তের ঘর বা ব্লক, আর হালকা লাল ঘরে নিষেধ আছে।
 
-## Formulas
-- $^nP_r = \frac{n!}{(n - r)!}$ and $^nC_r = \frac{n!}{r!(n - r)!}$
-- $^nC_r = {}^nC_{n-r}$ and $^nC_r + {}^nC_{r-1} = {}^{n+1}C_r$
-- Repeated items: $\frac{n!}{p!\,q!\,r!}$
-- Around a circle: $(n - 1)!$. Necklace or garland: $\frac{(n - 1)!}{2}$
-- Selecting one or more from $n$ different things: $2^n - 1$
-- Diagonals of an $n$-sided polygon: $\frac{n(n - 3)}{2}$
+## টাইপ চেনো
+প্রথম প্রশ্ন: **ক্রম বদলালে কি নতুন ফল হয়?**
+| উত্তর | উদাহরণ | ভাগ |
+| হ্যাঁ | শব্দ, সংখ্যা, সারি, আসন | [বিন্যাস](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1) |
+| না | দল, কমিটি, বাছাই, ভাগ | [সমাবেশ](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2) |
+এরপর ওই ভাগের প্রথম পাতায় প্রশ্ন মিলিয়ে টাইপ খুঁজে নাও।
 
-## Example
-In how many ways can the letters of ENGINEERING be arranged?
-There are 11 letters: E 3 times, N 3 times, G 2 times, I 2 times and R once.
-$\frac{11!}{3!\,3!\,2!\,2!} = 277200$ ways
+## সব সূত্র এক জায়গায়
+### বিন্যাস
+| কখন | সূত্র | টাইপ |
+| $x$ ও $y$ উপায়ের দুই ধাপ / দুই বিকল্প | $x\times y$ / $x+y$ | [১](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/1) |
+| $n$ ভিন্ন বস্তু থেকে $r$টি সাজানো | ${}^{n}\mathrm{P}_{r}=\frac{n!}{(n-r)!}$ | [২](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/2) |
+| $n$ ভিন্ন বস্তুর সবগুলো সাজানো | $n!$ | [৩](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/3) |
+| $p,q,r$টি করে একই রকম | $\frac{n!}{p!\,q!\,r!}$ | [৪](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/4) |
+| কিছু বস্তু একত্রে | $(\text{বাকি}+1)!\times(\text{ব্লক})!$ | [৫](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/5) |
+| একত্রে না | মোট − একত্রে | [৫](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/5) |
+| $k$টির কোনো দুইটি পাশাপাশি নয়, বাকি $m$টি | $m!\times{}^{m+1}\mathrm{P}_{k}$ | [৬](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/6) |
+| স্থান স্থির / $k$টির ক্রম স্থির | $(\text{বাকি})!$ / $\frac{n!}{k!}$ | [৭](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/7), [৮](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/8) |
+| আপেক্ষিক অবস্থান স্থির | $(\text{দল ১})!\times(\text{দল ২})!$ | [৯](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/9) |
+| পুনর্বিন্যাস | বিন্যাস − 1 | [১১](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/11) |
+| $q$টি থাকবেই / থাকবেই না | ${}^{r}\mathrm{P}_{q}\times{}^{n-q}\mathrm{P}_{r-q}$ / ${}^{n-q}\mathrm{P}_{r}$ | [১২](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/12) |
+| কমপক্ষে একটি | মোট − একটিও না | [১৩](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/13) |
+| যতবার খুশি ব্যবহার | $n^{r}$ | [১৫](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/15) |
+| বৃত্তাকারে / হার বা মালা | $(n-1)!$ / $\frac{(n-1)!}{2}$ | [১৭](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/17) |
+| গঠিত সংখ্যার সমষ্টি (0 নেই) | $(n-1)!\times S\times11\cdots1$ | [১৯](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/1/19) |
+### সমাবেশ
+| কখন | সূত্র | টাইপ |
+| $n$ থেকে $r$টি বাছাই | ${}^{n}\mathrm{C}_{r}=\frac{n!}{r!(n-r)!}=\frac{{}^{n}\mathrm{P}_{r}}{r!}$ | [২০](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/20) |
+| সম্পূরক সমাবেশ | ${}^{n}\mathrm{C}_{r}={}^{n}\mathrm{C}_{n-r}$ | [২০](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/20) |
+| প্যাসকেলের সূত্র | ${}^{n}\mathrm{C}_{r}+{}^{n}\mathrm{C}_{r-1}={}^{n+1}\mathrm{C}_{r}$ | [২০](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/20) |
+| দুই দল থেকে $p$ ও $q$ জন | ${}^{m}\mathrm{C}_{p}\times{}^{n}\mathrm{C}_{q}$ | [২১](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/21) |
+| $p$টি থাকবেই / থাকবেই না | ${}^{n-p}\mathrm{C}_{r-p}$ / ${}^{n-p}\mathrm{C}_{r}$ | [২২](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/22) |
+| $n$-ভুজের ত্রিভুজ / কর্ণ | ${}^{n}\mathrm{C}_{3}$ / ${}^{n}\mathrm{C}_{2}-n=\frac{n(n-3)}{2}$ | [২৪](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/24) |
+| ভিন্ন $n$টি থেকে এক বা একাধিক | $2^{n}-1$ | [২৫](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/25) |
+| একই রকম $p,q,r$টি থেকে এক বা একাধিক | $(p+1)(q+1)(r+1)-1$ | [২৫](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/25) |
+| বাছাই করে শব্দ | ${}^{m}\mathrm{C}_{p}\times{}^{n}\mathrm{C}_{q}\times(p+q)!$ | [২৬](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/26) |
+| ভিন্ন আকারের দলে ভাগ | $\frac{(a+b+c)!}{a!\,b!\,c!}$ | [২৮](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/28) |
+| $n$টি সমান দলে / $n$ জন ব্যক্তিকে সমানভাবে | $\frac{(na)!}{(a!)^{n}\,n!}$ / $\frac{(na)!}{(a!)^{n}}$ | [২৮](/notes/hsc/higher-math-1st-paper/permutations-and-combinations/2/28) |
+
+## প্রশ্নের উৎস
+অংকগুলো নেওয়া হয়েছে HSC One Shot ক্লাসের দুইটি স্লাইড থেকে: Kazi Rakibul Hasan (Math & Science Nerds) এবং Abhi Datta Tushar (Rhombus Parallel)। দুই ক্লাসে মিলে যাওয়া প্রশ্ন একবারই রাখা হয়েছে। বাড়ির কাজ হিসেবে ছেড়ে দেওয়া অংকের সমাধানও আছে। স্লাইডের কয়েকটি ভুল ঠিক করা হয়েছে, সেখানে ছোট নোট দেওয়া আছে।
 
 # Trigonometric Ratios
 This chapter covers angles in radians, the six ratios and their graphs.
