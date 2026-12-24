@@ -18,6 +18,7 @@ export default function Navbar() {
     { label: "Features", href: "/#features" },
     hasTeachers && { label: "Teachers", href: "/#teachers" }, // an empty section hides, so its link does too
     hasFees && { label: "Fees", href: "/#fees" },
+    { label: "Notes", href: "/notes" },
   ].filter(Boolean);
   const menuButton = useRef(null);
 
