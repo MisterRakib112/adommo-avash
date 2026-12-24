@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PageTransition from "@/components/landing/PageTransition";
 import NoteBody from "@/components/notes/NoteBody";
 import { buttonClass } from "@/components/ui";
-import { BOOKS, chapterHref, findBook } from "@/lib/notes";
+import { BOOKS, bangla, chapterHref, findBook } from "@/lib/notes";
 
 export const generateStaticParams = () =>
   BOOKS.flatMap((b) => b.chapters.map((c) => ({ level: b.level, book: b.slug, chapter: c.slug })));
@@ -39,7 +39,9 @@ export default async function ChapterPage({ params }) {
           Chapter {index + 1} of {book.chapters.length}
         </p>
         <h1 className="mt-2 text-3xl font-extrabold text-balance sm:text-4xl">{chapter.title}</h1>
-        <NoteBody intro={chapter.intro} sections={chapter.sections} />
+        <NoteBody intro={chapter.intro} sections={chapter.sections}>
+          {chapter.parts && <Parts parts={chapter.parts} href={chapterHref(book, chapter)} />}
+        </NoteBody>
       </article>
       {/* prefetch: the neighbouring chapters are loaded in advance, so they open at once */}
       <nav aria-label="Previous and next chapter" className="mt-6 flex justify-between gap-3">
@@ -58,5 +60,27 @@ export default async function ChapterPage({ params }) {
         </Link>
       </nav>
     </PageTransition>
+  );
+}
+
+// Every part of a long chapter, each with its own start button
+function Parts({ parts, href }) {
+  return (
+    <section className="mt-8">
+      <h2 className="mb-4 text-xl font-bold">সব ভাগ</h2>
+      <ol className="divide-y divide-line rounded-2xl border border-line bg-canvas/50">
+        {parts.map(({ title, types }, i) => (
+          <li key={title} className="flex items-center justify-between gap-4 p-4">
+            <div>
+              <h3 className="font-semibold">ভাগ {bangla(i + 1)}: {title}</h3>
+              <p className="text-sm text-muted">টাইপ {bangla(types[0].number)} থেকে {bangla(types.at(-1).number)}</p>
+            </div>
+            <Link href={`${href}/${i + 1}`} aria-label={`শুরু করো, ভাগ ${bangla(i + 1)}: ${title}`} className={buttonClass("primary", "md", "shrink-0")}>
+              শুরু করো
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
