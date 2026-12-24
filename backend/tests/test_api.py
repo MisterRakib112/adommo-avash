@@ -15,7 +15,7 @@ from doubts.models import Doubt
 from exams.models import Exam
 from notifications.models import Notification
 from progress.models import DailyActivity
-from questions.models import Question
+from questions.models import McqOption, Question
 from routine.models import ClassSession
 
 ADMIN = ("01700000001", "admin123")
@@ -28,6 +28,12 @@ class Base(APITestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("seed_demo", verbosity=0)
+        # The question bank of seed_demo has no author and only one subject, so the tests bring their own
+        for phone, subject, chapter, numbers in ((KARIM[0], "Physics", "Force", {"attempts": 40, "correct": 10}),
+                                                 (NUSRAT[0], "Higher Math", "Trigonometry", {})):
+            q = Question.objects.create(version="en", level="ssc", category="advanced", chapter=chapter, text="Which one?",
+                                        subject=Subject.objects.get(name=subject), created_by=User.objects.get(phone=phone), **numbers)
+            McqOption.objects.bulk_create([McqOption(question=q, label=x, text=x, is_correct=x == "b") for x in "abcd"])
 
     def login(self, who):
         res = self.client.post("/api/auth/login/", {"phone": who[0], "password": who[1]}, format="json")
@@ -237,8 +243,7 @@ class QuestionTests(Base):
 
     def test_difficulty_filter(self):
         self.login(ADMIN)
-        for q in self.client.get("/api/questions/?difficulty=hard").json():
-            self.assertEqual(q["difficulty"], "hard")
+        self.assertEqual([q["difficulty"] for q in self.client.get("/api/questions/?difficulty=hard").json()], ["hard"])
         self.assertTrue(self.client.get("/api/questions/?difficulty=unmeasured").json())
 
     def test_students_cannot_see_bank(self):

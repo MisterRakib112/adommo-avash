@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Input, Select, useToast } from "@/components/ui";
 import MathText from "@/components/MathText";
+import LongList from "@/components/questions/LongList";
 import QuestionCard from "@/components/questions/QuestionCard";
 import LoadState from "@/components/LoadState";
 import { api, fieldErrors, withQuery } from "@/lib/api";
@@ -236,7 +237,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
               </p>
             )}
             <div className="space-y-3">
-              {shown.map((q) => {
+              <LongList items={shown}>{(q) => {
                 const position = selected.indexOf(q.id);
                 return (
                   <QuestionCard key={q.id} question={q}>
@@ -250,7 +251,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
                     )}
                   </QuestionCard>
                 );
-              })}
+              }}</LongList>
             </div>
           </LoadState>
         )}

@@ -17,6 +17,7 @@ from academics.models import Batch, Room, Subject
 from accounts.models import StudentProfile, TeacherProfile, User
 from availability.models import AvailabilityRequest, AvailabilityResponse, AvailabilitySlot
 from questions.models import McqOption, Question
+from questions.seed import add_questions
 from routine.models import ClassSession, RoutinePublication
 from routine.views import current_snapshot
 
@@ -83,16 +84,7 @@ class Command(BaseCommand):
         RoutinePublication.objects.create(published_by=admin, sessions=current_snapshot())
 
         # ---- Questions ----
-        author = lambda mock_id: teachers.get(mock_id, admin)
-        for q in load("questions.json"):
-            src = q.get("source", {})
-            question = Question.objects.create(
-                version=q["version"], level=q["level"], type=q["type"], category=q["category"],
-                board=src.get("board", ""), year=src.get("year", ""), institution=src.get("institution", ""),
-                subject=subjects[q["subject"]], chapter=q["chapter"], text=q["text"], explanation=q.get("explanation", ""),
-                attempts=q["stats"]["attempts"], correct=q["stats"]["correct"], created_by=author(q["createdBy"]),
-            )
-            McqOption.objects.bulk_create([McqOption(question=question, label=o["id"], text=o["text"], is_correct=o["isCorrect"]) for o in q["options"]])
+        add_questions(Question, McqOption, subjects)
 
         # ---- Availability ----
         avail = load("availability.json")

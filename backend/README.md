@@ -58,6 +58,12 @@ python manage.py runserver
 | `python manage.py seed_exam_demo --minutes 10` | Made-up exams and marks for the demo students, one running now. After `seed_activity_demo`. Local SQLite only |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 
+## Question bank (`seed/questions.json`)
+
+One question per line; `answer` is the letter of the correct option. `seed_demo` loads the file, and the migration
+`questions/0002` put it on the live site. Math goes between `$` signs. A figure is a file in the frontend's
+`public/question-figures/`, written in a question or an option as `![what it shows](/question-figures/ssc-higher-math/49.png)`.
+
 ## Demo accounts (from `seed_demo`)
 
 | Role | Phone | Password |
