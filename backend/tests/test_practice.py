@@ -80,7 +80,7 @@ class MenuTests(PracticeBase):
         data = self.get("practice/")
         self.assertTrue(data["isOpen"])
         chapters = {s["name"]: {c["name"]: c["questionCount"] for c in s["chapters"]} for s in data["subjects"]}
-        self.assertEqual(chapters["Physics"], {"Force": 1, "Light": 12, "Motion": 2, "Work, Power and Energy": 1})
+        self.assertEqual(chapters["Physics"], {"Force": 1, "Light": 12})
         self.assertEqual(chapters["Biology"], {})
         for chapter in ("Bangla", "HSC", "Creative"):
             self.start(400, subject=self.physics.id, chapter=chapter)

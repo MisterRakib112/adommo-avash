@@ -1,635 +1,352 @@
 [
- {
-  "id": 1,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Dhaka",
-   "year": "2023"
-  },
-  "subject": "Physics",
-  "chapter": "Motion",
-  "createdBy": 2,
-  "text": "A car starts from rest with an acceleration of $2\\,\\text{m/s}^2$. Its velocity after 5 s is:",
-  "explanation": "$v = u + at = 0 + 2 \\times 5 = 10\\,\\text{m/s}$",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "$10\\,\\text{m/s}$",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "$2.5\\,\\text{m/s}$",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "$7\\,\\text{m/s}$",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "$25\\,\\text{m/s}$",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 120,
-   "correct": 98
-  }
- },
- {
-  "id": 2,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Rajshahi",
-   "year": "2022"
-  },
-  "subject": "Physics",
-  "chapter": "Force",
-  "createdBy": 2,
-  "text": "A force of 20 N acts on a body of mass 4 kg. The acceleration of the body is:",
-  "explanation": "$a = F/m = 20/4 = 5\\,\\text{m/s}^2$",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "$5\\,\\text{m/s}^2$",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "$80\\,\\text{m/s}^2$",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "$0.2\\,\\text{m/s}^2$",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "$24\\,\\text{m/s}^2$",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 64,
-   "correct": 35
-  }
- },
- {
-  "id": 3,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Chattogram",
-   "year": "2024"
-  },
-  "subject": "Chemistry",
-  "chapter": "Periodic Table",
-  "createdBy": 5,
-  "text": "Which element has the highest electronegativity?",
-  "explanation": "",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "Fluorine",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "Oxygen",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "Chlorine",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "Nitrogen",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 45,
-   "correct": 14
-  }
- },
- {
-  "id": 4,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Dhaka",
-   "year": "2024"
-  },
-  "subject": "ICT",
-  "chapter": "Number System",
-  "createdBy": 2,
-  "text": "The binary form of the decimal number 10 is:",
-  "explanation": "",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "1010",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "1100",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "1001",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "0110",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 12,
-   "correct": 10
-  }
- },
- {
-  "id": 5,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Sylhet",
-   "year": "2023"
-  },
-  "subject": "Higher Math",
-  "chapter": "Algebraic Expressions",
-  "createdBy": 4,
-  "text": "If $x + \\frac{1}{x} = 3$, then $x^2 + \\frac{1}{x^2} = ?$",
-  "explanation": "$\\left(x + \\frac{1}{x}\\right)^2 - 2 = 9 - 2 = 7$",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "7",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "9",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "11",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "5",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 0,
-   "correct": 0
-  }
- },
- {
-  "id": 6,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "school",
-  "source": {
-   "institution": "City School (demo)",
-   "year": "2025"
-  },
-  "subject": "Physics",
-  "chapter": "Work, Power and Energy",
-  "createdBy": 2,
-  "text": "The SI unit of power is:",
-  "explanation": "",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "Watt",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "Joule",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "Newton",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "Pascal",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 38,
-   "correct": 33
-  }
- },
- {
-  "id": 7,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "school",
-  "source": {
-   "institution": "Model High School (demo)",
-   "year": "2025"
-  },
-  "subject": "ICT",
-  "chapter": "Number System",
-  "createdBy": 2,
-  "text": "$(1F)_{16}$ in decimal is:",
-  "explanation": "$1 \\times 16 + 15 = 31$",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "31",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "15",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "32",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "16",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 0,
-   "correct": 0
-  }
- },
- {
-  "id": 8,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "school",
-  "source": {
-   "institution": "City School (demo)",
-   "year": ""
-  },
-  "subject": "General Math",
-  "chapter": "Ratio and Proportion",
-  "createdBy": 1,
-  "text": "If $a : b = 2 : 3$ and $b : c = 4 : 5$, then $a : c = ?$",
-  "explanation": "$\\frac{a}{c} = \\frac{2}{3} \\times \\frac{4}{5} = \\frac{8}{15}$",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "8 : 15",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "2 : 5",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "6 : 5",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "4 : 3",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 0,
-   "correct": 0
-  }
- },
- {
-  "id": 9,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "advanced",
-  "source": {},
-  "subject": "Physics",
-  "chapter": "Motion",
-  "createdBy": 2,
-  "text": "A body is thrown straight up at $20\\,\\text{m/s}$. Taking $g = 10\\,\\text{m/s}^2$, the maximum height it reaches is:",
-  "explanation": "$h = \\frac{u^2}{2g} = \\frac{400}{20} = 20$ m",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "20 m",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "40 m",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "10 m",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "200 m",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 31,
-   "correct": 9
-  }
- },
- {
-  "id": 10,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "advanced",
-  "source": {},
-  "subject": "ICT",
-  "chapter": "Programming Language",
-  "createdBy": 2,
-  "text": "Which symbol ends a statement in C?",
-  "explanation": "",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": ";",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": ":",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": ".",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": ",",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 0,
-   "correct": 0
-  }
- },
- {
-  "id": 11,
-  "version": "en",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "advanced",
-  "source": {},
-  "subject": "Chemistry",
-  "chapter": "Concept of Mole and Chemical Counting",
-  "createdBy": 5,
-  "text": "How many moles are there in 36 g of water ($\\text{H}_2\\text{O}$)?",
-  "explanation": "Molar mass of water = 18 g/mol, so $36 / 18 = 2$ mol",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "2",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "1",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "18",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "0.5",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 0,
-   "correct": 0
-  }
- },
- {
-  "id": 12,
-  "version": "bn",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Dhaka",
-   "year": "2023"
-  },
-  "subject": "Physics",
-  "chapter": "গতি",
-  "createdBy": 2,
-  "text": "স্থির অবস্থান থেকে একটি গাড়ি $2\\,\\text{m/s}^2$ সুষম ত্বরণে চলতে শুরু করল। ৫ সেকেন্ড পর গাড়িটির বেগ কত?",
-  "explanation": "$v = u + at = 0 + 2 \\times 5 = 10$ মি/সে",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "১০ মি/সে",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "২.৫ মি/সে",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "৭ মি/সে",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "২৫ মি/সে",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 210,
-   "correct": 171
-  }
- },
- {
-  "id": 13,
-  "version": "bn",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "board",
-  "source": {
-   "board": "Rajshahi",
-   "year": "2024"
-  },
-  "subject": "General Math",
-  "chapter": "ত্রিকোণমিতিক অনুপাত",
-  "createdBy": 4,
-  "text": "tanθ = 1 হলে θ এর মান কত?",
-  "explanation": "tan45° = 1",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "45°",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "30°",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "60°",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "90°",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 88,
-   "correct": 52
-  }
- },
- {
-  "id": 14,
-  "version": "bn",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "school",
-  "source": {
-   "institution": "City School (demo)",
-   "year": "2025"
-  },
-  "subject": "ICT",
-  "chapter": "সংখ্যা পদ্ধতি",
-  "createdBy": 2,
-  "text": "দশমিক সংখ্যা ১০ এর বাইনারি রূপ কোনটি?",
-  "explanation": "",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "1010",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "1100",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "1001",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "0110",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 0,
-   "correct": 0
-  }
- },
- {
-  "id": 15,
-  "version": "bn",
-  "level": "ssc",
-  "type": "mcq",
-  "category": "advanced",
-  "source": {},
-  "subject": "Higher Math",
-  "chapter": "ত্রিকোণমিতি",
-  "createdBy": 4,
-  "text": "sinθ = $\\frac{3}{5}$ এবং θ সূক্ষ্মকোণ হলে cosθ এর মান কত?",
-  "explanation": "cos²θ = 1 − sin²θ = 1 − $\\frac{9}{25}$ = $\\frac{16}{25}$, তাই cosθ = $\\frac{4}{5}$",
-  "createdAt": "2026-12-01T10:00:00",
-  "options": [
-   {
-    "id": "a",
-    "text": "$\\frac{4}{5}$",
-    "isCorrect": true
-   },
-   {
-    "id": "b",
-    "text": "$\\frac{3}{4}$",
-    "isCorrect": false
-   },
-   {
-    "id": "c",
-    "text": "$\\frac{5}{4}$",
-    "isCorrect": false
-   },
-   {
-    "id": "d",
-    "text": "$\\frac{5}{3}$",
-    "isCorrect": false
-   }
-  ],
-  "stats": {
-   "attempts": 40,
-   "correct": 13
-  }
- }
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "board", "board": "Cumilla", "year": "2024", "text": "$A$ ও $B$ সেট হলে $A \\setminus B$ এর সেট গঠন পদ্ধতিতে প্রকাশ কোনটি? [কু. বো. ২৪; য. বো. ১৯]", "options": ["$\\{x : x \\in A$ এবং $x \\in B\\}$", "$\\{x : x \\in A$ অথবা $x \\in B\\}$", "$\\{x : x \\in A$ এবং $x \\notin B\\}$", "$\\{x : x \\in A$ অথবা $x \\notin B\\}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "board", "board": "Cumilla", "year": "2025", "text": "$A = \\{x : x$ মৌলিক সংখ্যা$\\}$ এবং $B = \\{x : x$ জোড় সংখ্যা$\\}$ হলে, $A \\cap B =$ কত?", "options": ["$\\varnothing$", "$\\{1\\}$", "$\\{2\\}$", "$\\{1, 2, 3, \\ldots\\ldots\\}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "ঝিনাইদহ ক্যাডেট কলেজ", "text": "একটি সেটের $1023$ টি প্রকৃত উপসেট থাকলে, সেটটির সদস্য সংখ্যা কত?", "options": ["$9$", "$10$", "$1022$", "$1024$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "board", "board": "Sylhet", "year": "2025", "text": "$A = \\{-2, 0, 2, 4\\}$ এবং $B = \\{-2, -1, 0, 1\\}$ দুটি সেট হলে নিচের কোনটি সঠিক?", "options": ["$(A \\cup B) \\subset A$", "$(A \\cap B) \\subset A$", "$A \\subset (A \\cap B)$", "$B \\subset (A \\cap B)$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "চিটাগাং আইডিয়্যাল হাই স্কুল, চট্টগ্রাম", "text": "সার্বিক সেট $U$ এর যেকোন উপসেট $A$ এর জন্য $A \\setminus (A \\setminus A)$ এর মান কোনটি?", "options": ["$A'$", "$A$", "$\\varnothing$", "$\\{0\\}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "ঘাটাইল ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, টাঙ্গাইল", "text": "নিচের কোনটি এক-এক ফাংশন?", "options": ["$F(x) = (x + 4)^2$", "$F(x) = |x - 3|$", "$F(x) = e^x$", "$F(x) = \\dfrac{5}{|x|}, x \\neq 0$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "খুলনা জিলা স্কুল", "text": "$C = \\{4, 5, 6\\}, D = \\{5, 7, 9\\}$ এবং $A = C \\cup D$ হলে, $P(A)$ এর উপাদান সংখ্যা কত?", "options": ["$5$", "$10$", "$16$", "$32$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "text": "![ভেনচিত্র: সার্বিক সেট U, A এর শুধু নিজের অংশ x, A ও B এর সাধারণ অংশ 3, B এর শুধু নিজের অংশ 2x − 6](/question-figures/ssc-higher-math/8.png)\nএবং $n(A) = n(A' \\cap B)$\n$x$ এর মান কত?", "options": ["$12$", "$9$", "$6$", "$3$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "text": "![ভেনচিত্র: সার্বিক সেট U, A এর শুধু নিজের অংশ x, A ও B এর সাধারণ অংশ 3, B এর শুধু নিজের অংশ 2x − 6](/question-figures/ssc-higher-math/8.png)\nএবং $n(A) = n(A' \\cap B)$\n$n(A \\cap B') =$ কত?", "options": ["$18$", "$15$", "$12$", "$9$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "board", "board": "Barishal", "year": "2025", "text": "$F(x) = \\dfrac{1}{2x + 3}$ হলে ফাংশনটির ডোমেন কত?", "options": ["$\\left\\{x \\in \\mathbb{R} : x \\geq \\dfrac{3}{2}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\neq \\dfrac{3}{2}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\neq \\dfrac{-3}{2}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\geq \\dfrac{-3}{2}\\right\\}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "board", "board": "Rajshahi", "year": "2025", "text": "$F(x) = \\sqrt{3x - 2}$ এর ডোমেন কোনটি? [রা. বো. ২৫; দি. বো. ১৯]", "options": ["$\\left\\{x \\in \\mathbb{R} : x > \\dfrac{2}{3}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\geq \\dfrac{2}{3}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\leq \\dfrac{2}{3}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x < \\dfrac{2}{3}\\right\\}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "সিলেট ক্যাডেট কলেজ", "text": "$f(x) = \\dfrac{7x + 1}{\\sqrt{2 - 5x}}$ ফাংশনটির ডোমেন কোনটি?", "options": ["$\\left\\{x \\in \\mathbb{R} : x > \\dfrac{2}{5}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x < \\dfrac{2}{5}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\leq \\dfrac{2}{5}\\right\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\neq \\dfrac{2}{5}\\right\\}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "আদমজী ক্যান্টনমেন্ট পাবলিক স্কুল, ঢাকা", "text": "$F(x) = 5x + 1$ এবং $0 \\leq x \\leq 1$ হলে, $F(x)$ এর রেঞ্জ কত?", "options": ["$0 \\leq y \\leq 1$", "$0 \\leq y \\leq 2$", "$0 \\leq y \\leq 6$", "$1 \\leq y \\leq 6$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "জয়পুরহাট গার্লস ক্যাডেট কলেজ", "text": "নিচের কোনটি $f(x) = -\\sqrt{2 - 5x}$ ফাংশনটির রেঞ্জ?", "options": ["$\\left\\{x \\in \\mathbb{R} : x \\neq \\dfrac{2}{5}\\right\\}$", "$\\{x \\in \\mathbb{R} : x \\leq 0\\}$", "$\\left\\{x \\in \\mathbb{R} : x \\leq \\dfrac{2}{5}\\right\\}$", "$\\{x \\in \\mathbb{R} : x \\geq 0\\}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "advanced", "text": "$H(x) = \\dfrac{4x + 3}{7x}$ ফাংশনটির রেঞ্জ কত?", "options": ["$\\mathbb{R} - \\left\\{\\dfrac{-4}{7}\\right\\}$", "$\\mathbb{R} - \\left\\{\\dfrac{7}{4}\\right\\}$", "$\\mathbb{R}$", "$\\mathbb{R} - \\left\\{\\dfrac{4}{7}\\right\\}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "মাইলস্টোন কলেজ, ঢাকা", "text": "$f(x) = \\dfrac{x - 3}{2x - 3}$ এর বিপরীত ফাংশন কোনটি?", "options": ["$\\dfrac{3x - 1}{2x - 1}$", "$\\dfrac{3x - 1}{x - 2}$", "$\\dfrac{3(x - 1)}{x - 2}$", "$\\dfrac{3(x - 1)}{2x - 1}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা", "text": "$f(x) = \\dfrac{x}{x - 2}, x \\neq 2$ হলে $f^{-1}(2) =\\,?$", "options": ["$2$", "$0$", "$4$", "$3$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "board", "board": "Barishal", "year": "2024", "text": "নিচের কোনটি ফাংশন?", "options": ["![লেখচিত্র: মূলবিন্দুতে শীর্ষ, উপরের দিকে খোলা পরাবৃত্ত](/question-figures/ssc-higher-math/18a.png)", "![লেখচিত্র: মূলবিন্দুতে শীর্ষ, ডান দিকে খোলা পরাবৃত্ত](/question-figures/ssc-higher-math/18b.png)", "![লেখচিত্র: মূলবিন্দুতে শীর্ষ, বাম দিকে খোলা পরাবৃত্ত](/question-figures/ssc-higher-math/18c.png)", "![লেখচিত্র: মূলবিন্দুকেন্দ্রিক বৃত্ত](/question-figures/ssc-higher-math/18d.png)"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "text": "$S = \\{(x, y) : x^2 + y^2 - 6x = 4^2$ এবং $y \\geq 0\\}$ হলে অন্বয়টির লেখচিত্র একটি অর্ধবৃত্ত, যা—\ni. একটি ফাংশন\nii. যার কেন্দ্র $(3, 0)$\niii. যার ব্যাসার্ধ $5$ একক\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "text": "$f(x) = \\dfrac{1}{\\sqrt{1 - x}}$ ফাংশনটির ক্ষেত্রে—\ni. ডোমেন $= \\{x \\in \\mathbb{R} : x < 1\\}$\nii. রেঞ্জ $= \\mathbb{R} - \\{0\\}$\niii. এটি এক-এক ফাংশন\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়", "text": "একটি ফাংশন, $f(x) = \\dfrac{1}{\\sqrt{25 - 16x^2}}$\nফাংশনটির রেঞ্জ নিচের কোনটি?", "options": ["$(0, \\infty)$", "$\\left[\\dfrac{4}{5}, \\infty\\right)$", "$\\left[\\dfrac{5}{4}, \\infty\\right)$", "$\\left[\\dfrac{1}{5}, \\infty\\right)$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সেট ও ফাংশন", "category": "school", "institution": "বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়", "text": "একটি ফাংশন, $f(x) = \\dfrac{1}{\\sqrt{25 - 16x^2}}$\nনিচের কোন শর্তের জন্য ফাংশনটি এক-এক হবে?", "options": ["$f : [0, 1.25] \\to [0, 1.25]$", "$f : [0, 1.25) \\to [0.2, \\infty)$", "$f : (0, 0.2] \\to (0, 0.2]$", "$f : (0, 1.25) \\to (1.25, \\infty)$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Rajshahi", "year": "2026", "text": "নিচের কোনটি বহুপদী রাশি?", "options": ["$8 - 3x^4$", "$\\dfrac{6}{x} + 5x$", "$x + \\dfrac{2}{x^2}$", "$\\sqrt{x^2 + 1}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Sylhet", "year": "2025", "text": "$F(x) = 7x^2 - 2x + 3x^3 + 2$ এবং $G(x) = 7x^2 - 2x + 3$; $\\dfrac{F(x)}{G(x)}$ এর মাত্রা কত?", "options": ["$0$", "$1$", "$2$", "$3$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Dhaka", "year": "2026", "text": "$(3 + 4x)(5x^2 - 2)$ বহুপদীর মাত্রা ও ধ্রুবপদের সমষ্টি কত?", "options": ["$9$", "$8$", "$-4$", "$-3$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Dinajpur", "year": "2025", "text": "যদি $P(x) = x^3 - x^2 - 10x - 8$ হয়, নিচের কোনটি $P(x)$ এর একটি উৎপাদক?", "options": ["$x + 4$", "$x + 2$", "$x - 1$", "$x - 2$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "ফরিদপুর জিলা স্কুল", "text": "$4x^3 + 3x^2 + 5x + k$ বহুপদীর একটি উৎপাদক $(x + 1)$ হলে $k$ এর মান কত?", "options": ["$6$", "$-6$", "$-12$", "$12$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস্, নরসিংদী", "text": "$f(x) = 2x^4 + 5x - 6x^3 - 2$ কে $(2x + 1)$ দ্বারা ভাগ করলে ভাগশেষ কত?", "options": ["$-\\dfrac{29}{8}$", "$-\\dfrac{21}{8}$", "$\\dfrac{29}{8}$", "$\\dfrac{8}{29}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Chattogram", "year": "2025", "text": "$5x^2 - 4x - 6$ কে $(2x + 1)$ দ্বারা ভাগ করলে ভাগশেষ কত?", "options": ["$\\dfrac{-27}{4}$", "$\\dfrac{7}{4}$", "$\\dfrac{-21}{4}$", "$\\dfrac{-11}{4}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "text": "যদি $P(x) = 3x^3 + 8x^2 + tx + 2$ কে $(3x - 1)$ দ্বারা ভাগ করলে ভাগশেষ $6$ হয়, তবে $t$ এর মান কত?", "options": ["$-12$", "$-9$", "$9$", "$12$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর", "text": "$P(x, y, z) = x^3 + y^3 + z^3 + 3xyz$ হলে $P(1, -1, 2)$ এর মান কত?", "options": ["$12$", "$6$", "$4$", "$2$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়", "text": "নিচের কোনটি সমমাত্রিক বহুপদী?", "options": ["$x^2 + 5x + 2$", "$x^3 + 3x^2 + 3x + 3$", "$x^2 - 2a^2x + y^2$", "$x^3 + 3x^2y + 3xy^2 + y^3$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Barishal", "year": "2022", "text": "নিচের কোনটি চক্র-ক্রমিক রাশি? [ব. বো. ২২; য. বো. ২৩]", "options": ["$x^3 + y^3 + z^4 + 3xyz$", "$x^2 + y^2 + z^2 - 2xyz$", "$3x^2y + 2y^2z + z^2x$", "$x^2 - y^2 + z^2$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Mymensingh", "year": "2026", "text": "নিচের কোনটি প্রতিসম রাশি?", "options": ["$\\dfrac{p}{q} + \\dfrac{q}{r} + \\dfrac{r}{p}$", "$\\dfrac{1}{p} + \\dfrac{1}{q} + \\dfrac{1}{r}$", "$-p^2 + q^2 - r^2$", "$3p^2 + 4pq - r^2$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "নৌবাহিনী কলেজ, ঢাকা", "text": "নিচের কোনটি প্রতিসম রাশি?", "options": ["$x^2y^2 + 2y^2z^2 - 3z^2x^2$", "$x^2y - yz^2 + zx^2$", "$xy - yz + zx$", "$3(xy + yz + zx)$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "advanced", "text": "$a - b = b - c$ হলে, $\\dfrac{a^3 + c^3 - 8b^3}{3abc} =$ কত?", "options": ["$-2$", "$2$", "$-8$", "$1$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "advanced", "text": "$px^3 - x^2 - p + 1$ এর উৎপাদক নিচের কোনটি?", "options": ["$x - 2$", "$x - 1$", "$x + 1$", "$x + 2$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "text": "নিচের কোনটি প্রকৃত ভগ্নাংশ?", "options": ["$\\dfrac{y(y^2 + 7)}{y^3 + 3y^2 + 5}$", "$\\dfrac{4}{y^3 + 6}$", "$\\dfrac{y^2 + 2}{y + 7}$", "$\\dfrac{y^4}{y^3 - 8}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Dhaka", "year": "2023", "text": "$\\dfrac{4x - 3}{(x - 2)(x + 3)} \\equiv \\dfrac{A}{x - 2} + \\dfrac{B}{x + 3}$ হলে, $(A, B) =$ কত? [ঢা. বো. ২৩; সি. বো. ২৩]", "options": ["$(1, 3)$", "$(3, 1)$", "$(1, -3)$", "$(-1, 3)$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "উইল্‌স লিট্‌ল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "text": "$\\dfrac{x + 5}{(x - 1)(x - 2)(x - 3)} = \\dfrac{3}{x - 1} - \\dfrac{7}{x - 2} + \\dfrac{A}{x - 3}$ হলে, $A$ এর মান কত?", "options": ["$3$", "$4$", "$5$", "$6$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "text": "$\\dfrac{x^2}{x^2 - a^2}$ এর আংশিক ভগ্নাংশে প্রকাশিত রূপ কোনটি?", "options": ["$1 + \\dfrac{a}{2(x + a)} + \\dfrac{a}{2(x - a)}$", "$1 - \\dfrac{a}{2(x + a)} - \\dfrac{a}{2(x - a)}$", "$1 - \\dfrac{a}{2(x + a)} + \\dfrac{a}{2(x - a)}$", "$1 + \\dfrac{a}{2(x + a)} - \\dfrac{a}{2(x - a)}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$\\dfrac{x^3}{x^2 - 9}$ এর আংশিক ভগ্নাংশ কোনটি?", "options": ["$x + \\dfrac{9}{2}\\left(\\dfrac{1}{x - 3} + \\dfrac{1}{x + 3}\\right)$", "$1 + \\dfrac{9}{2}\\left(\\dfrac{1}{x - 3} + \\dfrac{1}{x + 3}\\right)$", "$1 + \\dfrac{9}{2}\\left(\\dfrac{1}{x - 3} - \\dfrac{1}{x + 3}\\right)$", "$x + \\dfrac{9}{2}\\left(\\dfrac{1}{x - 3} - \\dfrac{1}{x + 3}\\right)$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Cumilla", "year": "2026", "text": "$\\dfrac{2x^4 + 3x + 1}{3x^2 + 1}$ রাশিটির—\ni. মুখ্য সহগ $\\dfrac{2}{3}$\nii. ভাগশেষের মাত্রা $2$\niii. ভাগফলের মাত্রা $2$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$P(x, y, z) = x^3 + y^3 + z^3 - 3xyz$ হলে—\ni. $P(x, y, z)$ চক্রক্রমিক রাশি\nii. $P(x, y, z)$ প্রতিসম রাশি\niii. $P(1, -2, 1) = 0$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Sylhet", "year": "2026", "text": "$P(x) = x^3 + 3x - ax$\n$P(x)$ এর একটি উৎপাদক $(x - 2)$ হলে $a$ এর মান কত?", "options": ["$-2$", "$-1$", "$1$", "$7$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Sylhet", "year": "2026", "text": "$P(x) = x^3 + 3x - ax$\n$P(x)$ কে $(x + 1)$ এবং $(x - 1)$ দ্বারা ভাগ করলে যদি একই ভাগশেষ থাকে তবে $a$ এর মান কত?", "options": ["$8$", "$4$", "$3$", "$0$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Barishal", "year": "2022", "text": "$P(x) = 2x^3 - 3x^2 - 11x + 6$.\n$P(x)$ কে $(x - 2)$ দ্বারা ভাগ করলে ভাগশেষ কত? [ব. বো. ২২; য. বো. ২৩]", "options": ["$-12$", "$-6$", "$6$", "$12$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "বীজগাণিতিক রাশি", "category": "board", "board": "Barishal", "year": "2022", "text": "$P(x) = 2x^3 - 3x^2 - 11x + 6$.\n$P(x)$ এর একটি উৎপাদক নিচের কোনটি? [ব. বো. ২২; য. বো. ২৩]", "options": ["$2x + 1$", "$2x - 1$", "$x + 1$", "$x - 1$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Barishal", "year": "2025", "text": "চিত্রে $BD$ বাহুতে $AC$ এর লম্ব অভিক্ষেপ কত?\n![সমকোণী ত্রিভুজ ABD, D সমকোণ, BD এর উপর C বিন্দু, কোণ ACD = 60°, AD = 5 সে.মি.](/question-figures/ssc-higher-math/49.png)", "options": ["$\\sqrt{3}$ সে.মি.", "$\\dfrac{5\\sqrt{3}}{3}$ সে.মি.", "$5$ সে.মি.", "$12$ সে.মি."], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "school", "institution": "ফরিদপুর জিলা স্কুল", "text": "![ত্রিভুজ PQR, কোণ PQR = 120°](/question-figures/ssc-higher-math/50.png)\n$\\triangle PQR$-এ $PQ = QR = 4$ সে.মি. হলে $RQ$ এর উপর $PQ$ এর লম্ব অভিক্ষেপের দৈর্ঘ্য কত?", "options": ["$2$ সে.মি.", "$2\\sqrt{3}$ সে.মি.", "$4$ সে.মি.", "$8$ সে.মি."], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "school", "institution": "বিদ্যাময়ী সরকারি বালিকা উচ্চ বিদ্যালয়, ময়মনসিংহ", "text": "![সমকোণী ত্রিভুজ ABC, C সমকোণ, BC এর উপর O বিন্দু, AO যুক্ত](/question-figures/ssc-higher-math/51.png)\n$\\triangle ABC$ এ $AO = 10$ একক, $BO = 7$ একক, $CO = 5$ একক হলে $AB$ এর দৈর্ঘ্য কত একক (প্রায়)?", "options": ["$8.88$", "$14.8$", "$79$", "$219$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "school", "institution": "ফেনী গার্লস ক্যাডেট কলেজ", "text": "কোনো ত্রিভুজের তিনটি মধ্যমার বর্গের সমষ্টি $39.87$ হলে, ত্রিভুজটির তিন বাহুর বর্গের সমষ্টি কত?", "options": ["$20.15$", "$46.13$", "$53.16$", "$57.64$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Sylhet", "year": "2024", "text": "$3$ সে.মি., $4$ সে.মি. ও $5$ সে.মি. বাহুবিশিষ্ট একটি ত্রিভুজের মধ্যমাগুলোর উপর অঙ্কিত বর্গক্ষেত্রসমূহের ক্ষেত্রফলের সমষ্টি কত? [সি. বো. ২৪; দি. বো. ২৩; চ. বো. ২২]", "options": ["$37.5$ বর্গ সে.মি.", "$50$ বর্গ সে.মি.", "$75$ বর্গ সে.মি.", "$112.5$ বর্গ সে.মি."], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Dhaka", "year": "2023", "text": "সমকোণী ত্রিভুজের মধ্যমাত্রয় $6, 7, 8$ একক হলে অতিভুজের দৈর্ঘ্য কত একক? [ঢা. বো. ২৩; সি. বো. ২৩]", "options": ["$99.33$", "$9.97$", "$3.157$", "$12.207$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Sylhet", "year": "2020", "text": "একটি সমবাহু ত্রিভুজের প্রতিটি বাহুর দৈর্ঘ্য $a$ সে.মি. এবং প্রতিটি মধ্যমার দৈর্ঘ্য $2$ সে.মি. হলে, $a$ এর মান নিচের কোনটি?", "options": ["$1.37$ সে.মি. (প্রায়)", "$2.31$ সে.মি. (প্রায়)", "$4.30$ সে.মি. (প্রায়)", "$5.30$ সে.মি. (প্রায়)"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2025", "text": "$ABC$ ত্রিভুজে $\\angle B$ সূক্ষ্মকোণ হলে নিচের কোনটি সঠিক? [চ. বো. ২৫; কু. বো. ২৩; দি. বো. ১৭]", "options": ["$AC^2 < AB^2 + BC^2$", "$BC^2 < AB^2 + AC^2$", "$AB^2 > AC^2 + BC^2$", "$AB^2 < AC^2 + BC^2$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Dinajpur", "year": "2024", "text": "সমদ্বিবাহু ত্রিভুজের সমান সমান বাহুর দৈর্ঘ্য $6$ সে.মি. এবং এদের অন্তর্ভুক্ত কোণটি $90^\\circ$ হলে—\ni. এর অতিভুজের দৈর্ঘ্য $= 6\\sqrt{2}$ সে.মি.\nii. সূক্ষ্মকোণদ্বয়ের প্রত্যেকের মান $= 45^\\circ$\niii. সমকৌণিক শীর্ষবিন্দু থেকে অতিভুজের উপর অঙ্কিত লম্বের দৈর্ঘ্য $= 3\\sqrt{2}$ সে.মি.\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "school", "institution": "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস্, নরসিংদী", "text": "![ত্রিভুজ ABC, C থেকে AB এর উপর লম্ব CD](/question-figures/ssc-higher-math/58.png)\nচিত্রে, $AC = BC = 4$ একক এবং $\\angle ACB = 120^\\circ$, $AB \\perp CD$ হলে—\ni. $AB$ এর দৈর্ঘ্য $= 4\\sqrt{3}$ একক\nii. $AD$ এর দৈর্ঘ্য $= \\sqrt{3}$ একক\niii. $\\angle ABC = \\angle BAC$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2020", "text": "![ত্রিভুজ ABC, মধ্যমা AD, BE, CF এর দৈর্ঘ্য d, e, f এবং বাহু BC, AC, AB এর দৈর্ঘ্য a, b, c](/question-figures/ssc-higher-math/59.png)\n$\\triangle ABC$ এ $AD, BE, CF$ মধ্যমা, $\\angle ABC$ সমকোণ এবং $AC$ অতিভুজের ক্ষেত্রে—\ni. $d^2 = \\dfrac{2(a^2 + b^2) - c^2}{4}$\nii. $3(a^2 + b^2 + c^2) = 4(d^2 + e^2 + f^2)$\niii. $a^2 = b^2 - c^2$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2020", "text": "![ত্রিভুজ ABC, মধ্যমা AD, BE, CF এর দৈর্ঘ্য d, e, f এবং বাহু BC, AC, AB এর দৈর্ঘ্য a, b, c](/question-figures/ssc-higher-math/59.png)\n$a = 20$ একক, $b = 25$ একক এবং $c = 15$ একক হলে $d^2$ এর মান কত বর্গএকক?", "options": ["$25$", "$255$", "$325$", "$650$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2024", "text": "চিত্রে $BC$ ও $AB$ এর মধ্যবিন্দু যথাক্রমে $P$ ও $M$. $BP = BM = 8$ সে.মি.\n![সমকোণী ত্রিভুজ ABC, B সমকোণ, AP ও CM যুক্ত](/question-figures/ssc-higher-math/61.png)\n$BC$ এর উপর $AP$ ও $AC$ এর লম্ব অভিক্ষেপের দৈর্ঘ্যের সমষ্টি কত সে.মি.?", "options": ["$8$", "$16$", "$24$", "$32$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2024", "text": "চিত্রে $BC$ ও $AB$ এর মধ্যবিন্দু যথাক্রমে $P$ ও $M$. $BP = BM = 8$ সে.মি.\n![সমকোণী ত্রিভুজ ABC, B সমকোণ, AP ও CM যুক্ত](/question-figures/ssc-higher-math/61.png)\n$AP + CM =$ কত সে.মি.?", "options": ["$8\\sqrt{5}$", "$16\\sqrt{5}$", "$24\\sqrt{5}$", "$32\\sqrt{5}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Barishal", "year": "2024", "text": "![ত্রিভুজ PQR, P থেকে QR এর উপর লম্ব PA](/question-figures/ssc-higher-math/63.png)\nচিত্রে, $PA \\perp QR$, $AQ = 7 \\text{ cm}$ এবং $QR = 16 \\text{ cm}$ হলে $\\triangle PAQ$ ও $\\triangle PAR$ এর ক্ষেত্রফলের অনুপাত কত?", "options": ["$7 : 16$", "$7 : 9$", "$9 : 7$", "$16 : 7$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Dhaka", "year": "2023", "text": "নববিন্দু বৃত্তের ব্যাসার্ধ $10$ একক হলে ঐ ত্রিভুজের পরিবৃত্তের ক্ষেত্রফল কত বর্গ একক? [ঢা. বো. ২৩; সি. বো. ২৩]", "options": ["$25\\pi$", "$100\\pi$", "$200\\pi$", "$400\\pi$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "school", "institution": "শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট", "text": "চিত্রে পরিকেন্দ্র $S$ এবং $SP = 3$ সে.মি. হলে $\\dfrac{1}{3}OA^2$ এর মান কত?\n![বৃত্তে অন্তর্লিখিত ত্রিভুজ ABC, পরিকেন্দ্র S, লম্বকেন্দ্র O, SP ও AD, BC এর উপর লম্ব](/question-figures/ssc-higher-math/65.png)", "options": ["$36$ বর্গ সে.মি.", "$18$ বর্গ সে.মি.", "$12$ বর্গ সে.মি.", "$8$ বর্গ সে.মি."], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Dinajpur", "year": "2023", "text": "![ত্রিভুজ ABC, মধ্যমা AD, BE ও CF এর ছেদবিন্দু G](/question-figures/ssc-higher-math/66.png)\nচিত্রে, $\\triangle ABC$ এর মধ্যমাত্রয় $AD, BE$ ও $CF$ পরস্পর $G$ বিন্দুতে ছেদ করেছে এবং $DG = 6$ সে.মি. হলে, $AG$ এর মান কত?", "options": ["$12$ সে.মি.", "$4$ সে.মি.", "$3$ সে.মি.", "$2$ সে.মি."], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "school", "institution": "জয়পুরহাট গার্লস ক্যাডেট কলেজ", "text": "যেকোনো ত্রিভুজের পরিকেন্দ্র, ভরকেন্দ্র এবং লম্বকেন্দ্র যথাক্রমে $S, G$ এবং $O$ হলে, নিচের কোনটি সঠিক?", "options": ["$SG$ এবং $GO$ এর ঢাল সমান", "$\\triangle SGO$ একটি সমকোণী ত্রিভুজ", "$G$, $SO$ সরলরেখার সমদ্বিখণ্ডক", "$S, G$ এবং $O$ ত্রিভুজের নববিন্দু বৃত্তের ওপর অবস্থিত তিনটি বিন্দু"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "advanced", "text": "$\\triangle MNO$ এর $MN = MO = NO$, $MD \\perp NO$ এবং $MD = 6 \\text{ cm}$ হলে $\\triangle MNO$ এর পরিবৃত্তের ব্যাসার্ধ কত সে.মি.?", "options": ["$2$", "$2\\sqrt{3}$", "$4$", "$4\\sqrt{3}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Rajshahi", "year": "2024", "text": "$\\triangle PQR$ এ $PQ = 11$ সে.মি., $QR = 13$ সে.মি. এবং $PR = 16$ সে.মি.। ত্রিভুজটির অন্তর্বৃত্তের ব্যাসার্ধ কত?", "options": ["$2.51$ সে.মি.", "$2.94$ সে.মি.", "$3.24$ সে.মি.", "$3.55$ সে.মি."], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Jashore", "year": "2023", "text": "![ত্রিভুজ ABC, AD, BE ও CF এর ছেদবিন্দু O](/question-figures/ssc-higher-math/70.png)\nচিত্রে $AD, BE$ ও $CF$ তিনটি মধ্যমা\n$DO : OA =$ কত?", "options": ["$1 : 2$", "$1 : 3$", "$2 : 1$", "$3 : 1$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতি", "category": "board", "board": "Jashore", "year": "2023", "text": "![ত্রিভুজ ABC, AD, BE ও CF এর ছেদবিন্দু O](/question-figures/ssc-higher-math/70.png)\nচিত্রে $AD, BE$ ও $CF$ তিনটি মধ্যমা\n$(AD^2 + BE^2 + CF^2) = 72$ বর্গ সে.মি. হলে, $(AB^2 + BC^2 + CA^2)$ এর মান কত?", "options": ["$18$ বর্গ সে.মি.", "$54$ বর্গ সে.মি.", "$72$ বর্গ সে.মি.", "$96$ বর্গ সে.মি."], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "board", "board": "Jashore", "year": "2025", "text": "সমবাহু ত্রিভুজের শিরঃকোণের সম্পূরক কোণের দুই-তৃতীয়াংশের মান কত ডিগ্রি?", "options": ["$120^\\circ$", "$100^\\circ$", "$80^\\circ$", "$60^\\circ$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "board", "board": "Dhaka", "year": "2025", "text": "$\\angle x = 80^\\circ$ হলে, $\\angle x$ এর সম্পূরক কোণের এক পঞ্চমাংশ কত?", "options": ["$100^\\circ$", "$50^\\circ$", "$22^\\circ$", "$20^\\circ$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "school", "institution": "বাংলাদেশ বিমান বাহিনী শাহীন কলেজ শমশেরনগর, মৌলভীবাজার", "text": "স্থূলকোণী ত্রিভুজের পরিবৃত্ত অঙ্কন করা হলে, বৃত্তের কেন্দ্র ত্রিভুজের কোথায় অবস্থান করবে?", "options": ["অতিভুজের উপর", "ভূমিতে", "অভ্যন্তরে", "বহির্ভাগে"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "school", "institution": "বান্দরবান সরকারি উচ্চ বিদ্যালয়", "text": "ত্রিভুজের তিনটি বাহুর দৈর্ঘ্য (এককে) দেওয়া থাকলে কোন ক্ষেত্রে স্থূলকোণী ত্রিভুজ আঁকা সম্ভব?", "options": ["$3, 3, 4$", "$3, 4, 4$", "$3, 4, 5$", "$3, 4, 6$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "school", "institution": "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "text": "$x$, $7$ ও $11$ সে.মি. ব্যাসার্ধবিশিষ্ট তিনটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে কেন্দ্রত্রয় দ্বারা উৎপন্ন ত্রিভুজের পরিসীমা $52$ সে.মি. হয়। $x$ এর মান কত?", "options": ["$5$ সে.মি.", "$8$ সে.মি.", "$16$ সে.মি.", "$34$ সে.মি."], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "board", "board": "Jashore", "year": "2024", "text": "বৃত্তের বহিঃস্থ কোনো বিন্দু থেকে ঐ বৃত্তে সর্বোচ্চ কতটি স্পর্শক আঁকা যায়?", "options": ["$1$", "$2$", "$4$", "অসংখ্য"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "school", "institution": "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "text": "$A$ কেন্দ্রবিশিষ্ট বৃত্তের ব্যাসার্ধ $2$ সে.মি. এবং $B$ কেন্দ্রবিশিষ্ট বৃত্তের ব্যাসার্ধ $3$ সে.মি.। এরা পরস্পর বহিঃস্পর্শ করলে $A$ বিন্দু হতে $B$ কেন্দ্রবিশিষ্ট বৃত্তের উপর অঙ্কিত স্পর্শকের দৈর্ঘ্য কত সে.মি.?", "options": ["$2$", "$3$", "$4$", "$5$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "school", "institution": "রাণী বিলাসমণি সরকারি বালক উচ্চ বিদ্যালয়, গাজীপুর", "text": "$2$ সে.মি. ব্যাসার্ধবিশিষ্ট বৃত্তের কেন্দ্র থেকে $5$ সে.মি. দূরে কোন নির্দিষ্ট বিন্দু হতে বৃত্তের উপর অঙ্কিত স্পর্শকের দৈর্ঘ্য কত সে.মি.?", "options": ["$3$", "$4.6$", "$21$", "$29$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "school", "institution": "জামালপুর জিলা স্কুল", "text": "$OP = PQ = 10 \\text{ cm}$ এবং $PO_1R$ সমকোণী সমদ্বিবাহু ত্রিভুজ হলে—\n![O ও O₁ কেন্দ্রবিশিষ্ট দুইটি বৃত্ত P বিন্দুতে বহিঃস্পর্শ করে, O₁R, PQ জ্যা এর উপর লম্ব](/question-figures/ssc-higher-math/80.png)\ni. $PR = 5 \\text{ cm}$\nii. $PO_1 = 5\\sqrt{2} \\text{ cm}$\niii. $OPO_1 = 12.071 \\text{ cm}$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "advanced", "text": "![সমকোণী ত্রিভুজ ABC, B সমকোণ](/question-figures/ssc-higher-math/81.png)\nত্রিভুজটির পরিসীমা $12 \\text{ cm}$ হলে ত্রিভুজটি অঙ্কন করার জন্য প্রয়োজন\ni. শিরঃকোণ ও ভূমি\nii. ভূমি সংলগ্ন দুইটি কোণ\niii. $\\angle B = 90^\\circ$ হলে $BC$ বাহুর উপর $AC$ বাহুর লম্ব অভিক্ষেপ $BC$.\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "জ্যামিতিক অঙ্কন", "category": "advanced", "text": "ত্রিভুজের ভূমি $a$, শিরঃকোণ $x$ এবং অপর বাহুদ্বয়ের সমষ্টি $s$ দেওয়া আছে। ত্রিভুজটি আঁকতে হলে—\ni. $s > a$ হতে হবে\nii. $s < a$ হতে হবে\niii. $\\angle x$ কে সমদ্বিখণ্ডিত করতে হবে\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Chattogram", "year": "2019", "text": "$6x - x^2 - 8 = 0$ এর নিশ্চায়ক কোনটি? [চ. বো. ১৯; য. বো. ১৭]", "options": ["$2$", "$4$", "$68$", "$193$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Jashore", "year": "2025", "text": "$3 - 4y = y^2$ সমীকরণের নিশ্চায়কের বর্গমূল নিচের কোনটি?", "options": ["$2\\sqrt{2}$", "$2\\sqrt{3}$", "$2\\sqrt{5}$", "$2\\sqrt{7}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "বান্দরবান সরকারি উচ্চ বিদ্যালয়", "text": "$\\sqrt{4x^2 + 18x - 90} = 2x$ সমীকরণের মূল কয়টি?", "options": ["$1$টি", "$2$টি", "$3$টি", "$7$টি"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "উইল্‌স লিট্‌ল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "text": "$3x^2 + kx + 1 = 0$ সমীকরণের একটি মূল $1$ হলে, $k$ এর মান কত?", "options": ["$-4$", "$-2$", "$4$", "$8$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "বিএএফ শাহীন কলেজ ঢাকা", "text": "$-5x - 3 + 2x^2 = 0$ সমীকরণটির মূলদ্বয় কোনটি?", "options": ["$3, \\dfrac{1}{2}$", "$3, -\\dfrac{1}{2}$", "$-3, \\dfrac{1}{2}$", "$-3, -\\dfrac{1}{2}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Mymensingh", "year": "2024", "text": "$ax^2 - 6x + 9 = 0$ সমীকরণটির মূলদ্বয় সমান হলে $a$ এর মান কত? [ম. বো. ২৪; য. বো. ২৪]", "options": ["$-1$", "$1$", "$2$", "$4$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Dhaka", "year": "2020", "text": "$cx^2 + bx + a = 0$ সমীকরণের সাথে $2x^2 + 3x + 5 = 7x + 1$ সমীকরণ তুলনা করলে ‘$a$’ এর মান কত?", "options": ["$1$", "$2$", "$3$", "$4$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Chattogram", "year": "2025", "text": "$x^2 + 8x + 9 = 0$ একটি দ্বিঘাত সমীকরণ।\nসমীকরণটির নিশ্চায়ক কত?", "options": ["$7$", "$28$", "$\\sqrt{28}$", "$49$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Chattogram", "year": "2025", "text": "$x^2 + 8x + 9 = 0$ একটি দ্বিঘাত সমীকরণ।\nমূলদ্বয়ের প্রকৃতি কেমন হবে?", "options": ["বাস্তব, অসমান ও অমূলদ", "বাস্তব, অসমান ও মূলদ", "বাস্তব ও সমান", "অবাস্তব ও অসমান"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Cumilla", "year": "2025", "text": "$\\sqrt{2x + 9} - \\sqrt{x - 4} = \\sqrt{x + 1}$ এর মূল কোনটি?", "options": ["$-8$", "$-5$", "$5$", "$8$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "text": "$\\sqrt{(x - 1)(x - 2)} + \\sqrt{(x - 3)(x - 4)} = \\sqrt{2}$ সমীকরণের সমাধান নিচের কোনটি?", "options": ["$0, 2$", "$0, 3$", "$2, 3$", "$3, 5$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Sylhet", "year": "2025", "text": "$5^{ax-2} = 5b^{ax-3}$ এর সমাধান কোনটি?", "options": ["$-\\dfrac{a}{3}$", "$-\\dfrac{3}{a}$", "$\\dfrac{a}{3}$", "$\\dfrac{3}{a}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "রাজশাহী ক্যাডেট কলেজ", "text": "$2^{3x-6} = 9 \\cdot 3^{3x-8}$ সমীকরণটির সমাধান কত?", "options": ["$1$", "$2$", "$3$", "$4$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "হাসান আলী সরকারি উচ্চ বিদ্যালয়, চাঁদপুর", "text": "$2 \\cdot 8^x = 2 \\cdot 32^y$ হলে $\\dfrac{x}{y}$ এর মান নিচের কোনটি?", "options": ["$\\dfrac{5}{3}$", "$\\dfrac{3}{2}$", "$\\dfrac{2}{3}$", "$\\dfrac{3}{5}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "advanced", "text": "$3^x \\cdot 2^y = 72,\\ 3^{2x} \\cdot 2^y = 648$ সমীকরণ জোটের মূলদ্বয়—", "options": ["$(2, 3)$", "$(2, 2)$", "$(\\pm 2, \\pm 3)$", "$(3, 2)$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "text": "যদি $x^2 = 8x + 5y,\\ y^2 = 5x + 8y$ হয়, তবে $2x + 2y$ এর মান কত $(x \\neq y)$?", "options": ["$0$", "$1$", "$6$", "$2$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "রংপুর ক্যাডেট কলেজ", "text": "দুটি ধনাত্মক পূর্ণসংখ্যার বর্গের অন্তর $11$ এবং সংখ্যা দুটির গুণফল $30$ হলে, সংখ্যা দুটি কী কী?", "options": ["$1$ এবং $30$", "$2$ এবং $15$", "$5$ এবং $6$", "$5$ এবং $-6$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "পাবনা জিলা স্কুল", "text": "দুইটি ধনাত্মক পূর্ণ সংখ্যার বর্গের সমষ্টি $61$ এবং গুণফল $30$\nসংখ্যা দুইটি কী কী?", "options": ["$1$ এবং $30$", "$3$ এবং $10$", "$5$ এবং $6$", "$2$ এবং $15$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "পাবনা জিলা স্কুল", "text": "দুইটি ধনাত্মক পূর্ণ সংখ্যার বর্গের সমষ্টি $61$ এবং গুণফল $30$\nসংখ্যা দুইটির বর্গের অন্তর কত?", "options": ["$5$", "$6$", "$10$", "$11$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "text": "$y^x = 9,\\ y^2 = 3^x$ সমীকরণ জোটের সমাধান কোনটি?", "options": ["$(-3, -3)$", "$\\left(2, \\dfrac{1}{3}\\right)$", "$\\left(-2, \\dfrac{1}{3}\\right)$", "$(-2, 3)$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Dhaka", "year": "2020", "text": "$a^{x+3} = a^y \\cdot a^{-4}$ এবং $x + y = 1$ একটি সমীকরণ জোট।\n$x$ এর মান কত?", "options": ["$3$", "$4$", "$-3$", "$-5$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "board", "board": "Dhaka", "year": "2020", "text": "$a^{x+3} = a^y \\cdot a^{-4}$ এবং $x + y = 1$ একটি সমীকরণ জোট।\n$y$ এর মান কত?", "options": ["$-2$", "$-3$", "$4$", "$6$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "ময়মনসিংহ জিলা স্কুল", "text": "$x^2 - 4x + 4 = 0$ সমীকরণের লেখচিত্র $x$-অক্ষকে কোন বিন্দুতে স্পর্শ করে?", "options": ["$(0, 0)$", "$(2, 0)$", "$(0, 2)$", "$(2, 2)$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমীকরণ", "category": "school", "institution": "বিন্দুবাসিনী সরকারি বালক উচ্চ বিদ্যালয়, টাঙ্গাইল", "text": "$x^2 - 4x + 4 = 0$ সমীকরণটির লেখচিত্র $x$ অক্ষকে কতবার ছেদ করে?", "options": ["$0$", "$1$", "$2$", "অসংখ্য"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Chattogram", "year": "2017", "text": "$c(x + a) < b$ এবং $c > 0$ হলে, কোনটি সঠিক? [চ. বো. ১৭; সি. বো. ১৭; ব. বো. ১৫]", "options": ["$x < \\dfrac{b}{c} + a$", "$x > \\dfrac{b}{c} + a$", "$x < \\dfrac{b}{c} - a$", "$x > \\dfrac{b}{c} - a$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "সৈয়দপুর সরকারি বিজ্ঞান কলেজ, নীলফামারী", "text": "$-(x + 2) < -5$ হলে, সমাধান হবে—", "options": ["$x > 1$", "$x < 1$", "$x > 3$", "$x < 3$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "text": "$2x - 4x + 6 \\geq 0$ অসমতার সমাধান সেট কোনটি?", "options": ["$S = \\{x \\in \\mathbb{R} : x \\geq 6\\}$", "$S = \\{x \\in \\mathbb{R} : x \\leq 6\\}$", "$S = \\{x \\in \\mathbb{R} : x \\geq 3\\}$", "$S = \\{x \\in \\mathbb{R} : x \\leq 3\\}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Dhaka", "year": "2025", "text": "$3x + 7 \\leq 5x + 3$ অসমতাটির সমাধান সেট কোনটি?", "options": ["$S = \\{x \\in \\mathbb{R} : x \\geq 2\\}$", "$S = \\{x \\in \\mathbb{R} : x > 2\\}$", "$S = \\{x \\in \\mathbb{R} : x \\leq 2\\}$", "$S = \\{x \\in \\mathbb{R} : x \\geq -2\\}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা", "text": "$-2(x - 3) < 4$ হলে, কোনটি সঠিক?", "options": ["$\\{x \\in \\mathbb{R} : x > 1\\}$", "$\\{x \\in \\mathbb{R} : x < 1\\}$", "$\\{x \\in \\mathbb{R} : x \\leq 3\\}$", "$\\{x \\in \\mathbb{R} : x \\geq 3\\}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "text": "$x \\leq \\dfrac{x}{4} + 3$ অসমতাটির সমাধান সেট কোনটি?", "options": ["$S = \\{x \\in \\mathbb{R} : x > 4\\}$", "$S = \\{x \\in \\mathbb{R} : x < 4\\}$", "$S = \\{x \\in \\mathbb{R} : x \\leq 4\\}$", "$S = \\{x \\in \\mathbb{R} : x \\geq 4\\}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "ঘাটাইল ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, টাঙ্গাইল", "text": "$x - 4 \\leq \\dfrac{x}{3}$ এর সমাধান সংখ্যারেখায় কোনটি?", "options": ["![সংখ্যারেখা: 6 এ ভরাট বিন্দু, ডান দিকে মোটা দাগ](/question-figures/ssc-higher-math/113a.png)", "![সংখ্যারেখা: 6 এ ফাঁকা বিন্দু, ডান দিকে মোটা দাগ](/question-figures/ssc-higher-math/113b.png)", "![সংখ্যারেখা: 6 এ ভরাট বিন্দু, বাম দিকে মোটা দাগ](/question-figures/ssc-higher-math/113c.png)", "![সংখ্যারেখা: 6 এ ফাঁকা বিন্দু, বাম দিকে মোটা দাগ](/question-figures/ssc-higher-math/113d.png)"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "আঞ্জুমান আদর্শ সরকারি উচ্চ বিদ্যালয়, নেত্রকোণা", "text": "$\\dfrac{3}{2}x - 1 > 2x + 1$ অসমতাটির সমাধান সেটের সংখ্যারেখা কোনটি?", "options": ["![সংখ্যারেখা: −4 এ ফাঁকা বিন্দু, ডান দিকে মোটা দাগ](/question-figures/ssc-higher-math/114a.png)", "![সংখ্যারেখা: −4 এ ভরাট বিন্দু, ডান দিকে মোটা দাগ](/question-figures/ssc-higher-math/114b.png)", "![সংখ্যারেখা: −4 এ ভরাট বিন্দু, বাম দিকে মোটা দাগ](/question-figures/ssc-higher-math/114c.png)", "![সংখ্যারেখা: −4 এ ফাঁকা বিন্দু, বাম দিকে মোটা দাগ](/question-figures/ssc-higher-math/114d.png)"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "advanced", "text": "$(x + 4)(x - 5) < 0$ এর সমাধান কোনটি?", "options": ["$-4 < x < 5$", "$-4 \\leq x \\leq 5$", "$x < -4$ এবং $x > 5$", "$\\{-4, 5\\}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Sylhet", "year": "2016", "text": "কোনো ধনাত্মক সংখ্যার চারগুণ, সংখ্যাটির সাথে $18$ এর যোগফল অপেক্ষা ছোট না হলে, নিচের কোনটি সঠিক?", "options": ["$x = 6$", "$x > 6$", "$x \\geq 6$", "$x < 6$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Jashore", "year": "2020", "text": "আলিফ $7$ টাকা দরে $y$ টি পেন্সিল এবং $9$ টাকা দরে $(y + 3)$টি খাতা কিনেছে। মোট মূল্য অনূর্ধ্ব $171$ টাকা হলে আলিফ সর্বাধিক কয়টি পেন্সিল কিনেছে?", "options": ["$9$", "$10.50$", "$10.80$", "$12.40$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "text": "এক টুকরা কাগজের ক্ষেত্রফল $40$ বর্গ সে.মি. তা থেকে $x$ সে.মি. দীর্ঘ ও $5$ সে.মি. প্রস্থ বিশিষ্ট আয়তকার কাগজ কেটে নেওয়া হলো। $x$ এর সম্ভাব্য মান কোনটি?", "options": ["$x < 5$", "$x < 8$", "$0 < x < 8$", "$5 < x < 8$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Sylhet", "year": "2024", "text": "একটি গাড়ি $2$ ঘণ্টায় যায় $x$ কি.মি. এবং $3$ ঘণ্টায় যায় $(x + 60)$ কি.মি.। গাড়িটির গড় গতিবেগ অনূর্ধ্ব $50$ কি.মি.।\nসমস্যাটির অসমতা রূপ নিচের কোনটি?", "options": ["$\\dfrac{x + x + 60}{2} \\leq 50$", "$\\dfrac{2x + 3x + 60}{5} \\leq 50$", "$\\dfrac{x + x + 60}{5} \\geq 50$", "$\\dfrac{x + x + 60}{5} \\leq 50$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Sylhet", "year": "2024", "text": "একটি গাড়ি $2$ ঘণ্টায় যায় $x$ কি.মি. এবং $3$ ঘণ্টায় যায় $(x + 60)$ কি.মি.। গাড়িটির গড় গতিবেগ অনূর্ধ্ব $50$ কি.মি.।\nসমস্যাটিতে $x$ এর সম্ভাব্য মান নিচের কোনটি?", "options": ["$0 < x \\leq 95$", "$0 < x < 95$", "$0 < x \\leq 155$", "$0 < x < 155$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "school", "institution": "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "text": "$2x + 3y - 7 \\leq 0$ অসমতার সমাধানের লেখচিত্র—\ni. যে দিকে মূলবিন্দু, রেখার সে পাশের সকল বিন্দু\nii. $(3, 1)$ যে দিকে আছে রেখার সে পাশের সকল বিন্দু\niii. সরলরেখাটি $(-1, 3)$ বিন্দুগামী\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Chattogram", "year": "2019", "text": "$2x + y - 6 < 0$ ও $x - 2y + 6 > 0$ দুইটি অসমতা।\n$y = \\dfrac{3}{4}$ হলে, ২য় অসমতার সমাধান সেট কোনটি?", "options": ["$\\Big\\{x : x \\in \\mathbb{R}$ এবং $x > \\dfrac{15}{2}\\Big\\}$", "$\\Big\\{x : x \\in \\mathbb{R}$ এবং $x > \\dfrac{-15}{2}\\Big\\}$", "$\\Big\\{x : x \\in \\mathbb{R}$ এবং $x > \\dfrac{9}{2}\\Big\\}$", "$\\Big\\{x : x \\in \\mathbb{R}$ এবং $x > -\\dfrac{9}{2}\\Big\\}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসমতা", "category": "board", "board": "Chattogram", "year": "2019", "text": "$2x + y - 6 < 0$ ও $x - 2y + 6 > 0$ দুইটি অসমতা।\nনিচের কোনটি অসমতাদ্বয়ের ছায়াচিত্র?", "options": ["![লেখচিত্র: দুই রেখার ছেদবিন্দুর নিচের অংশ ছায়াযুক্ত, মূলবিন্দু এর ভিতরে](/question-figures/ssc-higher-math/123a.png)", "![লেখচিত্র: দুই রেখার ছেদবিন্দুর বাম দিকের উপরের অংশ ছায়াযুক্ত](/question-figures/ssc-higher-math/123b.png)", "![লেখচিত্র: দুই রেখার ছেদবিন্দুর ডান দিকের নিচের অংশ ছায়াযুক্ত](/question-figures/ssc-higher-math/123c.png)", "![লেখচিত্র: দুই রেখার ছেদবিন্দুর উপরের অংশ ছায়াযুক্ত](/question-figures/ssc-higher-math/123d.png)"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{8} + \\ldots\\ldots$ ধারাটির সাধারণ পদ কোনটি?", "options": ["$\\dfrac{1}{n}$", "$\\dfrac{1}{2n}$", "$\\dfrac{2}{n}$", "$\\dfrac{1}{2^{n-1}}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "জয়পুরহাট গার্লস ক্যাডেট কলেজ", "text": "$-2, 6, -12, 20, \\ldots\\ldots$ অনুক্রমটির $n$-তম পদ কোনটি?", "options": ["$-n(n - 1)$", "$(-1)^n n(n + 1)$", "$(-1)^n n(n - 1)$", "$-n(n + 1)$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Dhaka", "year": "2021", "text": "$1, \\dfrac{4}{3}, \\dfrac{9}{5}, \\ldots\\ldots$ অনুক্রমটির ২০-তম পদ কোনটি?", "options": ["$\\dfrac{20}{41}$", "$\\dfrac{20}{39}$", "$\\dfrac{40}{41}$", "$\\dfrac{400}{39}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Jashore", "year": "2026", "text": "কোনো অনুক্রমের $n$ তম পদ $U_n = \\dfrac{1}{n}$ এবং $U_n < \\dfrac{1}{5^{-3}}$ হলে, নিচের কোনটি সঠিক?", "options": ["$n < \\dfrac{1}{125}$", "$n > \\dfrac{1}{125}$", "$n > 5^3$", "$n < 5^3$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$U_n = \\dfrac{1 - (-1)^n}{2}$ অনুক্রমটির ১ম $20$ পদের সমষ্টি কত?", "options": ["$0$", "$1$", "$10$", "$20$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Cumilla", "year": "2026", "text": "$1 + \\dfrac{1}{\\sqrt{3}} + \\dfrac{1}{3} + \\dfrac{1}{3\\sqrt{3}} + \\ldots\\ \\ldots\\ \\ldots$ ধারাটির অষ্টম পদ নিচের কোনটি?", "options": ["$81$", "$27\\sqrt{3}$", "$\\dfrac{1}{27\\sqrt{3}}$", "$\\dfrac{1}{81}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Dinajpur", "year": "2021", "text": "$\\dfrac{4}{5^7} - \\dfrac{2}{5^6} + \\dfrac{1}{5^5}\\ \\ldots\\ldots$ অসীম গুণোত্তর ধারাটির সাধারণ অনুপাত নিচের কোনটি?", "options": ["$-\\dfrac{5}{2}$", "$-\\dfrac{2}{5}$", "$\\dfrac{2}{5}$", "$\\dfrac{5}{2}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "হাজী মুহাম্মদ মহসিন সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "text": "$1 - \\dfrac{2}{3} + \\dfrac{4}{9} - \\ldots\\ldots$ ধারাটির অসীমতক সমষ্টি কত?", "options": ["$\\dfrac{1}{3}$", "$\\dfrac{3}{5}$", "$\\dfrac{5}{3}$", "$\\dfrac{7}{3}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Sylhet", "year": "2025", "text": "$\\dfrac{1}{5} + \\dfrac{1}{5^2} + \\dfrac{1}{5^3} + \\ldots\\ldots$ অসীম ধারাটির অসীমতক সমষ্টি কত? [সি. বো. ২৫; ঢা. বো. ২৪]", "options": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{5}$", "$\\dfrac{1}{4}$", "অসীমতক সমষ্টি নেই"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "advanced", "text": "$\\dfrac{2}{3} + \\dfrac{2}{3^2} + \\dfrac{2}{3^3} + \\dfrac{2}{3^4} + \\ldots\\ldots$ ধারাটির ৪র্থ আংশিক সমষ্টি কত?", "options": ["$\\dfrac{160}{52}$", "$\\dfrac{81}{80}$", "$\\dfrac{80}{81}$", "$\\dfrac{26}{27}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Barishal", "year": "2021", "text": "একটি গুণোত্তর ধারার ১ম পদ $3$ এবং সাধারণ অনুপাত $\\dfrac{1}{3}$ হলে, ধারার অসীমতক সমষ্টি কত?", "options": ["$\\dfrac{3}{2}$", "$\\dfrac{9}{2}$", "$6$", "$9$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "ময়মনসিংহ গার্লস ক্যাডেট কলেজ; বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়", "text": "একটি গুণোত্তর ধারার ১ম পদ $1$ এবং অসীমতক সমষ্টি $\\dfrac{2\\sqrt{3}}{2\\sqrt{3} - 1}$ হলে ধারাটির সাধারণ অনুপাত কত?", "options": ["$\\dfrac{1}{2\\sqrt{3}}$", "$1$", "$-\\dfrac{1}{2\\sqrt{3}}$", "$-\\dfrac{1}{2\\sqrt{3} - 1}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "advanced", "text": "একটি গুণোত্তর ধারার সাধারণ অনুপাত $\\dfrac{1}{2y + 3}$ এবং অসীমতক সমষ্টি $\\dfrac{1}{2y + 2}$ হলে ধারাটির ১ম পদ নিচের কোনটি?", "options": ["$\\dfrac{1}{2y - 3}$", "$\\dfrac{1}{2y - 2}$", "$\\dfrac{1}{2y + 2}$", "$\\dfrac{1}{2y + 3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Sylhet", "year": "2022", "text": "নিচের কোনটি $1.\\dot{2}$ এর মূলদীয় ভগ্নাংশ? [সি. বো. ২২; দি. বো. ২৩]", "options": ["$\\dfrac{11}{9}$", "$\\dfrac{4}{3}$", "$1\\dfrac{2}{9}$", "$1\\dfrac{1}{3}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "text": "$0.\\dot{2}3\\dot{1}$ কে অসীম গুণোত্তর ধারায় প্রকাশ করলে ধারাটির সাধারণ অনুপাত নিচের কোনটি?", "options": ["$0.231$", "$0.0001$", "$0.001$", "$0.01$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "বিএএফ শাহীন কলেজ ঢাকা", "text": "কোনো একটি অনুক্রমের $n$ তম পদ $U_n = \\dfrac{3 - (-1)^n}{4}$ হলে এর—\ni. পঞ্চম পদ $= 2$\nii. $16$ তম পদ $= \\dfrac{1}{2}$\niii. প্রথম $20$ পদের সমষ্টি $= 15$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "school", "institution": "উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা; নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা", "text": "$0.032 + 0.00032 + 0.0000032 + \\ldots\\ldots$\ni. ধারাটি গুণোত্তর ধারা\nii. ধারাটির সাধারণ অনুপাত $0.01$\niii. ধারাটির অসীমতক সমষ্টি $\\dfrac{32}{99}$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Rajshahi", "year": "2024", "text": "$2 + 3\\sqrt{2} + 9 + \\dfrac{27}{\\sqrt{2}} + \\ldots\\ldots$\nধারাটির $n$ তম পদ কোনটি?", "options": ["$(n + 1)\\sqrt{n}$", "$2\\dfrac{n}{2^{n-1}}$", "$2\\left(\\dfrac{3}{\\sqrt{2}}\\right)^{n-1}$", "$2\\dfrac{2^n}{2^{n-1}}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Rajshahi", "year": "2024", "text": "$2 + 3\\sqrt{2} + 9 + \\dfrac{27}{\\sqrt{2}} + \\ldots\\ldots$\nধারাটির অসীমতক সমষ্টি কত?", "options": ["$\\dfrac{2\\sqrt{2}}{\\sqrt{2} - 3}$", "$\\dfrac{2\\sqrt{2}}{3 - \\sqrt{2}}$", "$-\\dfrac{4 + 6\\sqrt{2}}{9}$", "সমষ্টি নেই"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Sylhet", "year": "2025", "text": "$3 - \\dfrac{3}{\\sqrt{2}} + \\dfrac{3}{2} - \\dfrac{3}{2\\sqrt{2}} + \\ldots\\ \\ldots\\ \\ldots$ একটি ধারা।\nধারাটির ৭ম পদ কত?", "options": ["$-\\dfrac{8}{3}$", "$-\\dfrac{3}{8}$", "$\\dfrac{3}{8}$", "$\\dfrac{8}{3}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "অসীম ধারা", "category": "board", "board": "Sylhet", "year": "2025", "text": "$3 - \\dfrac{3}{\\sqrt{2}} + \\dfrac{3}{2} - \\dfrac{3}{2\\sqrt{2}} + \\ldots\\ \\ldots\\ \\ldots$ একটি ধারা।\nধারাটির অসীমতক সমষ্টি কত?", "options": ["$\\dfrac{3}{1 - \\sqrt{2}}$", "$\\dfrac{3}{1 + \\sqrt{2}}$", "$\\dfrac{3\\sqrt{2}}{\\sqrt{2} + 1}$", "$\\dfrac{3\\sqrt{2}}{\\sqrt{2} - 1}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dhaka", "year": "2025", "text": "$-1560^\\circ$ কোণটি কোন চতুর্ভাগে থাকবে?", "options": ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "নবাব ফয়জুন্নেছা সরকারি বালিকা উচ্চ বিদ্যালয়, কুমিল্লা", "text": "$\\dfrac{-85\\pi}{18}$ রেডিয়ান কোণটি কোন চতুর্ভাগে অবস্থিত?", "options": ["১ম", "২য়", "৩য়", "৪র্থ"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "text": "$\\theta$ সূক্ষ্মকোণ হলে, $\\left(\\dfrac{25\\pi}{2} + \\theta\\right)$ কোণটি কোন চতুর্ভাগে অবস্থিত?", "options": ["১ম", "২য়", "৩য়", "৪র্থ"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Mymensingh", "year": "2025", "text": "$60^\\circ$ কোণের সম্পূরক কোণকে বৃত্তীয় পদ্ধতিতে প্রকাশ করলে নিচের কোনটি হবে?", "options": ["$\\dfrac{\\pi}{6}$ রেডিয়ান", "$\\dfrac{\\pi}{3}$ রেডিয়ান", "$\\dfrac{2\\pi}{3}$ রেডিয়ান", "$\\dfrac{5\\pi}{3}$ রেডিয়ান"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "advanced", "text": "কোনো বৃত্তে $12$ সে.মি. ও $3$ সে.মি. চাপ দ্বারা কেন্দ্রে উৎপন্ন কোণ যথাক্রমে $\\dfrac{\\pi}{2}$ ও $x$ রেডিয়ান হলে, $x$ এর মান কত?", "options": ["$\\dfrac{\\pi}{16}$", "$\\dfrac{\\pi}{8}$", "$\\dfrac{\\pi}{4}$", "$\\dfrac{\\pi}{2}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Cumilla", "year": "2025", "text": "কোনো ত্রিভুজের কোণ তিনটির অনুপাত $2 : 3 : 4$ হলে ক্ষুদ্রতম কোণের বৃত্তীয় মান কত?", "options": ["$\\dfrac{\\pi}{9}$", "$\\dfrac{2\\pi}{9}$", "$\\dfrac{4\\pi}{9}$", "$\\dfrac{\\pi}{3}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Sylhet", "year": "2021", "text": "$45^\\circ 25' 36''$ এর রেডিয়ানে প্রকাশ নিচের কোনটি?", "options": ["$0.7829$", "$0.7928$", "$0.8729$", "$0.9728$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "text": "$0.5824$ রেডিয়ান $=$ কত?", "options": ["$33^\\circ 22' 8''$", "$33^\\circ 11' 22''$", "$33^\\circ 36' 11''$", "$33^\\circ 22' 36''$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Chattogram", "year": "2025", "text": "সকাল $9{:}25$ টায় ঘড়ির ঘণ্টার কাঁটা ও মিনিটের কাঁটার অন্তর্গত কোণ কত হবে?", "options": ["$-97^\\circ$", "$97^\\circ$", "$103.5^\\circ$", "$132.5^\\circ$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dinajpur", "year": "2024", "text": "কোনো বৃত্তের ব্যাসার্ধ $2$ সেমি হলে, বৃত্তের $11$ সেমি দীর্ঘ চাপের কেন্দ্রস্থ কোণ কত?", "options": ["$\\dfrac{11}{2}$ রেডিয়ান", "$\\dfrac{2}{11}$ রেডিয়ান", "$99^\\circ$", "$60^\\circ$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Mymensingh", "year": "2021", "text": "একটি গাড়ির চাকার ব্যাস $0.8$ মিটার এবং চাকাটি প্রতি সেকেন্ডে $6$ বার ঘুরে। গাড়িটির গতিবেগ কত?", "options": ["$9$ কি.মি./ঘণ্টা (প্রায়)", "$27$ কি.মি./ঘণ্টা (প্রায়)", "$54$ কি.মি./ঘণ্টা (প্রায়)", "$108$ কি.মি./ঘণ্টা (প্রায়)"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "text": "$x : y = 3 : 4$ এবং $O$ বৃত্তের কেন্দ্র।\n![O কেন্দ্রবিশিষ্ট বৃত্তে ব্যাস MN, পরিধির উপর L, কোণ LMN = x, কোণ LNM = y, MO = 3 সে.মি.](/question-figures/ssc-higher-math/156.png)\n$x =$ কত রেডিয়ান?", "options": ["$\\dfrac{4\\pi}{7}$", "$\\dfrac{3\\pi}{7}$", "$\\dfrac{3\\pi}{14}$", "$\\dfrac{2\\pi}{14}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "text": "$x : y = 3 : 4$ এবং $O$ বৃত্তের কেন্দ্র।\n![O কেন্দ্রবিশিষ্ট বৃত্তে ব্যাস MN, পরিধির উপর L, কোণ LMN = x, কোণ LNM = y, MO = 3 সে.মি.](/question-figures/ssc-higher-math/156.png)\n$ML$ চাপের দৈর্ঘ্য কত সে.মি.?", "options": ["$3.3660$", "$4.0392$", "$5.3856$", "$6.7320$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Barishal", "year": "2026", "text": "![সমকোণী ত্রিভুজ ABC, B সমকোণ, AB = q, AC = p](/question-figures/ssc-higher-math/158.png)\nচিত্র হতে $\\tan A \\cdot \\tan C =$ কত?", "options": ["$1$", "$\\dfrac{q^2}{\\sqrt{p^2 - q^2}}$", "$\\dfrac{\\sqrt{p^2 - q^2}}{pq}$", "$-1$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "text": "যদি $\\tan x = \\dfrac{3}{4}$ এবং $\\sin x < 0$ হয়, তবে $\\dfrac{\\sin x + \\cos x}{\\sec x + \\tan x}$ এর মান কোনটি?", "options": ["$\\dfrac{5}{14}$", "$-\\dfrac{5}{14}$", "$\\dfrac{14}{5}$", "$\\dfrac{7}{5}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Mymensingh", "year": "2026", "text": "$\\cot^2 \\dfrac{\\pi}{6} + \\cos^2 \\dfrac{\\pi}{6}$ এর মান নিচের কোনটি?", "options": ["$\\dfrac{3}{4}$", "$\\dfrac{5}{6}$", "$\\dfrac{4}{3}$", "$\\dfrac{15}{4}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Mymensingh", "year": "2025", "text": "$\\sin \\theta = \\dfrac{-3}{5}$ এবং $\\dfrac{\\pi}{2} < \\theta < \\dfrac{3\\pi}{2}$ হলে $\\tan \\theta$ এর মান নিচের কোনটি?", "options": ["$\\dfrac{4}{3}$", "$\\dfrac{3}{4}$", "$-\\dfrac{3}{4}$", "$-\\dfrac{4}{3}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Barishal", "year": "2024", "text": "$\\cos^2 \\theta = \\dfrac{3}{4}$ হলে, $\\tan^2 \\theta$ এর মান কোনটি?", "options": ["$\\dfrac{1}{4}$", "$\\dfrac{1}{3}$", "$\\dfrac{7}{9}$", "$\\dfrac{7}{4}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dhaka", "year": "2026", "text": "$\\cosec A = \\dfrac{-\\sqrt{5}}{2} \\left(\\dfrac{3\\pi}{2} < A < 2\\pi\\right)$ হলে—\ni. $\\cos A = \\dfrac{1}{\\sqrt{5}}$\nii. $\\tan A = -2$\niii. $\\sin A + \\sec A = \\dfrac{3}{\\sqrt{5}}$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Cumilla", "year": "2024", "text": "$\\tan \\theta = \\dfrac{2}{3},\\ 0 < \\theta < \\dfrac{\\pi}{2}$\n$\\sec \\theta$ এর মান কত?", "options": ["$-\\dfrac{\\sqrt{13}}{3}$", "$-\\dfrac{\\sqrt{5}}{3}$", "$\\dfrac{\\sqrt{5}}{3}$", "$\\dfrac{\\sqrt{13}}{3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Cumilla", "year": "2024", "text": "$\\tan \\theta = \\dfrac{2}{3},\\ 0 < \\theta < \\dfrac{\\pi}{2}$\n$\\dfrac{2 \\sin \\theta - 3 \\cos \\theta}{2 \\sin \\theta + 3 \\cos \\theta} =$ কত?", "options": ["$\\dfrac{1}{7}$", "$-\\dfrac{5}{13}$", "$-\\dfrac{1}{5}$", "$0$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dinajpur", "year": "2026", "text": "$4 \\sin \\theta - 2\\sqrt{3} = 0$ হলে, $\\dfrac{2 \\tan \\theta}{1 - \\tan^2 \\theta}$ এর মান কত?", "options": ["$-\\sqrt{3}$", "$-\\dfrac{1}{\\sqrt{3}}$", "$\\dfrac{1}{\\sqrt{3}}$", "$\\sqrt{3}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "সিটি সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম", "text": "$\\cosec(-\\theta) = \\dfrac{2}{\\sqrt{3}}$ হলে $\\cosec^2(-\\theta) + \\sin^2 \\theta =\\,?$", "options": ["$-\\dfrac{25}{12}$", "$-\\dfrac{12}{25}$", "$\\dfrac{12}{25}$", "$\\dfrac{25}{12}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Rajshahi", "year": "2026", "text": "$\\sin A = \\dfrac{1}{2}$ এবং $\\cos B = \\dfrac{\\sqrt{3}}{2}$ হলে $\\tan(A + B)$ এর মান কত?", "options": ["$\\dfrac{1}{2}$", "$1$", "$\\sqrt{2}$", "$\\sqrt{3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Rajshahi", "year": "2022", "text": "$\\theta = \\dfrac{3\\pi}{2}$ হলে $\\sin \\theta + \\cos \\theta$ এর মান কত?", "options": ["$-1$", "$0$", "$1$", "$2$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "advanced", "text": "$\\sin^2 10^\\circ + \\sin^2 20^\\circ + \\sin^2 30^\\circ + \\ldots\\ldots + \\sin^2 90^\\circ$ এর মান কত?", "options": ["$2$", "$3$", "$4$", "$5$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Rajshahi", "year": "2026", "text": "$\\tan\\left(\\theta - \\dfrac{13\\pi}{2}\\right)$ এর মান নিচের কোনটি? [রা. বো. ২৬; ব. বো. ২৩]", "options": ["$-\\tan \\theta$", "$-\\cot \\theta$", "$\\tan \\theta$", "$\\cot \\theta$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "জামালপুর জিলা স্কুল", "text": "$\\cot\\left(\\dfrac{\\pi}{2} + 3x\\right) = \\dfrac{1}{\\sqrt{3}}$ হলে, $x$ এর মান কত?", "options": ["$\\dfrac{5\\pi}{18}$", "$\\dfrac{2\\pi}{3}$", "$\\dfrac{\\pi}{2}$", "$\\dfrac{\\pi}{3}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "কুমিল্লা ক্যাডেট কলেজ", "text": "যদি $\\cos \\theta + \\sec \\theta = 2$ হয়, তবে $\\cos^{10} \\theta + \\sec^9 \\theta$ এর মান কত?", "options": ["$-2$", "$-1$", "$1$", "$2$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dinajpur", "year": "2025", "text": "$\\tan 20x = \\cot 10x$ হলে, $x$ এর মান কত ডিগ্রি?", "options": ["$3^\\circ$", "$4^\\circ$", "$6^\\circ$", "$8^\\circ$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "school", "institution": "ময়মনসিংহ গার্লস ক্যাডেট কলেজ", "text": "$2 \\sin^2 x + 3 \\sin x - 2 = 0$ হলে, $x$ এর মান কত? (যখন $0 < x < \\dfrac{\\pi}{2}$)", "options": ["$30^\\circ$", "$45^\\circ$", "$60^\\circ$", "$90^\\circ$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "advanced", "text": "$\\theta = \\dfrac{7\\pi}{3}$ হলে, $\\sec^2 \\theta - 1$ এর মান কত?", "options": ["$-3$", "$-\\sqrt{3}$", "$\\sqrt{3}$", "$3$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Jashore", "year": "2024", "text": "$\\sin 9A = \\cos 9A$ হলে\ni. $\\cosec 6A = 2$\nii. $\\sec 9A = \\sqrt{2}$\niii. $\\cot 12A = \\sqrt{3}$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dinajpur", "year": "2025", "text": "![সমকোণী ত্রিভুজ LMN, M সমকোণ, কোণ L = θ, LM = n, MN = l](/question-figures/ssc-higher-math/178.png)\nযদি $MN = 1$ এবং $LM = \\sqrt{3}$ হয়, তবে $\\cos(-\\theta) + \\tan(-\\theta) =\\,?$", "options": ["$\\dfrac{\\sqrt{3}}{6}$", "$\\dfrac{5\\sqrt{3}}{6}$", "$\\dfrac{2\\sqrt{3} - 1}{2}$", "$\\sqrt{3} - 1$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ত্রিকোণমিতি", "category": "board", "board": "Dinajpur", "year": "2025", "text": "![সমকোণী ত্রিভুজ LMN, M সমকোণ, কোণ L = θ, LM = n, MN = l](/question-figures/ssc-higher-math/178.png)\n$\\dfrac{l}{\\sqrt{l^2 + n^2}} + \\dfrac{n}{\\sqrt{l^2 + n^2}} = \\sqrt{2}$ সমীকরণের সমাধান নিচের কোনটি? যখন $0 < \\theta < \\dfrac{\\pi}{2}$", "options": ["$\\dfrac{\\pi}{2}$", "$\\dfrac{\\pi}{3}$", "$\\dfrac{\\pi}{4}$", "$\\dfrac{\\pi}{6}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Dhaka", "year": "2025", "text": "$25^{3x} = 125^{5y}$ হলে তবে $\\dfrac{x}{y}$ এর মান কত?", "options": ["$\\dfrac{2}{5}$", "$\\dfrac{3}{5}$", "$\\dfrac{5}{3}$", "$\\dfrac{5}{2}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Dinajpur", "year": "2025", "text": "$(512)^x = (64)^y$ হলে, $y : x$ কত?", "options": ["$3 : 2$", "$2 : 3$", "$1 : 1$", "$1 : 8$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "আওয়ার লেডী অব্ ফাতিমা গার্লস হাই স্কুল, কুমিল্লা", "text": "$\\sqrt{4^x} = \\sqrt[4]{8^y}$ হলে, $\\dfrac{x}{y}$ এর মান কত?", "options": ["$\\dfrac{2}{3}$", "$\\dfrac{3}{4}$", "$\\dfrac{4}{3}$", "$\\dfrac{3}{2}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "text": "$a^b = b^a$ হলে $\\left(\\dfrac{a}{b}\\right)^{\\frac{a}{b}}$ এর মান কত?", "options": ["$0$", "$1$", "$b^{\\frac{a}{b} - 1}$", "$a^{\\frac{a}{b} - 1}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Chattogram", "year": "2023", "text": "$2^{2x+3} - 2^{x+2} = 112$ হলে, $x$ এর মান কত?", "options": ["$4$", "$\\dfrac{7}{2}$", "$2$", "$-\\dfrac{7}{2}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Cumilla", "year": "2025", "text": "$a^x = b,\\ b^y = c,\\ c^z = a$ হলে, নিচের কোন সম্পর্কটি সঠিক? [কু. বো. ২৫; য. বো. ২৪; চ. বো. ১৬; কু. বো. ১৫; রা. বো. ১৫]", "options": ["$abc = 1$", "$abc = 0$", "$xyz = 1$", "$xyz = 0$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "রাণী বিলাসমণি সরকারি বালক উচ্চ বিদ্যালয়, গাজীপুর", "text": "$a^x = b^y = c^z$ এবং $abc = 1$ হলে নিচের কোনটি সঠিক?", "options": ["$\\dfrac{1}{x} + \\dfrac{1}{y} + \\dfrac{1}{z} = 0$", "$x + y + z = 0$", "$ax + by + cz = 0$", "$\\dfrac{1}{x} + \\dfrac{1}{y} + \\dfrac{1}{z} = 1$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "advanced", "text": "$\\dfrac{x}{2} - \\{x^{-1} + (2x^{-1} - x^{-1})\\}^{-1} =$ কত?", "options": ["$0$", "$1$", "$x$", "$2x$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Sylhet", "year": "2021", "text": "$a < 0$ এবং $m \\in \\mathbb{Z},\\ n \\in \\mathbb{N},\\ n > 1$ হলে, $(\\sqrt[n]{a})^m =$ কত? [সি. বো. ২১; য. বো. ২১; দি. বো. ১৬]", "options": ["$\\sqrt[mn]{a}$", "$\\sqrt[m]{n}$", "$\\sqrt[n]{a^m}$", "$\\dfrac{1}{a^{mn}}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "text": "যদি $\\sqrt[3]{x} = \\sqrt[6]{y} = \\sqrt[9]{z}$ হয়, তবে $xy =\\,?$", "options": ["$z$", "$\\sqrt{z}$", "$\\sqrt[3]{z}$", "$\\sqrt[9]{z}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "পাবনা জিলা স্কুল", "text": "যদি $x^{x\\sqrt{x}} = (x\\sqrt{x})^x$ হয়, তবে $x$ এর মান কত?", "options": ["$\\dfrac{4}{9}$", "$\\dfrac{7}{9}$", "$\\dfrac{9}{4}$", "$\\dfrac{9}{7}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Cumilla", "year": "2026", "text": "$\\sqrt[15]{x^{10}\\sqrt{x^8\\sqrt{x^4}}}$ এর সরল মান কোনটি?", "options": ["$x^{15}$", "$x$", "$x^{\\frac{1}{15}}$", "$1$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$a^x = b^y = c^z$ এবং $x, y, z \\neq 0$\nকোনটি সঠিক?", "options": ["$a = b^{\\frac{y}{z}}$", "$a = c^{\\frac{y}{z}}$", "$a = c^{\\frac{z}{x}}$", "$b = a^{\\frac{y}{x}}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$a^x = b^y = c^z$ এবং $x, y, z \\neq 0$\n$b^2 = ac$ হলে, নিচের কোনটি সঠিক?", "options": ["$\\dfrac{1}{x} + \\dfrac{1}{z} = \\dfrac{2}{y}$", "$\\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{2}{z}$", "$\\dfrac{1}{y} + \\dfrac{1}{z} = \\dfrac{2}{x}$", "$\\dfrac{1}{x} + \\dfrac{1}{y} = \\dfrac{z}{2}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "আইডিয়াল স্কুল অ্যান্ড কলেজ, মতিঝিল, ঢাকা", "text": "$\\dfrac{1}{\\log_a abc} + \\dfrac{1}{\\log_b abc} + \\dfrac{1}{\\log_c abc} =$ কত?", "options": ["$0$", "$1$", "$abc$", "$\\dfrac{1}{abc}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "advanced", "text": "$f(x) = x^2 - x$ এবং $\\log_4 \\left[8 + \\{f(x) + 8\\}^{\\frac{1}{2}}\\right] = 2$ হলে $x$ এর মান কত?", "options": ["$8, -9$", "$-8, 7$", "$6, -7$", "$8, -7$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Dinajpur", "year": "2026", "text": "$P = \\log_4 2,\\ Q = \\log_{\\sqrt{5}} 5$ হলে, $(P + Q)$ এর মান নিচের কোনটি?", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{5}{2}$", "$2 + 2\\sqrt{5}$", "$2 + \\sqrt{5}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "লায়ন্স স্কুল এন্ড কলেজ, রংপুর", "text": "যদি $\\log_x \\sqrt{\\dfrac{1}{27}} = -\\dfrac{3}{2}$ হয়, তবে $x$ এর মান কত?", "options": ["$-3$", "$-\\dfrac{3}{2}$", "$\\dfrac{3}{2}$", "$3$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Rajshahi", "year": "2026", "text": "$\\log_5(2x - 3) = 2$ হলে, $x$ এর মান কত?", "options": ["$11$", "$14$", "$22$", "$28$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Dinajpur", "year": "2026", "text": "$\\log_2(1 + \\sqrt{2x - 1}) = 2$ হলে, $x$ এর মান কত?", "options": ["$5$", "$\\dfrac{7}{2}$", "$\\dfrac{5}{2}$", "$2$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Chattogram", "year": "2026", "text": "$7^{\\log_7 5^2}$ এর মান কত?", "options": ["$25$", "$10$", "$7$", "$5$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Mymensingh", "year": "2026", "text": "$1 + \\log_a(bc) = 0$ হলে নিচের কোনটি সঠিক? [ম. বো. ২৬; রা. বো. ২৬; কু. বো. ২২]", "options": ["$abc - 1 = 0$", "$abc + 1 = 0$", "$a + bc = 0$", "$abc = 0$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "ঢাকা রেসিডেনসিয়াল মডেল কলেজ", "text": "$\\log_2(p + q) = 3$ এবং $\\log_2(p - q) = 4$ হলে, $p$ এর মান কত?", "options": ["$\\dfrac{7}{2}$", "$7$", "$12$", "$\\dfrac{25}{2}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Cumilla", "year": "2025", "text": "$f(x) = \\log_3 x$ এর ডোমেন কোনটি?", "options": ["$(-\\infty, \\infty)$", "$(0, \\infty)$", "$[-\\infty, \\infty]$", "$[0, \\infty]$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Mymensingh", "year": "2024", "text": "$F(x) = e^{\\frac{|x|}{2}}$ ফাংশনটির ডোমেন কত?", "options": ["$(-\\infty, 0)$", "$[0, \\infty)$", "$\\mathbb{R} - \\{2\\}$", "$\\mathbb{R}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "শাহজালাল জামেয়া ইসলামিয়া স্কুল এন্ড কলেজ, সিলেট", "text": "$f(x) = \\ln \\dfrac{7 + x}{7 - x}$ এর ডোমেন কত?", "options": ["$(-\\infty, 7)$", "$(-7, 7)$", "$(-7, \\infty)$", "$(7, \\infty)$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "রংপুর জিলা স্কুল", "text": "$f(x) = 1 - 4^{-x}$ এর বিপরীত ফাংশন নিচের কোনটি?", "options": ["$\\log_4(x - 1)$", "$\\log_4(1 - x)$", "$\\log_4\\left(\\dfrac{1}{x - 1}\\right)$", "$\\log_4\\left(\\dfrac{1}{1 - x}\\right)$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Dhaka", "year": "2025", "text": "$f(x) = 1 - 3^x$ হলে, $f$ এর রেঞ্জ কত?", "options": ["$(-\\infty, 1)$", "$(-\\infty, 1]$", "$(1, \\infty)$", "$(-\\infty, \\infty)$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Sylhet", "year": "2025", "text": "$f(y) = \\ln \\dfrac{2 - y}{2 + y}$ এর বিপরীত ফাংশন কোনটি?", "options": ["$\\dfrac{2(1 - e^y)}{1 + e^y}$", "$\\dfrac{2(e^y - 1)}{e^y + 1}$", "$\\dfrac{2(1 + e^y)}{1 - e^y}$", "$\\dfrac{2(e^y + 1)}{e^y - 1}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "school", "institution": "ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা", "text": "$f(x) = \\dfrac{x}{|x|}$ ফাংশনটির ডোমেন কোনটি?", "options": ["$\\mathbb{R} - \\{1\\}$", "$\\mathbb{R} - \\{0\\}$", "$\\{-1, 1\\}$", "$\\{1\\}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Rajshahi", "year": "2026", "text": "$a^2 + b^2 = 2ab$ হলে—\ni. $\\log(a^2 + b^2) = \\log a + \\log b + \\log 2$\nii. $\\log\\left(\\dfrac{a + b}{2}\\right) = \\dfrac{1}{2}(\\log a + \\log b)$\niii. $\\log(a - b) = \\log 1$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Chattogram", "year": "2025", "text": "$f(x) = \\left(\\dfrac{1}{4}\\right)^{2x}$ একটি সূচকীয় ফাংশন হলে—\ni. এটি $(0, 1)$ বিন্দুগামী\nii. এর ডোমেন $(-\\infty, \\infty)$\niii. এর রেঞ্জ $(0, \\infty)$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Sylhet", "year": "2025", "text": "$f(x) = x + |x|$ হলে—\ni. $f(-25) = 0$\nii. $f(x)$ এর ডোমেন $(0, \\infty)$\niii. $f(x)$ এর রেঞ্জ $[0, \\infty)$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Dhaka", "year": "2026", "text": "$f(x) = \\ln(9 - 5x)$ হলে—\ni. $9 - 5x \\geq 0$ এর জন্য ফাংশনটি সংজ্ঞায়িত\nii. ডোমেন $\\left(-\\infty, \\dfrac{9}{5}\\right)$\niii. রেঞ্জ $(0, \\infty)$\nনিচের কোনটি সঠিক?", "options": ["i", "ii", "i ও ii", "ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Mymensingh", "year": "2022", "text": "$\\dfrac{\\log_2 x}{y - z} = \\dfrac{\\log_2 y}{z - x} = \\dfrac{\\log_2 z}{x - y}$\n$yz =$ কত?", "options": ["$\\dfrac{1}{x}$", "$1$", "$2$", "$\\dfrac{1}{2}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সূচকীয় ও লগারিদমীয় ফাংশন", "category": "board", "board": "Mymensingh", "year": "2022", "text": "$\\dfrac{\\log_2 x}{y - z} = \\dfrac{\\log_2 y}{z - x} = \\dfrac{\\log_2 z}{x - y}$\n$x^x y^y z^z =$ কত?", "options": ["$0$", "$1$", "$xyz$", "$\\dfrac{1}{xyz}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "সিলেট ক্যাডেট কলেজ", "text": "$(x^2 + 6xy + 9y^2)^4$ এর বিস্তৃতিতে পদসংখ্যা কয়টি?", "options": ["$4$", "$9$", "$16$", "$32$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Jashore", "year": "2026", "text": "$(y^4 - 2 + y^{-4})^4$ এর বিস্তৃতির পদ সংখ্যা কয়টি? [য. বো. ২৬; ঢা. বো. ২৪]", "options": ["$5$", "$8$", "$9$", "$16$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Dinajpur", "year": "2024", "text": "$\\left(1 - \\dfrac{x}{2}\\right)^4$ এর বিস্তৃতির ৩য় পদ কোনটি?", "options": ["$-\\dfrac{x^3}{2}$", "$-\\dfrac{3x^2}{2}$", "$\\dfrac{3x^2}{2}$", "$\\dfrac{x^3}{2}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Mymensingh", "year": "2026", "text": "$\\left(1 - \\dfrac{x}{2}\\right)^8$ এর বিস্তৃতিতে $x^3$ এর সহগ কত?", "options": ["$6$", "$7$", "$-6$", "$-7$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Barishal", "year": "2026", "text": "$(1 + 3x + 3x^2 + x^3)^2$ এর বিস্তৃতিতে তৃতীয় ও ষষ্ঠ পদের সহগের পার্থক্য কত?", "options": ["$3$", "$6$", "$9$", "$19$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "উইল্‌স লিট্‌ল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "text": "$(1 - x)\\left(1 + \\dfrac{x}{2}\\right)^8$ এর বিস্তৃতিতে $x$ এর সহগ কত?", "options": ["$-1$", "$-\\dfrac{1}{2}$", "$\\dfrac{1}{2}$", "$3$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Cumilla", "year": "2023", "text": "$(3 + x)(1 - x)^8$ এর বিস্তৃতিতে $x$ এর সহগ কত? [কু. বো. ২৩; কু. বো. ১৭]", "options": ["$-2$", "$-7$", "$-23$", "$-25$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Mymensingh", "year": "2025", "text": "$\\left(2 - \\dfrac{x^2}{3}\\right)^7$ এর বিস্তৃতিতে $x$ মুক্ত পদের মান কত?", "options": ["$\\dfrac{1}{2187}$", "$128$", "$\\dfrac{448}{3}$", "$2187$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "জামালপুর জিলা স্কুল", "text": "$p$ এর কোন মানের জন্য $(1 + px)^8$ এর বিস্তৃতিতে $x^3$ ও $x^4$ এর সহগ সমান?", "options": ["$\\dfrac{3}{5}$", "$\\dfrac{3}{4}$", "$\\dfrac{4}{5}$", "$\\dfrac{5}{4}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Cumilla", "year": "2023", "text": "$(4x^2 + 4x + 1)^n$ এর বিস্তৃতিতে পদসংখ্যা $7$\nবিস্তৃতির চতুর্থ পদ কত?", "options": ["$160x^3$", "$160x^2$", "$60x^3$", "$60x^2$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Cumilla", "year": "2023", "text": "$(4x^2 + 4x + 1)^n$ এর বিস্তৃতিতে পদসংখ্যা $7$\n$x$ এর ঘাতের ঊর্ধ্ব ক্রমানুসারে বিস্তৃতিতে ২য় পদ $72$ হলে, $x =$ কত হবে?", "options": ["$3$", "$4$", "$5$", "$6$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Jashore", "year": "2026", "text": "$\\dfrac{n(n - 1)!}{(n - 2)!}$ এর মান নিচের কোনটি?", "options": ["$n(n - 1)$", "$n - 2$", "$n - 1$", "$n$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Rajshahi", "year": "2026", "text": "${}^nC_2 = {}^nC_3$ হলে, $n$ এর মান কত?", "options": ["$2$", "$3$", "$5$", "$6$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Dinajpur", "year": "2020", "text": "$\\left(p - \\dfrac{y}{3}\\right)^7$ এর বিস্তৃতিতে $p^5$ এর সহগ কত?", "options": ["$\\dfrac{-7y}{3}$", "$\\dfrac{-7y^2}{3}$", "$\\dfrac{7y}{3}$", "$\\dfrac{7y^2}{3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "হাজী মুহাম্মদ মহসিন সরকারি উচ্চ বিদ্যালয়, চট্টগ্রাম", "text": "$\\left(x + \\dfrac{1}{x}\\right)^n$ এর বিস্তৃতিতে দ্বিতীয় পদের সহগ তৃতীয় পদের সহগের সমান হলে, $n$ এর মান কত?", "options": ["$2$", "$3$", "$4$", "$5$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Jashore", "year": "2022", "text": "$\\left(x^3 - \\dfrac{1}{x^3}\\right)^5$ এর বিস্তৃতিতে $x^3$ এর সহগ কত?", "options": ["$-10$", "$-5$", "$5$", "$10$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Sylhet", "year": "2026", "text": "$\\left(p - \\dfrac{x}{2}\\right)^5 = k - rx + 20x^2 - \\ldots\\ldots$ হলে $p$ এর মান কত?", "options": ["$2$", "$8$", "$16$", "$40$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "সৈয়দপুর সরকারি বিজ্ঞান কলেজ, নীলফামারী", "text": "$\\left(2x^2 - \\dfrac{1}{2x^2}\\right)^6$ এর বিস্তৃতিতে কততম পদ $x$ মুক্ত", "options": ["$2$", "$3$", "$4$", "$5$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Jashore", "year": "2025", "text": "$\\left(x^2 - \\dfrac{2}{x^3}\\right)^5$ এর বিস্তৃতিতে $x$ বর্জিত পদের মান কত? [য. বো. ২৫; চ. বো. ২৩]", "options": ["$-40$", "$-10$", "$10$", "$40$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "পাবনা ক্যাডেট কলেজ", "text": "$(1 - 3x)^{22}$ এর বিস্তৃতিতে কততম পদটি মধ্যপদ?", "options": ["$10$ তম", "$11$ তম", "$12$ তম", "$13$ তম"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Cumilla", "year": "2026", "text": "$\\left(2y - \\dfrac{1}{y^2}\\right)^4$ এর বিস্তৃতিতে মধ্যপদ কোনটি?", "options": ["$-32y$", "$-\\dfrac{24}{y^2}$", "$\\dfrac{24}{y^2}$", "$32y$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Sylhet", "year": "2025", "text": "$\\left(x^2 - \\dfrac{p}{x}\\right)^6$ এর বিস্তৃতিতে মধ্যপদটি $-540x^3$ হলে, $p$-এর মান কত?", "options": ["$-27$", "$-3$", "$3$", "$27$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Cumilla", "year": "2022", "text": "$\\left(2 - \\dfrac{x}{2}\\right)^6$ এর বিস্তৃতিতে $(1.8875)^6$ নির্ণয়ের জন্য $x$ এর মান নিচের কোনটি?", "options": ["$-0.225$", "$-0.1125$", "$0.1125$", "$0.225$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "board", "board": "Dhaka", "year": "2023", "text": "$\\dbinom{n}{r} = \\dfrac{n!}{(n - r)!\\,r!}$ হলে—\ni. $0! = 0$\nii. $\\dbinom{5}{2} = 10$\niii. $\\dbinom{4}{3} = \\dbinom{4}{1}$\nনিচের কোনটি সঠিক? [ঢা. বো. ২৩; সি. বো. ২৩]", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "গভ. মুসলিম হাই স্কুল, চট্টগ্রাম", "text": "$(y^3 + 3y^2 + 3y + 1)^6$ এর বিস্তৃতিতে—\ni. $y$-মুক্ত পদ $1$\nii. পদসংখ্যা $19$\niii. মধ্যপদ $43758y^{10}$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "advanced", "text": "$Q(x) = \\sqrt{8x - 5}$ হলে—\ni. $Q(x)$ এর ডোমেন $\\left(\\dfrac{5}{8}, \\infty\\right)$\nii. $Q(x) + x = 0$ সমীকরণের সমাধান সেট $\\varnothing$\niii. $\\{Q(x)\\}^{12}$ বিস্তৃতিতে মধ্যপদ $-1280000x^3$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "কুমিল্লা ক্যাডেট কলেজ", "text": "$(1 - 2x)^{19}$ একটি বীজগণিতীয় রাশি।\nবিস্তৃতির মধ্যপদ কোনটি?", "options": ["$9$ তম", "$11$ তম", "$9$ তম এবং $10$ তম", "$10$ তম এবং $11$ তম"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "দ্বিপদী বিস্তৃতি", "category": "school", "institution": "কুমিল্লা ক্যাডেট কলেজ", "text": "$(1 - 2x)^{19}$ একটি বীজগণিতীয় রাশি।\nবিস্তৃতিটির চতুর্থ ও পঞ্চম পদ সমান হলে, $x$-এর মান কত?", "options": ["$-\\dfrac{1}{3}$", "$-\\dfrac{1}{8}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{8}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Rajshahi", "year": "2026", "text": "$y$ অক্ষ হতে $A(-2, -6)$ বিন্দুর দূরত্ব কত?", "options": ["$-6$ একক", "$-2$ একক", "$2$ একক", "$6$ একক"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা", "text": "মূলবিন্দু থেকে $(-5, 5)$ ও $(5, p)$ বিন্দুদ্বয় সমদূরবর্তী হলে, $p$ এর মান কত?", "options": ["$\\dfrac{1}{5}$", "$5$", "$-\\dfrac{1}{5}$", "$3$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Barishal", "year": "2021", "text": "একটি সামান্তরিকের কৌণিক বিন্দুগুলো যথাক্রমে $(1, 1), (4, 4), (4, 8)$ এবং $(1, 5)$ হলে এর যেকোনো একটি কর্ণের দৈর্ঘ্য কত?", "options": ["$4$", "$\\sqrt{10}$", "$3\\sqrt{2}$", "$8$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Rajshahi", "year": "2017", "text": "$A(1, 1)$ ও $B(-1, -1)$ দুটি বিন্দু হলে, $AB$ বাহু দ্বারা উৎপন্ন বর্গক্ষেত্রের কর্ণের দৈর্ঘ্য কত একক?", "options": ["$16$", "$8$", "$4$", "$2\\sqrt{2}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "কুমিল্লা মডার্ণ হাই স্কুল", "text": "$(-4, 0)$ এবং $(0, 5)$ বিন্দুগামী রেখাটি $x$ ও $y$ অক্ষের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত?", "options": ["$4$ বর্গ একক", "$8$ বর্গ একক", "$6$ বর্গ একক", "$10$ বর্গ একক"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "হলি ক্রস উচ্চ বালিকা বিদ্যালয়, ঢাকা", "text": "$\\triangle ABC$ এর শীর্ষত্রয় $A(-2, 1), B(3, t)$ এবং $C(-1, 5)$ ঘড়ির কাঁটার বিপরীতে আবর্তিত। ত্রিভুজটির ক্ষেত্রফল $10$ বর্গ একক হলে $t$ এর মান কত?", "options": ["$10$", "$5$", "$3$", "$1$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "এস ও এস হারম্যান মেইনার কলেজ, ঢাকা; হবিগঞ্জ সরকারি উচ্চ বিদ্যালয়", "text": "$A(-a, 0),\\ B(0, -a),\\ C(a, 0),\\ D(0, a)$ বিন্দুগুলো দ্বারা গঠিত চতুর্ভুজের ক্ষেত্রফল কত?", "options": ["$2a^2$", "$a^2$", "$a^2\\sqrt{2}$", "$a\\sqrt{3}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Rajshahi", "year": "2025", "text": "$B(12, 2)$ এবং $C(14, t)$ বিন্দুদ্বয়ের সংযোগকারী সরলরেখার ঢাল $3$ হলে, $t$ এর মান কত?", "options": ["$6$", "$7$", "$8$", "$9$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Sylhet", "year": "2021", "text": "একটি সরলরেখার ঢাল $\\dfrac{1}{\\sqrt{3}}$ হলে, $x$ অক্ষের সাথে রেখাটি কত কোণ উৎপন্ন করে? [সি. বো. ২১; য. বো. ২১]", "options": ["$90^\\circ$", "$60^\\circ$", "$45^\\circ$", "$30^\\circ$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Mymensingh", "year": "2024", "text": "$A(1, -1), B(2, 2)$ এবং $C(4, x)$ বিন্দু তিনটি সমরেখ হলে $x$ এর মান কত? [ম. বো. ২৪; ম. বো. ২২; ব. বো. ২২]", "options": ["$3$", "$5$", "$7$", "$8$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Jashore", "year": "2026", "text": "$(a, 0), (0, b)$ এবং $(1, 1)$ বিন্দুত্রয় সমরেখ হলে, নিচের কোনটি সঠিক?", "options": ["$a + b = -ab$", "$a + b = 1$", "$a + b = -1$", "$a + b = ab$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Jashore", "year": "2025", "text": "$y + 4x - 5 = 0$ এবং $y - 2x + 3 = 0$ রেখাদ্বয়ের ঢালদ্বয়ের গুণফল কত? [য. বো. ২৫; ব. বো. ২১]", "options": ["$-8$", "$-6$", "$6$", "$8$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Dhaka", "year": "2023", "text": "$x + 3y + 5 = 0$ এবং $mx + y + 6 = 0$ সরলরেখাদ্বয় পরস্পরকে লম্বভাবে ছেদ করলে $m$ এর মান নিচের কোনটি হবে? [ঢা. বো. ২৩; সি. বো. ২৩]", "options": ["$-3$", "$-\\dfrac{1}{3}$", "$\\dfrac{1}{3}$", "$3$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Sylhet", "year": "2025", "text": "$3x - 2y + 2 = 0$ এবং $5x + ky - 3 = 0$ রেখাদ্বয় পরস্পর সমান্তরাল হলে $k$-এর মান কত?", "options": ["$\\dfrac{10}{3}$", "$\\dfrac{3}{10}$", "$-\\dfrac{3}{10}$", "$-\\dfrac{10}{3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "উইল্‌স লিট্‌ল ফ্লাওয়ার স্কুল এন্ড কলেজ, ঢাকা", "text": "মূলবিন্দুগামী সরলরেখা কোনটি?", "options": ["$3x - 5 = 0$", "$2y + 3 = 0$", "$2x + 3y = 0$", "$x + 2y = 1$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Barishal", "year": "2026", "text": "নিচের কোন রেখাটি $(-5, -3)$ বিন্দুগামী এবং $y$-অক্ষের সমান্তরাল?", "options": ["$x + 5 = 0$", "$x + 3 = 0$", "$y + 5 = 0$", "$y + 3 = 0$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "গবর্নমেন্ট ল্যাবরেটরি হাই স্কুল, ঢাকা", "text": "অক্ষদ্বয় দ্বারা $y = mx + c$ রেখাটির খণ্ডিতাংশের দৈর্ঘ্য কত একক?", "options": ["$\\dfrac{c}{m}\\sqrt{1 + m^2}$", "$c$", "$\\dfrac{c}{m}$", "$c^2 + m^2$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Sylhet", "year": "2025", "text": "$x - 5y - 15 = 0$ সরলরেখাটির $y$-অক্ষের ছেদক কত?", "options": ["$-5$", "$-3$", "$\\dfrac{1}{5}$", "$3$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "সিলেট সরকারি উচ্চ বিদ্যালয়", "text": "$y = 2x + 1$ এবং $y = -x + 4$ সরলরেখাদ্বয়ের ছেদবিন্দু কোনটি?", "options": ["$(1, 3)$", "$(2, 5)$", "$(0, 1)$", "$(3, 7)$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "ময়মনসিংহ জিলা স্কুল", "text": "$(1, 0)$ বিন্দু থেকে $4x - 3y + 2 = 0$ রেখার উপর অঙ্কিত লম্বের সমীকরণ কোনটি?", "options": ["$3x - 4y - 3 = 0$", "$3x + 4y - 3 = 0$", "$4x - 3y - 4 = 0$", "$4x + 3y = 4$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "advanced", "text": "$x = 0,\\ y = 0$ এবং $y = 2x + 4$ সরলরেখা দ্বারা উৎপন্ন ত্রিভুজের ক্ষেত্রফল কত বর্গএকক?", "options": ["$-2$", "$0$", "$2$", "$4$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Barishal", "year": "2026", "text": "$5x + 6y - 30 = 0$ রেখাটি $x$-অক্ষকে $A$ বিন্দুতে এবং $y$-অক্ষকে $B$ বিন্দুতে ছেদ করলে $AB$ এর দূরত্ব কত?", "options": ["$61$", "$\\sqrt{61}$", "$11$", "$\\sqrt{11}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Cumilla", "year": "2026", "text": "$3$ ঢালবিশিষ্ট এবং $(1, 2)$ বিন্দুগামী সরলরেখার সমীকরণ কোনটি?", "options": ["$3x + y = -3$", "$y = -3x + 1$", "$x - 3y = -3$", "$y = 3x - 1$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Rajshahi", "year": "2026", "text": "নিচের কোন রেখাটি মূলবিন্দুগামী? [রা. বো. ২৬; রা. বো. ২৩]", "options": ["$3x - 5 = 0$", "$3y - 5 = 0$", "$3x + 5y = 5$", "$3x + 5y = 0$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Jashore", "year": "2021", "text": "$3x + 5y = 2,\\ 2x + 3y = 0,\\ ax + by + 1 = 0$ রেখাত্রয় সমবিন্দু হলে $a$ ও $b$ এর সম্পর্ক কোনটি?", "options": ["$4a - 6b = 1$", "$4a - 6b = 2$", "$6a - 4b = 1$", "$6a - 4b = 2$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "advanced", "text": "$9x - 12y = 108$ সরলরেখা দ্বারা অক্ষদ্বয়ের খণ্ডিতাংশের মোট দৈর্ঘ্য কত একক?", "options": ["$21$", "$9$", "$12$", "$18$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "রাজউক উত্তরা মডেল কলেজ, ঢাকা", "text": "$y - 2x + 4 = 0$ রেখাটি অক্ষদ্বয়ের সাথে যে ত্রিভুজ গঠন করে তার ক্ষেত্রফল কত বর্গ একক?", "options": ["$8$", "$4$", "$\\dfrac{1}{8}$", "$\\dfrac{1}{4}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "board", "board": "Jashore", "year": "2021", "text": "$x + 2y = 10$ এর লেখচিত্র কোনটি?", "options": ["![লেখচিত্র: (0, 5) ও (10, 0) বিন্দুগামী সরলরেখা](/question-figures/ssc-higher-math/271a.png)", "![লেখচিত্র: (0, 5) ও (−10, 0) বিন্দুগামী সরলরেখা](/question-figures/ssc-higher-math/271b.png)", "![লেখচিত্র: (0, 10) ও (5, 0) বিন্দুগামী সরলরেখা](/question-figures/ssc-higher-math/271c.png)", "![লেখচিত্র: (0, −5) ও (10, 0) বিন্দুগামী সরলরেখা](/question-figures/ssc-higher-math/271d.png)"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "text": "![লেখচিত্র: AB সরলরেখা x-অক্ষকে P(4, 0) এবং y-অক্ষকে Q(0, −6) বিন্দুতে ছেদ করে](/question-figures/ssc-higher-math/272.png)\n$AB$ এর ঢাল কত?", "options": ["$-\\dfrac{1}{3}$", "$\\dfrac{1}{3}$", "$\\dfrac{3}{4}$", "$\\dfrac{3}{2}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়, ঢাকা", "text": "![লেখচিত্র: AB সরলরেখা x-অক্ষকে P(4, 0) এবং y-অক্ষকে Q(0, −6) বিন্দুতে ছেদ করে](/question-figures/ssc-higher-math/272.png)\n$AB$ রেখার সমীকরণ কোনটি?", "options": ["$3x - 4y = 12$", "$4x - 3y = 12$", "$3x - 2y = 12$", "$3x + 4y = 12$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "school", "institution": "সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "text": "$A(5, 0),\\ B(5, 6),\\ C(-3, 8)$ এবং $D(-3, 2)$ একটি চতুর্ভুজের $ABCD$ এর চারটি শীর্ষবিন্দু ঘড়ির কাঁটার বিপরীত দিকে আবর্তিত।\n$AC$ এর—\ni. দৈর্ঘ্য $8\\sqrt{2}$ একক\nii. ঢাল $-1$\niii. সমীকরণ $x + y = 5$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "স্থানাঙ্ক জ্যামিতি", "category": "advanced", "text": "$A(5, 0),\\ B(5, 6),\\ C(-3, 8)$ এবং $D(-3, 2)$ একটি চতুর্ভুজের $ABCD$ এর চারটি শীর্ষবিন্দু ঘড়ির কাঁটার বিপরীত দিকে আবর্তিত।\n$ABCD$ চতুর্ভুজের ক্ষেত্রফল কত বর্গ একক?", "options": ["$48$", "$53$", "$96$", "$106$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Dhaka", "year": "2026", "text": "$-5\\underline{\\mathrm{m}} + 6\\underline{\\mathrm{n}}$ ভেক্টরের সমান্তরাল ভেক্টর নিচের কোনটি?", "options": ["$5\\underline{\\mathrm{m}} - 6\\underline{\\mathrm{n}}$", "$-5\\underline{\\mathrm{m}} - 6\\underline{\\mathrm{n}}$", "$5\\underline{\\mathrm{m}} + 6\\underline{\\mathrm{n}}$", "$5\\underline{\\mathrm{n}} - 6\\underline{\\mathrm{m}}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "মনিপুর উচ্চ বিদ্যালয় ও কলেজ, ঢাকা", "text": "$\\underline{\\mathrm{a}},\\ \\underline{\\mathrm{b}}$ অশূন্য অসমান্তরাল ভেক্টর এবং $m\\underline{\\mathrm{a}} + n\\underline{\\mathrm{b}} = \\underline{0}$ হলে, নিচের কোনটি সঠিক?", "options": ["$m\\underline{\\mathrm{a}} = \\underline{0}$", "$n\\underline{\\mathrm{b}} = \\underline{0}$", "$m = n = 0$", "$m = n \\neq 0$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "শহিদ বীর-উত্তম লে. আনোয়ার গার্লস স্কুল ও কলেজ, ঢাকা", "text": "$\\overrightarrow{AB} = \\underline{\\mathrm{d}}$ হলে, $\\overrightarrow{AB} - \\overrightarrow{BA} =\\,?$", "options": ["$2\\underline{\\mathrm{d}}$", "$-2\\underline{\\mathrm{d}}$", "$\\underline{0}$", "$\\dfrac{\\underline{\\mathrm{d}}}{2}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "ভোলা সরকারি উচ্চ বিদ্যালয়", "text": "$\\left|\\overrightarrow{AB}\\right| = x$ হলে, $\\left|3\\overrightarrow{AB} + 2\\overrightarrow{BA}\\right| + 2$ এর মান কত?", "options": ["$x$", "$5x$", "$x + 2$", "$5x + 2$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Mymensingh", "year": "2026", "text": "$M$ ও $N$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $2\\underline{\\mathrm{a}} + 3\\underline{\\mathrm{b}}$ এবং $3\\underline{\\mathrm{a}} - 5\\underline{\\mathrm{b}}$ হলে $\\overrightarrow{MN} =$ কত?", "options": ["$\\underline{\\mathrm{a}} + 8\\underline{\\mathrm{b}}$", "$\\underline{\\mathrm{a}} - 8\\underline{\\mathrm{b}}$", "$5\\underline{\\mathrm{a}} - 2\\underline{\\mathrm{b}}$", "$\\underline{\\mathrm{a}} + \\underline{\\mathrm{b}}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Barishal", "year": "2016", "text": "মূলবিন্দুর সাপেক্ষে $P$ ও $Q$ বিন্দুর অবস্থান ভেক্টর যথাক্রমে $9\\underline{\\mathrm{a}} - 4\\underline{\\mathrm{b}}$ এবং $-3\\underline{\\mathrm{a}} - \\underline{\\mathrm{b}}$ হলে $\\overrightarrow{PQ} =$ কত?", "options": ["$6\\underline{\\mathrm{a}} - 5\\underline{\\mathrm{b}}$", "$12\\underline{\\mathrm{a}} - 3\\underline{\\mathrm{b}}$", "$-12\\underline{\\mathrm{a}} + 3\\underline{\\mathrm{b}}$", "$\\dfrac{9\\underline{\\mathrm{a}} - 4\\underline{\\mathrm{b}}}{-3\\underline{\\mathrm{a}} - \\underline{\\mathrm{b}}}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Cumilla", "year": "2024", "text": "$\\triangle ABC$ এর ক্ষেত্রে কোনটি সঠিক? [কু. বো. ২৪; চ. বো. ২৪]", "options": ["$\\overrightarrow{AB} + \\overrightarrow{AC} + \\overrightarrow{BC} = \\underline{0}$", "$\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CA} = \\underline{0}$", "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}$", "$\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{BC}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Jashore", "year": "2026", "text": "![সামান্তরিক EFGH ও কর্ণ EG; তীরচিহ্ন E থেকে F, F থেকে G, G থেকে H, H থেকে E এবং E থেকে G এর দিকে](/question-figures/ssc-higher-math/283.png)\nউপরের চিত্রের আলোকে নিচের কোনটি সঠিক? [য. বো. ২৬; সি. বো. ১৯]", "options": ["$\\overrightarrow{EF} + \\overrightarrow{FG} = \\overrightarrow{GE}$", "$\\overrightarrow{HG} - \\overrightarrow{HE} = \\overrightarrow{GE}$", "$\\overrightarrow{EF} + \\overrightarrow{FG} + \\overrightarrow{GH} + \\overrightarrow{EH} = \\underline{0}$", "$\\overrightarrow{EF} + \\overrightarrow{FG} + \\overrightarrow{GH} + \\overrightarrow{HE} = \\underline{0}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Barishal", "year": "2026", "text": "![সামান্তরিক ABCD ও কর্ণ AC; ভেক্টর AD = u, ভেক্টর AB = v](/question-figures/ssc-higher-math/284.png)\n$ABCD$ সামান্তরিক $\\overrightarrow{AC} =$ কত?", "options": ["$\\underline{\\mathrm{u}} - \\underline{\\mathrm{v}}$", "$\\underline{\\mathrm{v}} - \\underline{\\mathrm{u}}$", "$2\\underline{\\mathrm{u}} + 2\\underline{\\mathrm{v}}$", "$\\underline{\\mathrm{u}} + \\underline{\\mathrm{v}}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Chattogram", "year": "2026", "text": "$\\triangle PQR$ এর $PQ$ এবং $PR$ বাহুর মধ্যবিন্দু যথাক্রমে $M$ এবং $N$ হলে $\\overrightarrow{PM} + \\overrightarrow{MN} =$ কত?", "options": ["$\\dfrac{1}{2}\\overrightarrow{QR}$", "$\\dfrac{1}{2}\\overrightarrow{MN}$", "$\\dfrac{1}{2}\\overrightarrow{PR}$", "$\\dfrac{1}{2}\\overrightarrow{PQ}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Cumilla", "year": "2019", "text": "![ত্রিভুজ PQR, PQ এর উপর D, PR এর উপর E, DE যুক্ত](/question-figures/ssc-higher-math/286.png)\n$D$ ও $E$ যথাক্রমে $PQ$ ও $PR$ এর মধ্যবিন্দু হলে, নিচের কোনটি সঠিক? [কু. বো. ১৯; ব. বো. ১৯]", "options": ["$\\overrightarrow{QR} = 2\\left(\\overrightarrow{PQ} + \\overrightarrow{PR}\\right)$", "$\\overrightarrow{QR} = 2\\left(\\overrightarrow{PE} + \\overrightarrow{PD}\\right)$", "$\\overrightarrow{QR} = 2\\left(\\overrightarrow{PD} - \\overrightarrow{PE}\\right)$", "$\\overrightarrow{QR} = 2\\left(\\overrightarrow{PE} - \\overrightarrow{PD}\\right)$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Sylhet", "year": "2025", "text": "![ট্রাপিজিয়াম MNOP, কর্ণ NP এর উপর D ও কর্ণ MO এর উপর E, DE যুক্ত](/question-figures/ssc-higher-math/287.png)\n$D$ ও $E$ যথাক্রমে $MNOP$ ট্রাপিজিয়ামের $NP$ ও $MO$ কর্ণদ্বয়ের মধ্যবিন্দু, যেখানে $MN \\parallel PO$। $MN = 8$ সে.মি. এবং $PO = 12$ সে.মি. হলে, $DE =$ কত?", "options": ["$2$ সে.মি.", "$4$ সে.মি.", "$10$ সে.মি.", "$20$ সে.মি."], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "advanced", "text": "$PQRS$ ট্রাপিজিয়ামের $\\overrightarrow{PS}$ ও $\\overrightarrow{QR}$ এর মধ্যবিন্দু যথাক্রমে $E$ ও $F$ হলে $|\\overrightarrow{EF}| =$ কত?\n![ট্রাপিজিয়াম PQRS, PQ = 7 cm, SR = 13 cm, PS এর উপর E ও QR এর উপর F](/question-figures/ssc-higher-math/288.png)", "options": ["$3 \\text{ cm}$", "$6 \\text{ cm}$", "$9 \\text{ cm}$", "$10 \\text{ cm}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "advanced", "text": "কোন বস্তু একটি বিন্দু থেকে $2$ মিটার উত্তরে এবং এরপর $4$ মিটার পূর্বে গেলে তার প্রকৃত সরণের মান কত মিটার?", "options": ["$3\\sqrt{5}$", "$3\\sqrt{2}$", "$2\\sqrt{5}$", "$2\\sqrt{3}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "ফরিদপুর জিলা স্কুল", "text": "$A, B, C$ এর অবস্থান ভেক্টর যথাক্রমে $\\underline{\\mathrm{a}}, \\underline{\\mathrm{b}}, \\underline{\\mathrm{c}}$ এবং $C$, $AB$ কে $5 : 11$ অনুপাতে অন্তর্বিভক্ত করলে $\\underline{\\mathrm{c}} =\\,?$", "options": ["$\\dfrac{5\\underline{\\mathrm{b}} + 11\\underline{\\mathrm{a}}}{16}$", "$\\dfrac{5\\underline{\\mathrm{a}} + 11\\underline{\\mathrm{b}}}{16}$", "$\\dfrac{5\\underline{\\mathrm{b}} - 11\\underline{\\mathrm{a}}}{16}$", "$\\dfrac{11\\underline{\\mathrm{b}} - 5\\underline{\\mathrm{a}}}{16}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Mymensingh", "year": "2020", "text": "![ত্রিভুজ PQR, PQ এর উপর D, PR এর উপর E, DE যুক্ত](/question-figures/ssc-higher-math/291.png)\n$PQ$ এর মধ্যবিন্দু $D$ এবং $QR \\parallel DE$ হলে—\ni. $\\overrightarrow{QR} = 2\\left(\\overrightarrow{PE} - \\overrightarrow{PD}\\right)$\nii. $\\overrightarrow{PR} = 2\\overrightarrow{PE}$\niii. $\\overrightarrow{DE} = \\dfrac{1}{2}\\overrightarrow{QR}$\nনিচের কোনটি সঠিক? [ম. বো. ২০; দি. বো. ২০]", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Sylhet", "year": "2024", "text": "$\\overrightarrow{PQ} = m\\overrightarrow{RS}$ হলে—\ni. $PQ \\parallel RS$\nii. $\\overrightarrow{PQ}$ ও $\\overrightarrow{RS}$ সমমুখী হবে যখন $m > 0$\niii. $\\overrightarrow{PQ}$ ও $\\overrightarrow{RS}$ বিপরীতমুখী হবে যখন $m < 0$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Dinajpur", "year": "2025", "text": "![ত্রিভুজ PQR, PL, QM ও RN এর ছেদবিন্দু G](/question-figures/ssc-higher-math/293.png)\nচিত্রে, $PQR$ ত্রিভুজের ভরকেন্দ্র $G$ হলে—\ni. $PL : PG = 3 : 2$\nii. $\\overrightarrow{PL} + \\overrightarrow{QM} + \\overrightarrow{RN} = \\underline{0}$\niii. $\\overrightarrow{PR} + \\overrightarrow{PQ} = 2\\overrightarrow{PL}$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "নাছিমা কাদির মোল্লা হাই স্কুল এন্ড হোমস্, নরসিংদী", "text": "![বৃত্তে অন্তর্লিখিত চতুর্ভুজ ABCD, কর্ণ AC ও BD এর ছেদবিন্দু M, ME, CD এর উপর লম্ব, EM বর্ধিত হয়ে AB কে F বিন্দুতে ছেদ করে](/question-figures/ssc-higher-math/294.png)\n$AC$ ও $BD$ পরস্পরকে লম্বভাবে $M$ বিন্দুতে ছেদ করেছে এবং $ME \\perp CD$। $MD = 3$ মি., $ME = 1$ মি. হলে—\ni. $AF = BF$\nii. $\\overrightarrow{MF} = \\dfrac{\\overrightarrow{MA} + \\overrightarrow{MB}}{2}$\niii. $CD$ রেখাংশের উপর $MD$ এর লম্ব অভিক্ষেপের মান $2\\sqrt{2}$ মি.\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "বিএএফ শাহীন কলেজ ঢাকা", "text": "$AB$ একটি রেখাংশ, $C$ একটি বিন্দু এবং কোনো ভেক্টর মূলবিন্দুর সাপেক্ষে $A, B, C$ এর অবস্থান ভেক্টর যথাক্রমে $\\underline{\\mathrm{a}}, \\underline{\\mathrm{b}}, \\underline{\\mathrm{c}}$।\n$C$ বিন্দুটি $AB$ রেখাংশকে $5 : 3$ অনুপাতে বহির্বিভক্ত করলে নিচের কোনটি সঠিক?", "options": ["$\\underline{\\mathrm{c}} = \\dfrac{3\\underline{\\mathrm{a}} - 5\\underline{\\mathrm{b}}}{2}$", "$\\underline{\\mathrm{c}} = \\dfrac{-3\\underline{\\mathrm{a}} + 5\\underline{\\mathrm{b}}}{2}$", "$\\underline{\\mathrm{c}} = \\dfrac{-3\\underline{\\mathrm{a}} + 5\\underline{\\mathrm{b}}}{8}$", "$\\underline{\\mathrm{c}} = \\dfrac{3\\underline{\\mathrm{a}} + 5\\underline{\\mathrm{b}}}{8}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "বিএএফ শাহীন কলেজ ঢাকা", "text": "$AB$ একটি রেখাংশ, $C$ একটি বিন্দু এবং কোনো ভেক্টর মূলবিন্দুর সাপেক্ষে $A, B, C$ এর অবস্থান ভেক্টর যথাক্রমে $\\underline{\\mathrm{a}}, \\underline{\\mathrm{b}}, \\underline{\\mathrm{c}}$।\nভেক্টর মূলবিন্দু $O$ হলে কোনটি সঠিক?", "options": ["$\\overrightarrow{OA} = \\underline{\\mathrm{a}} - \\underline{\\mathrm{b}}$", "$\\overrightarrow{OA} + \\overrightarrow{OC} = \\overrightarrow{AC}$", "$\\overrightarrow{AB} = \\underline{\\mathrm{b}} - \\underline{\\mathrm{a}}$", "$\\overrightarrow{OC} = \\underline{\\mathrm{c}} - \\underline{\\mathrm{b}}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Rajshahi", "year": "2019", "text": "$P, Q$ যথাক্রমে $\\overrightarrow{AB}$ ও $\\overrightarrow{DC}$ এর মধ্যবিন্দু।\n![ট্রাপিজিয়াম ABCD ও কর্ণ BD, AB এর উপর P ও DC এর উপর Q; A, B, C, D এর অবস্থান ভেক্টর a, b, c, d](/question-figures/ssc-higher-math/297.png)\n$P$ বিন্দুর অবস্থান ভেক্টর কোনটি?", "options": ["$\\dfrac{\\underline{\\mathrm{a}} + \\underline{\\mathrm{b}} - \\underline{\\mathrm{c}}}{2}$", "$\\dfrac{\\underline{\\mathrm{b}} - \\underline{\\mathrm{a}}}{2}$", "$\\dfrac{\\underline{\\mathrm{a}} - \\underline{\\mathrm{b}}}{2}$", "$\\dfrac{\\underline{\\mathrm{a}} + \\underline{\\mathrm{b}}}{2}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "board", "board": "Rajshahi", "year": "2019", "text": "$P, Q$ যথাক্রমে $\\overrightarrow{AB}$ ও $\\overrightarrow{DC}$ এর মধ্যবিন্দু।\n![ট্রাপিজিয়াম ABCD ও কর্ণ BD, AB এর উপর P ও DC এর উপর Q; A, B, C, D এর অবস্থান ভেক্টর a, b, c, d](/question-figures/ssc-higher-math/297.png)\n$\\overrightarrow{PQ}$ এর ক্ষেত্রে—\ni. $PQ \\parallel BC \\parallel AD$\nii. $\\overrightarrow{PQ} = \\dfrac{1}{2}\\left(\\overrightarrow{BC} - \\overrightarrow{AD}\\right)$\niii. $\\overrightarrow{PQ} = \\dfrac{1}{2}\\left(\\overrightarrow{AD} + \\overrightarrow{BC}\\right)$\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "চিটাগাং আইডিয়্যাল হাই স্কুল, চট্টগ্রাম", "text": "![D বিন্দু থেকে A, B, C বিন্দুর ভেক্টর যথাক্রমে a, b, c; B থেকে A এবং B থেকে C এর দিকে তীরচিহ্ন](/question-figures/ssc-higher-math/299.png)\n$\\overrightarrow{AB} =$ কত?", "options": ["$\\dfrac{1}{2}(\\underline{\\mathrm{a}} - \\underline{\\mathrm{b}})$", "$\\dfrac{1}{2}(\\underline{\\mathrm{b}} - \\underline{\\mathrm{a}})$", "$\\underline{\\mathrm{a}} + \\underline{\\mathrm{b}}$", "$(\\underline{\\mathrm{b}} - \\underline{\\mathrm{a}})$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সমতলীয় ভেক্টর", "category": "school", "institution": "চিটাগাং আইডিয়্যাল হাই স্কুল, চট্টগ্রাম", "text": "![D বিন্দু থেকে A, B, C বিন্দুর ভেক্টর যথাক্রমে a, b, c; B থেকে A এবং B থেকে C এর দিকে তীরচিহ্ন](/question-figures/ssc-higher-math/299.png)\nযদি $C$ বিন্দুটি $AB$ এর মধ্যবিন্দু হয়, তবে নিচের কোনটি সঠিক?", "options": ["$\\underline{\\mathrm{c}} = \\dfrac{1}{2}(\\underline{\\mathrm{b}} - \\underline{\\mathrm{a}})$", "$\\underline{\\mathrm{c}} = \\dfrac{1}{2}(\\underline{\\mathrm{a}} + \\underline{\\mathrm{b}})$", "$\\underline{\\mathrm{c}} = -\\dfrac{1}{2}(\\underline{\\mathrm{b}} - \\underline{\\mathrm{a}})$", "$\\underline{\\mathrm{c}} = -\\dfrac{1}{2}(\\underline{\\mathrm{a}} - \\underline{\\mathrm{b}})$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "সিলেট ক্যাডেট কলেজ", "text": "একটি আয়তাকার ঘনবস্তুর সমগ্রতলের ক্ষেত্রফল $198$ বর্গমিটার এবং মাত্রাগুলোর অনুপাত $3 : 2 : 1$ হলে, এর আয়তন কত?", "options": ["$150$", "$158$", "$160$", "$162$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Mymensingh", "year": "2024", "text": "$4$ সে.মি. বাহুবিশিষ্ট সুষম ষড়ভুজাকার প্রিজমের ভূমির ক্ষেত্রফল কত?", "options": ["$12\\sqrt{3}$", "$18\\sqrt{3}$", "$24\\sqrt{3}$", "$28\\sqrt{3}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "সরকারি প্রমথনাথ বালিকা উচ্চ বিদ্যালয়, রাজশাহী", "text": "$5$ সে.মি. বাহু বিশিষ্ট বর্গাকার ভূমির উপর অবস্থিত একটি পিরামিডের উচ্চতা $6$ সে.মি.। এর আয়তন কত ঘন সে.মি.?", "options": ["$40$", "$50$", "$150$", "$750$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Sylhet", "year": "2024", "text": "একটি ত্রিভুজাকার প্রিজমের ভূমির বাহুগুলোর দৈর্ঘ্য যথাক্রমে $13$ সে.মি., $12$ সে.মি. ও $5$ সে.মি. এবং উচ্চতা $15$ সে.মি.। প্রিজমটির আয়তন কত?", "options": ["$30$ ঘন সে.মি.", "$60$ ঘন সে.মি.", "$450$ ঘন সে.মি.", "$510$ ঘন সে.মি."], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "ফৌজদারহাট ক্যাডেট কলেজ, চট্টগ্রাম", "text": "একটি সুষম চতুস্তলকের ধারের দৈর্ঘ্য $3$ সে.মি. হলে, এর সমগ্রতলের ক্ষেত্রফল কত বর্গ সে.মি.?", "options": ["$\\dfrac{9\\sqrt{3}}{4}$", "$\\dfrac{27}{4}$", "$9\\sqrt{3}$", "$25$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Barishal", "year": "2020", "text": "একটি সমবৃত্তভূমিক কোণকের উচ্চতা $12 \\text{ cm}$ এবং ভূমির ব্যাস $10$ সে.মি. হলে হেলানো উচ্চতা কত সে.মি.? [ব. বো. ২০; সি. বো. ১৭]", "options": ["$10$", "$11$", "$12$", "$13$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "আঞ্জুমান আদর্শ সরকারি উচ্চ বিদ্যালয়, নেত্রকোণা", "text": "একটি সমবৃত্তভূমিক কোণকের ভূমির ব্যাস $4$ সেমি এবং হেলানো উচ্চতা $6$ সেমি হলে, এর সমগ্রতলের ক্ষেত্রফল কত?", "options": ["$12\\pi$ বর্গ সেমি", "$16\\pi$ বর্গ সেমি", "$32\\pi$ বর্গ সেমি", "$40\\pi$ বর্গ সেমি"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Cumilla", "year": "2025", "text": "কোনো সমকোণী ত্রিভুজের সমকোণ সংলগ্ন বাহুদ্বয়ের দৈর্ঘ্য $4$ সে.মি. এবং $3$ সে.মি.। একে বৃহত্তর বাহুর চতুর্দিকে ঘোরালে উৎপন্ন ঘনবস্তুটির আয়তন কত ঘন সে.মি.?", "options": ["$12\\pi$", "$36\\pi$", "$48\\pi$", "$64\\pi$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Rajshahi", "year": "2025", "text": "একটি সিলিন্ডারের ভূমির ব্যাস $4$ সে.মি. এবং উচ্চতা $3$ সে.মি. হলে, এর বক্রতলের ক্ষেত্রফল কত?", "options": ["$6\\pi$ বর্গ সে.মি.", "$12\\pi$ বর্গ সে.মি.", "$18\\pi$ বর্গ সে.মি.", "$24\\pi$ বর্গ সে.মি."], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Barishal", "year": "2025", "text": "একটি গোলকের ব্যাস $8$ সে.মি. হলে এর পৃষ্ঠতলের ক্ষেত্রফল কত?", "options": ["$32\\pi$ বর্গ সে.মি.", "$64\\pi$ বর্গ সে.মি.", "$128\\pi$ বর্গ সে.মি.", "$256\\pi$ বর্গ সে.মি."], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "সিলেট ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ", "text": "একটি ফুটবলের পৃষ্ঠের ক্ষেত্রফল $400\\pi$ বর্গ সেমি হলে, বলটির ব্যাস কত সেমি?", "options": ["$200$", "$20$", "$10$", "$5$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "চট্টগ্রাম সরকারি মডেল স্কুল এন্ড কলেজ", "text": "একটি আয়তাকার লৌহ ফলকের দৈর্ঘ্য, প্রস্থ ও উচ্চতা যথাক্রমে $10$, $8$ ও $5\\dfrac{1}{2}$ সে.মি.। এই ফলকটিকে গলিয়ে $\\dfrac{1}{2}$ সে.মি. ব্যাসার্ধ বিশিষ্ট কতগুলো গোলাকার গুলি প্রস্তুত করা যাবে?", "options": ["$840$", "$480$", "$640$", "$440$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "বগুড়া ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ", "text": "$6, 8, r$ সেমি ব্যাসার্ধ বিশিষ্ট তিনটি কঠিন কাঁচের বল গলিয়ে $9$ সেমি ব্যাসার্ধবিশিষ্ট একটি কঠিন গোলকে পরিণত করা হলো। $r$ এর মান কত?", "options": ["$6$ সেমি", "$5$ সেমি", "$3$ সেমি", "$1$ সেমি"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "বগুড়া সরকারি বালিকা উচ্চ বিদ্যালয়", "text": "$2$ সে.মি. ব্যাসার্ধবিশিষ্ট একটি গোলক আকৃতির বল একটি সিলিন্ডার আকৃতির বাক্সে ঠিকভাবে এঁটে যায়। সিলিন্ডারটির অনধিকৃত অংশের আয়তন কত ঘন সে.মি.?", "options": ["$\\dfrac{\\pi}{3}$", "$\\dfrac{3\\pi}{3}$", "$\\dfrac{4\\pi}{3}$", "$\\dfrac{16\\pi}{3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Dhaka", "year": "2024", "text": "সমান উচ্চতাবিশিষ্ট একটি সিলিন্ডার ও একটি সমবৃত্তভূমিক কোণকের ভূমি সমান হলে তাদের আয়তনের অনুপাত কোনটি? [ঢা. বো. ২৪; চ. বো. ২৪]", "options": ["$1 : 2$", "$1 : 3$", "$2 : 1$", "$3 : 1$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "লায়ন্স স্কুল এন্ড কলেজ, রংপুর", "text": "একটি গোলকের ব্যাসার্ধ $3$ সে.মি. হলে—\ni. এর মহাবৃত্তের পরিসীমা $6\\pi$ সে.মি.\nii. ক্ষেত্রফল $36\\pi$ বর্গ সে.মি.\niii. আয়তন $4\\sqrt{3}$ বর্গ সে.মি.\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "advanced", "text": "![ক্যাপসুল: মোট দৈর্ঘ্য 12, দুই প্রান্তে 2 ব্যাসার্ধের অর্ধগোলক](/question-figures/ssc-higher-math/317.png)\nচিত্রের ক্যাপসুলটিতে—\ni. সিলিন্ডার আকৃতির অংশের দৈর্ঘ্য $4$।\nii. $2$টি অর্ধগোলক রয়েছে।\niii. অর্ধগোলকের ব্যাসার্ধ $2$।\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "মতিঝিল সরকারি বালিকা উচ্চ বিদ্যালয়, ঢাকা", "text": "![অর্ধগোলক BED এর উপর কোণক CBD, ভূমির কেন্দ্র A, শীর্ষ C](/question-figures/ssc-higher-math/318.png)\nচিত্রে—\n$AB = 3$ সে.মি.\n$AC = 5$ সে.মি.\ni. $ABED$ এর আয়তন $18\\pi$ ঘন সে.মি.\nii. $ABCD$ এর আয়তন $15\\pi$ ঘন সে.মি.\niii. যৌগিক ঘনবস্তুটির আয়তন $33\\pi$ ঘন সে.মি.\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "i ও iii", "ii ও iii", "i, ii ও iii"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2025", "text": "একটি সুষম চতুস্তলকের যেকোনো ধারের দৈর্ঘ্য $6$ সে.মি. এবং উচ্চতা ধারের $\\dfrac{\\sqrt{2}}{\\sqrt{3}}$ গুণ।\nচতুস্তলকের পৃষ্ঠতলের ক্ষেত্রফল কত বর্গ সে.মি.?", "options": ["$\\sqrt{3}$", "$8\\sqrt{3}$", "$12\\sqrt{3}$", "$36\\sqrt{3}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2025", "text": "একটি সুষম চতুস্তলকের যেকোনো ধারের দৈর্ঘ্য $6$ সে.মি. এবং উচ্চতা ধারের $\\dfrac{\\sqrt{2}}{\\sqrt{3}}$ গুণ।\nচতুস্তলকের আয়তন কত ঘন সে.মি.?", "options": ["$18\\sqrt{2}$", "$12\\sqrt{3}$", "$8\\sqrt{3}$", "$4\\sqrt{3}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2016", "text": "![ঘনকের ভিতরে গোলক](/question-figures/ssc-higher-math/321.png)\nগোলকের ব্যাস $=$ ঘনকের এক ধার $= 6$ সে.মি.\nগোলকের আয়তন কত ঘন সে.মি.?", "options": ["$12\\pi$", "$36\\pi$", "$72\\pi$", "$288\\pi$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "board", "board": "Chattogram", "year": "2016", "text": "![ঘনকের ভিতরে গোলক](/question-figures/ssc-higher-math/321.png)\nগোলকের ব্যাস $=$ ঘনকের এক ধার $= 6$ সে.মি.\nঘনকের অনধিকৃত অংশের আয়তন কত ঘন সে.মি.?", "options": ["$194.79$", "$152.38$", "$102.90$", "$39.40$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "text": "![বেলনের ভিতরে কোণক, কোণকের হেলানো উচ্চতা 13 cm, উচ্চতা 12 cm](/question-figures/ssc-higher-math/323.png)\nকোণকটির ভূমির ক্ষেত্রফল কত বর্গ সে.মি.?", "options": ["$78.54$", "$157.080$", "$314.160$", "$452.39$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "ঘন জ্যামিতি", "category": "school", "institution": "সিলেট সরকারি পাইলট উচ্চ বিদ্যালয়", "text": "![বেলনের ভিতরে কোণক, কোণকের হেলানো উচ্চতা 13 cm, উচ্চতা 12 cm](/question-figures/ssc-higher-math/323.png)\nবেলনটির অনধিকৃত অংশের আয়তন কত ঘন সে.মি.?", "options": ["$942.48$", "$680.68$", "$628.32$", "$314.16$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "সিলেট ক্যান্টনমেন্ট পাবলিক স্কুল এন্ড কলেজ", "text": "যদি $P(A) = 0.4$ এবং $P(B) = \\dfrac{2}{5}$ হয়, তবে $A$ ও $B$ ঘটনাদ্বয়—", "options": ["নিশ্চিত ঘটনা", "অসম্ভব ঘটনা", "বিচ্ছিন্ন ঘটনা", "সমসম্ভাব্য ঘটনা"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "কুমিল্লা মডার্ণ হাই স্কুল", "text": "একটি ছক্কা নিক্ষেপ করলে $7$ সংখ্যাটি পাওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{1}{6}$", "$\\dfrac{7}{6}$", "$0$", "$1$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "advanced", "text": "একটি ছক্কা ও তিনটি মুদ্রা একত্রে একবার নিক্ষেপ করলে নমুনা বিন্দু কতটি হবে?", "options": ["$18$টি", "$36$টি", "$48$টি", "$54$টি"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "বিএএফ শাহীন কলেজ ঢাকা", "text": "$A, B, C, D$ তলবিশিষ্ট একটি চতুস্তলককে দুইবার নিক্ষেপ করা হলে, সম্ভাবনার নমুনা বিন্দু কতটি?", "options": ["$4$", "$8$", "$16$", "$36$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Chattogram", "year": "2025", "text": "একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে $2$ দ্বারা বিভাজ্য সংখ্যা উঠার সম্ভাবনা কত?", "options": ["$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$0$", "$1$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Mymensingh", "year": "2023", "text": "একটি নিরপেক্ষ ছক্কা একবার নিক্ষেপ করা হলে প্রাপ্ত সংখ্যাটি জোড় কিন্তু $6$ দ্বারা বিভাজ্য না হওয়ার সম্ভাবনা কত হবে?", "options": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{2}{3}$", "$\\dfrac{5}{6}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Dinajpur", "year": "2017", "text": "একটি নিরপেক্ষ মুদ্রা দুইবার নিক্ষেপ করা হলে সবচেয়ে বেশিবার $T$ পাওয়ার সম্ভাবনা কত? [দি. বো. ১৭; কু. বো. ১৭]", "options": ["$\\dfrac{1}{4}$", "$\\dfrac{1}{2}$", "$\\dfrac{3}{4}$", "$1$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Jashore", "year": "2023", "text": "দুটি ছক্কা নিরপেক্ষভাবে নিক্ষেপ করা হলে ছক্কার উপরের পিঠে একই সংখ্যা না আসার সম্ভাবনা কত? [য. বো. ২৩; ব. বো. ২২; ম. বো. ২০]", "options": ["$\\dfrac{1}{6}$", "$\\dfrac{35}{36}$", "$\\dfrac{5}{6}$", "$\\dfrac{1}{36}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Rajshahi", "year": "2024", "text": "একটি মুদ্রাকে তিনবার নিক্ষেপ করা হলে হেড অপেক্ষা অধিকবার টেল আসার সম্ভাবনা কত?", "options": ["$\\dfrac{2}{3}$", "$\\dfrac{1}{2}$", "$\\dfrac{1}{8}$", "$\\dfrac{1}{6}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Rajshahi", "year": "2025", "text": "একটি ছক্কা ও একটি মুদ্রা একত্রে একবার নিক্ষেপ করলে ছক্কায় বিজোড় সংখ্যা ও মুদ্রায় $T$ আসার সম্ভাবনা কত? [রা. বো. ২৫; ব. বো. ১৬]", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{1}{4}$", "$\\dfrac{1}{6}$", "$\\dfrac{1}{12}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Sylhet", "year": "2026", "text": "$40$ থেকে $50$ এর মধ্যে একটি সংখ্যা দৈবভাবে চয়ন করলে মৌলিক সংখ্যা পাওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{2}{11}$", "$\\dfrac{3}{11}$", "$\\dfrac{3}{10}$", "$\\dfrac{4}{11}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "বিএএফ শাহীন কলেজ ঢাকা", "text": "প্রথম $25$ টি স্বাভাবিক সংখ্যার দৈবচয়নে পূর্ণবর্গ সংখ্যা আসার সম্ভাবনা কত?", "options": ["$\\dfrac{3}{25}$", "$\\dfrac{2}{3}$", "$\\dfrac{1}{5}$", "$\\dfrac{4}{25}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, বিইউএসএমএস, পার্বতীপুর, দিনাজপুর", "text": "$1$ থেকে $10$ পর্যন্ত ক্রমিক নম্বর দেয়া টিকেটগুলো ভালভাবে মিশিয়ে একটি টিকেট দৈবভাবে নিলে টিকেটটি $2$ অথবা $3$ এর গুণিতক হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{3}{20}$", "$\\dfrac{7}{10}$", "$\\dfrac{4}{5}$", "$\\dfrac{9}{10}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "বর্ডার গার্ড পাবলিক স্কুল এন্ড কলেজ, সিলেট", "text": "একটি বাক্সে $12$টি লাল বল, $16$টি সাদা বল এবং $24$টি কালো বল আছে। দৈবভাবে $1$টি বল নেওয়া হলে, বলটি লাল অথবা সাদা হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{3}{13}$", "$\\dfrac{4}{13}$", "$\\dfrac{6}{13}$", "$\\dfrac{7}{13}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Sylhet", "year": "2022", "text": "একটি থলিতে নীল বল $10$টি, সাদা বল $14$টি এবং কালো বল $18$টি আছে। দৈবভাবে একটি বল নেওয়া হলে বলটি নীল না হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{5}{21}$", "$\\dfrac{7}{21}$", "$\\dfrac{9}{21}$", "$\\dfrac{16}{21}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "আঞ্জুমান আদর্শ সরকারি উচ্চ বিদ্যালয়, নেত্রকোণা", "text": "MATHEMATICS শব্দটির অক্ষরগুলো হতে একটি বর্ণ দৈবভাবে নির্বাচন করা হলে, নির্বাচিত অক্ষরটি H অথবা M না হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{2}{11}$", "$\\dfrac{3}{11}$", "$\\dfrac{8}{11}$", "$\\dfrac{9}{11}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Mymensingh", "year": "2026", "text": "সিলেট শহরে জুন মাসে $12$ দিন বৃষ্টি হয়েছে। $15$ জুন বৃষ্টি হবার সম্ভাবনা কত?", "options": ["$\\dfrac{1}{2}$", "$\\dfrac{2}{5}$", "$\\dfrac{12}{31}$", "$\\dfrac{15}{31}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Sylhet", "year": "2023", "text": "$H$ ও $T$ পিঠবিশিষ্ট একটি মুদ্রা পরপর তিনবার নিক্ষেপে—\ni. একই ফলাফল আসার সম্ভাবনা $\\dfrac{1}{4}$\nii. বড়জোর $2$টি $H$ আসার সম্ভাবনা $\\dfrac{3}{4}$\niii. মোট নমুনা বিন্দু $8$টি\nনিচের কোনটি সঠিক?", "options": ["i ও ii", "ii ও iii", "i ও iii", "i, ii ও iii"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Dhaka", "year": "2026", "text": "একটি ঝুড়িতে $10$টি কালো, $8$টি লাল ও $14$টি হলুদ বল আছে।\nঝুড়ি হতে দৈবভাবে একটি বল নেওয়া হলে, বলটি কালো অথবা লাল হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{5}{16}$", "$\\dfrac{4}{9}$", "$\\dfrac{5}{9}$", "$\\dfrac{9}{16}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Dhaka", "year": "2026", "text": "একটি ঝুড়িতে $10$টি কালো, $8$টি লাল ও $14$টি হলুদ বল আছে।\nপ্রতিস্থাপন না করে ঝুড়ি হতে পরপর দুইটি বল তুলে নেওয়া হলে, বল দুইটি হলুদ রংয়ের হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{91}{496}$", "$\\dfrac{91}{512}$", "$\\dfrac{27}{32}$", "$\\dfrac{28}{32}$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা", "text": "একটি থলেতে $4$টি লাল, $5$টি কালো, $3$টি হলুদ বল আছে। একটি বল দৈবভাবে নেওয়া হলো।\nবলটি লাল অথবা কালো হওয়ার সম্ভাবনা কত?", "options": ["$0$", "$\\dfrac{3}{4}$", "$\\dfrac{1}{4}$", "$\\dfrac{5}{12}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "মতিঝিল মডেল স্কুল এন্ড কলেজ, ঢাকা", "text": "একটি থলেতে $4$টি লাল, $5$টি কালো, $3$টি হলুদ বল আছে। একটি বল দৈবভাবে নেওয়া হলো।\nবলটি কালো হওয়ার শতকরা সম্ভাবনা কত?", "options": ["$41.7\\%$", "$33.33\\%$", "$25\\%$", "$20\\%$"], "answer": "a"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম", "text": "একজন লোকের সিলেট হতে শ্রীমঙ্গল বাসে যাওয়ার সম্ভাবনা $\\dfrac{3}{5}$ এবং শ্রীমঙ্গল হতে হবিগঞ্জ ট্রেনে না যাওয়ার সম্ভাবনা $\\dfrac{5}{6}$।\nসিলেট হতে শ্রীমঙ্গল বাসে না যাওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{3}{5}$", "$\\dfrac{5}{6}$", "$\\dfrac{2}{5}$", "$\\dfrac{1}{6}$"], "answer": "c"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "school", "institution": "ডা. খাস্তগীর সরকারি বালিকা উচ্চ বিদ্যালয়, চট্টগ্রাম", "text": "একজন লোকের সিলেট হতে শ্রীমঙ্গল বাসে যাওয়ার সম্ভাবনা $\\dfrac{3}{5}$ এবং শ্রীমঙ্গল হতে হবিগঞ্জ ট্রেনে না যাওয়ার সম্ভাবনা $\\dfrac{5}{6}$।\nসিলেট হতে শ্রীমঙ্গল বাসে এবং শ্রীমঙ্গল হতে হবিগঞ্জ ট্রেনে যাওয়ার সম্ভাবনা কত?", "options": ["$0$", "$\\dfrac{1}{10}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$"], "answer": "b"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Dinajpur", "year": "2026", "text": "$S = \\{x \\in \\mathbb{N} : 2 < x \\leq 19\\}$\nদৈবভাবে সেট থেকে একটি সংখ্যা নির্বাচন করা হলে সংখ্যাটি মৌলিক হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{8}{18}$", "$\\dfrac{7}{18}$", "$\\dfrac{8}{17}$", "$\\dfrac{7}{17}$"], "answer": "d"},
+{"version": "bn", "level": "ssc", "subject": "Higher Math", "chapter": "সম্ভাবনা", "category": "board", "board": "Dinajpur", "year": "2026", "text": "$S = \\{x \\in \\mathbb{N} : 2 < x \\leq 19\\}$\nদৈবভাবে সেট থেকে একটি সংখ্যা নির্বাচন করলে সংখ্যাটি $2$ এবং $3$ এর গুণিতক হওয়ার সম্ভাবনা কত?", "options": ["$\\dfrac{3}{17}$", "$\\dfrac{11}{17}$", "$\\dfrac{3}{18}$", "$\\dfrac{11}{18}$"], "answer": "a"}
 ]

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Button, Input, Select, Modal, useToast } from "@/components/ui";
 import { useAuth } from "@/context/AuthContext";
+import LongList from "@/components/questions/LongList";
 import QuestionCard from "@/components/questions/QuestionCard";
 import QuestionForm from "@/components/questions/QuestionForm";
 import LoadState from "@/components/LoadState";
@@ -192,7 +193,7 @@ export default function QuestionBank() {
                 No questions here yet.
               </p>
             )}
-            {filtered.map((q) => (
+            <LongList items={filtered}>{(q) => (
               <QuestionCard key={q.id} question={q} showAnswer={showAnswers}>
                 {canEdit(q) ? (
                   <>
@@ -204,7 +205,7 @@ export default function QuestionBank() {
                   <span className="text-xs text-muted">Only the author or admin can edit this question</span>
                 )}
               </QuestionCard>
-            ))}
+            )}</LongList>
           </div>
         </>
       )}
