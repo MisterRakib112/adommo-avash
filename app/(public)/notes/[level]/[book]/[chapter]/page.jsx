@@ -69,11 +69,11 @@ function Parts({ parts, href }) {
     <section className="mt-8">
       <h2 className="mb-4 text-xl font-bold">সব ভাগ</h2>
       <ol className="divide-y divide-line rounded-2xl border border-line bg-canvas/50">
-        {parts.map(({ title, types }, i) => (
+        {parts.map(({ title, intro, types }, i) => (
           <li key={title} className="flex items-center justify-between gap-4 p-4">
             <div>
               <h3 className="font-semibold">ভাগ {bangla(i + 1)}: {title}</h3>
-              <p className="text-sm text-muted">টাইপ {bangla(types[0].number)} থেকে {bangla(types.at(-1).number)}</p>
+              <p className="text-sm text-muted">{types.length ? `টাইপ ${bangla(types[0].number)} থেকে ${bangla(types.at(-1).number)}` : intro}</p>
             </div>
             <Link href={`${href}/${i + 1}`} aria-label={`শুরু করো, ভাগ ${bangla(i + 1)}: ${title}`} className={buttonClass("primary", "md", "shrink-0")}>
               শুরু করো

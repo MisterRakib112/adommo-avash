@@ -15,20 +15,22 @@ export default function PageNumbers({ href, types, current, previous, next }) {
       <Link prefetch href={next.href} aria-label={`${next.label}: ${next.title}`} className={buttonClass("primary", "md", "ml-auto")}>
         {next.label} <span aria-hidden="true">›</span>
       </Link>
-      <ol className="flex w-full flex-wrap justify-center gap-2 pt-2">
-        {types.map(({ number, title }) => (
-          <li key={number}>
-            <Link
-              href={`${href}/${number}`}
-              aria-label={title}
-              aria-current={number === current ? "page" : undefined}
-              className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface/60 font-semibold text-muted hover:bg-ink/6 hover:text-ink aria-[current=page]:border-accent aria-[current=page]:bg-accent/20 aria-[current=page]:text-ink"
-            >
-              {bangla(number)}
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {types.length > 0 && (
+        <ol className="flex w-full flex-wrap justify-center gap-2 pt-2">
+          {types.map(({ number, title }) => (
+            <li key={number}>
+              <Link
+                href={`${href}/${number}`}
+                aria-label={title}
+                aria-current={number === current ? "page" : undefined}
+                className="flex size-11 items-center justify-center rounded-xl border border-line bg-surface/60 font-semibold text-muted hover:bg-ink/6 hover:text-ink aria-[current=page]:border-accent aria-[current=page]:bg-accent/20 aria-[current=page]:text-ink"
+              >
+                {bangla(number)}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
     </nav>
   );
 }
