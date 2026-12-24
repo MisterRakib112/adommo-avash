@@ -4,7 +4,7 @@ import { BOOKS, LEVELS } from "@/lib/notes";
 
 export const metadata = {
   title: "SSC and HSC notes, chapter by chapter | Adommo Avash",
-  description: "Short chapter-wise notes for SSC and HSC science students: physics, chemistry, biology and math.",
+  description: "Short chapter-wise notes for SSC and HSC science students: physics, chemistry, biology, math and ICT.",
 };
 
 export default function NotesPage() {

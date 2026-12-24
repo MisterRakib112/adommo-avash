@@ -5,8 +5,15 @@ const boxes = [
   [/formulas|reactions/i, "rounded-2xl border border-line bg-canvas/50 p-4 sm:p-5"],
 ];
 
-// **bold** first, then *italic* inside and around it. (?!\*) keeps ***both*** together.
+// `code` first, because nothing inside it is bold, italic or maths
 function Rich({ text }) {
+  return text.split(/`([^`]+)`/).map((part, i) =>
+    i % 2 ? <code key={i} className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[0.9em] wrap-anywhere text-ink">{part}</code> : <Bold key={i} text={part} />,
+  );
+}
+
+// Then **bold**, with *italic* inside and around it. (?!\*) keeps ***both*** together.
+function Bold({ text }) {
   return text.split(/\*\*(.+?)\*\*(?!\*)/).map((part, i) =>
     i % 2 ? <strong key={i} className="font-semibold text-ink"><Italic text={part} /></strong> : <Italic key={i} text={part} />,
   );
@@ -41,7 +48,13 @@ export default function NoteBody({ intro, sections }) {
             </ul>
           ) : (
             <div className="space-y-2 leading-relaxed text-ink/85">
-              {lines.map((line) => <p key={line}><Rich text={line} /></p>)}
+              {lines.map((line) =>
+                line.startsWith("```") ? (
+                  <pre key={line} className="overflow-x-auto rounded-xl border border-line bg-canvas/70 p-4 text-sm text-ink"><code>{line.slice(3, -3).trim()}</code></pre>
+                ) : (
+                  <p key={line}><Rich text={line} /></p>
+                ),
+              )}
             </div>
           )}
         </section>
