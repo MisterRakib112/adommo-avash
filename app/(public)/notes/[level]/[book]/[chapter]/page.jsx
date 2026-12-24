@@ -34,7 +34,7 @@ export default async function ChapterPage({ params }) {
 
   return (
     <PageTransition>
-      <article className="rounded-3xl border border-line bg-surface/60 p-5 shadow-card sm:p-8">
+      <article lang={chapter.parts && "bn"} className="rounded-3xl border border-line bg-surface/60 p-5 shadow-card sm:p-8">
         <p className="text-sm font-semibold text-accent">
           Chapter {index + 1} of {book.chapters.length}
         </p>
