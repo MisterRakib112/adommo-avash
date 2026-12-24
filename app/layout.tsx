@@ -24,8 +24,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // data-scroll-behavior: a new page opens at the top at once, only same-page links scroll smoothly
   return (
-    <html lang="en" className={`${sora.variable} ${bangla.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${bangla.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col"><Providers>{children}</Providers></body>
     </html>
   );
