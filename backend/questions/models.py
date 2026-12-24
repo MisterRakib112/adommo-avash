@@ -6,10 +6,10 @@ from academics.models import Level, Version
 # Which categories (sections) each level has. "All" is a view in the frontend, not a category.
 CATEGORIES = {
     "ssc": ["board", "school", "advanced"],
-    "hsc": ["board", "college", "varsity"],
+    "hsc": ["board", "college", "varsity", "advanced"],
 }
-# Parts that are switched on today. HSC and CQ have their place but are "coming soon".
-ENABLED_LEVELS = {"ssc"}
+# Parts that are switched on today. CQ has its place but is "coming soon".
+ENABLED_LEVELS = {"ssc", "hsc"}
 ENABLED_TYPES = {"mcq"}
 
 # Difficulty is measured, not chosen: see Question.difficulty

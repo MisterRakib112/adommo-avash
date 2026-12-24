@@ -156,7 +156,7 @@ export default function QuestionBank() {
         <>
           {/* Filters */}
           <div className="grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Input label="Search" name="search" placeholder={category === "school" ? "Question, chapter or school" : "Question or chapter"}
+            <Input label="Search" name="search" placeholder={["school", "college", "varsity"].includes(category) ? `Question, chapter or ${category}` : "Question or chapter"}
               value={filters.search} onChange={(e) => setFilter("search", e.target.value)} />
             <Select label="Subject" name="subjectFilter" value={filters.subject} placeholder="All subjects"
               onChange={(e) => setFilters((f) => ({ ...f, subject: e.target.value, chapter: "" }))}
@@ -169,7 +169,7 @@ export default function QuestionBank() {
               <Select label="Board" name="boardFilter" value={filters.board} onChange={(e) => setFilter("board", e.target.value)}
                 placeholder="All boards" options={BOARDS.map((b) => ({ value: b, label: b }))} />
             )}
-            {(category === "board" || category === "school") && (
+            {["board", "school", "college"].includes(category) && (
               <Select label="Year" name="yearFilter" value={filters.year} onChange={(e) => setFilter("year", e.target.value)}
                 placeholder="All years" options={YEARS.map((y) => ({ value: y, label: y }))} />
             )}

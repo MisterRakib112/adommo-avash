@@ -4,9 +4,12 @@ import { Modal, Input, Select, Textarea, Button } from "@/components/ui";
 import QuestionCard from "@/components/questions/QuestionCard";
 import SymbolToolbar from "@/components/math/SymbolToolbar";
 import { insertAtCursor } from "@/lib/insertAtCursor";
-import { LEVELS, VERSIONS, BOARDS, YEARS, levelOf, subjectAtLevel } from "@/lib/questionConfig";
+import { LEVELS, VERSIONS, BOARDS, YEARS, categoryLabel, levelOf, subjectAtLevel } from "@/lib/questionConfig";
 import { fieldErrors } from "@/lib/api";
 import { MIN_ATTEMPTS } from "@/lib/difficulty";
+
+// Sections where the question comes from a named place
+const FROM_INSTITUTION = ["school", "college", "varsity"];
 
 // Add or edit one MCQ.
 // - initial:  the question to edit, or { version, level, category } from the tab the user is on
@@ -61,6 +64,12 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
     setQ((x) => ({ ...x, category, board: "", year: "", institution: "" }));
   }
 
+  // Sections and subjects differ per level
+  function changeLevel(level) {
+    setQ((x) => ({ ...x, level, subject: "" }));
+    changeCategory(levelOf(level).categories[0].value);
+  }
+
   // After the first save attempt, errors are re-checked on every change,
   // so each message disappears as soon as the field is fixed.
   const errors = { ...(serverError?.fields ?? {}), ...(tried ? findErrors(q) : {}) };
@@ -97,7 +106,7 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
         <div className="grid gap-3 sm:grid-cols-3">
           <Select label="Version" name="version" value={q.version} onChange={(e) => set("version", e.target.value)}
             options={VERSIONS.map((v) => ({ value: v.value, label: v.label }))} />
-          <Select label="Level" name="level" value={q.level} onChange={(e) => set("level", e.target.value)}
+          <Select label="Level" name="level" value={q.level} onChange={(e) => changeLevel(e.target.value)}
             options={LEVELS.filter((l) => l.enabled).map((l) => ({ value: l.value, label: l.label }))}
             disabled={isEdit} />
           <Select label="Section" name="category" value={q.category} onChange={(e) => changeCategory(e.target.value)}
@@ -112,12 +121,16 @@ export default function QuestionForm({ open, onClose, initial, subjects, chapter
               placeholder="Select year" options={YEARS.map((y) => ({ value: y, label: y }))} error={errors.year} />
           </div>
         )}
-        {q.category === "school" && (
+        {FROM_INSTITUTION.includes(q.category) && (
           <div className="grid gap-3 sm:grid-cols-2">
-            <Input label="School name" name="institution" value={q.institution}
+            <Input label={`${categoryLabel(q.level, q.category)} name`} name="institution" value={q.institution}
+              placeholder={q.category === "varsity" ? "e.g. BUET 24-25" : undefined}
               onChange={(e) => set("institution", e.target.value)} error={errors.institution} />
-            <Select label="Year (optional)" name="year" value={q.year} onChange={(e) => set("year", e.target.value)}
-              placeholder="Not known" options={YEARS.map((y) => ({ value: y, label: y }))} />
+            {/* An admission test has a session (24-25), which is written with the name */}
+            {q.category !== "varsity" && (
+              <Select label="Year (optional)" name="year" value={q.year} onChange={(e) => set("year", e.target.value)}
+                placeholder="Not known" options={YEARS.map((y) => ({ value: y, label: y }))} />
+            )}
           </div>
         )}
 
@@ -189,7 +202,7 @@ function findErrors(q) {
     if (!q.board) e.board = "Select the board";
     if (!q.year) e.year = "Select the year";
   }
-  if (q.category === "school" && !q.institution.trim()) e.institution = "Write the school name";
+  if (FROM_INSTITUTION.includes(q.category) && !q.institution.trim()) e.institution = `Write the ${q.category} name`;
   if (!q.subject) e.subject = "Select a subject";
   if (!q.chapter.trim()) e.chapter = "Write the chapter name";
   if (!q.text.trim()) e.text = "Write the question";

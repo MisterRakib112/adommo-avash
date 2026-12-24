@@ -1,4 +1,4 @@
-"""The questions of seed/questions.json and the migration that put them on the live site."""
+"""The question files in seed/ and the migrations that put them on the live site."""
 import json
 import re
 from importlib import import_module
@@ -12,13 +12,18 @@ from django.utils import timezone
 from academics.models import Subject
 from accounts.models import User
 from exams.models import Exam, ExamQuestion
-from questions.models import Question
-from questions.seed import FILE
+from questions.models import McqOption, Question
+from questions.seed import HSC_STRAIGHT_LINE, SEED_DIR, SSC_HIGHER_MATH
 from questions.serializers import QuestionSerializer
 
 from .test_api import ADMIN, Base
 
 FIGURE = re.compile(r"!\[[^\]]+\]\((/question-figures/[\w/.-]+)\)")
+
+
+
+def rows(file):
+    return json.loads((SEED_DIR / file).read_text(encoding="utf-8"))
 
 
 class SeedQuestionTests(Base):
@@ -29,18 +34,28 @@ class SeedQuestionTests(Base):
             self.assertTrue(form.is_valid(), (q.text, form.errors))
 
     def test_every_figure_exists(self):
-        found = FIGURE.findall(FILE.read_text(encoding="utf-8"))
-        self.assertEqual(FILE.read_text(encoding="utf-8").count("!["), len(found))
+        text = "".join((SEED_DIR / file).read_text(encoding="utf-8") for file in (SSC_HIGHER_MATH, HSC_STRAIGHT_LINE))
+        found = FIGURE.findall(text)
+        self.assertEqual(text.count("!["), len(found))
         for path in found:
             self.assertTrue(Path(settings.BASE_DIR).parent.joinpath("public", path[1:]).is_file(), path)
 
     def test_bank_shows_them_in_the_order_of_the_file(self):
         self.login(ADMIN)
-        rows = self.client.get("/api/questions/?version=bn").json()
-        self.assertEqual([q["text"] for q in rows], [q["text"] for q in json.loads(FILE.read_text(encoding="utf-8"))])
+        for level, file in (("ssc", SSC_HIGHER_MATH), ("hsc", HSC_STRAIGHT_LINE)):
+            bank = self.client.get(f"/api/questions/?version=bn&level={level}").json()
+            self.assertEqual([q["text"] for q in bank], [q["text"] for q in rows(file)])
 
 
-class ReplaceDemoTests(Base):
+class MigrationTests(Base):
+    def test_straight_line_adds_only_its_own_file(self):
+        Question.objects.filter(level="hsc").delete()
+        before = set(Question.objects.values_list("id", flat=True))
+        import_module("questions.migrations.0003_hsc_straight_line").add_straight_line(apps, None)
+        new = Question.objects.exclude(id__in=before)
+        self.assertEqual((new.count(), new.filter(level="hsc", chapter="সরলরেখা").count()), (284, 284))
+        self.assertEqual(McqOption.objects.filter(question__in=new, is_correct=True).count(), 284)
+
     def test_demo_questions_go_and_other_questions_stay(self):
         migration = import_module("questions.migrations.0002_replace_demo_questions")
         Question.objects.filter(created_by=None).delete()
@@ -54,5 +69,5 @@ class ReplaceDemoTests(Base):
         migration.replace_demo(apps, None)
 
         new = Question.objects.filter(created_by=None).exclude(chapter="Demo")
-        self.assertEqual(new.count(), len(json.loads(FILE.read_text(encoding="utf-8"))))
+        self.assertEqual(new.count(), len(rows(SSC_HIGHER_MATH)))
         self.assertEqual(set(Question.objects.exclude(id__in=new).values_list("id", flat=True)), own | {demo[0].id})

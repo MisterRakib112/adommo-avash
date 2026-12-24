@@ -228,7 +228,10 @@ class QuestionTests(Base):
         self.login(KARIM)
         self.assertEqual(self.client.post("/api/questions/", mcq(), format="json").status_code, 201)
         self.assertIn("board", self.client.post("/api/questions/", mcq(board=""), format="json").json())
-        self.assertIn("level", self.client.post("/api/questions/", mcq(level="hsc"), format="json").json())  # coming soon
+        self.assertEqual(self.client.post("/api/questions/", mcq(level="hsc"), format="json").status_code, 201)
+        self.assertIn("category", self.client.post("/api/questions/", mcq(level="hsc", category="school"), format="json").json())
+        self.assertIn("institution", self.client.post("/api/questions/", mcq(level="hsc", category="varsity"), format="json").json())
+        self.assertIn("type", self.client.post("/api/questions/", mcq(type="cq"), format="json").json())  # coming soon
         self.assertIn("subject", self.client.post("/api/questions/", mcq(subject="Chemistry"), format="json").json())  # not his subject
         dup = mcq()
         dup["options"][1]["text"] = "N"
