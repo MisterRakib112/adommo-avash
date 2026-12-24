@@ -54,24 +54,6 @@ $\cos\theta = \frac{2}{14} = \frac{1}{7}$, so $\theta \approx 81.8^\circ$.
 ৩. **ধাপে ধাপে** অংশে বাঁ পাশে নিয়ম, ডান পাশে একটি ছোট নমুনা আছে। দুইটি মিলিয়ে পড়ো।
 ৪. এবার **এই টাইপের ম্যাথ** খাতায় করো।
 
-## সব ভাগ
-- [ভাগ ১: বিন্দু ও দূরত্ব](/notes/hsc/higher-math-1st-paper/straight-line/1)
-- [ভাগ ২: পোলার স্থানাঙ্ক](/notes/hsc/higher-math-1st-paper/straight-line/2)
-- [ভাগ ৩: অন্তর্বিভক্তি ও বহির্বিভক্তি](/notes/hsc/higher-math-1st-paper/straight-line/3)
-- [ভাগ ৪: সামান্তরিক ও ভরকেন্দ্র](/notes/hsc/higher-math-1st-paper/straight-line/4)
-- [ভাগ ৫: ক্ষেত্রফল](/notes/hsc/higher-math-1st-paper/straight-line/5)
-- [ভাগ ৬: সমরেখ ও ক্ষেত্রফলের শর্টকাট](/notes/hsc/higher-math-1st-paper/straight-line/6)
-- [ভাগ ৭: সঞ্চারপথ](/notes/hsc/higher-math-1st-paper/straight-line/7)
-- [ভাগ ৮: ঢাল ও সরলরেখার সমীকরণ](/notes/hsc/higher-math-1st-paper/straight-line/8)
-- [ভাগ ৯: অক্ষের সমান্তরাল ও ছেদক আকার](/notes/hsc/higher-math-1st-paper/straight-line/9)
-- [ভাগ ১০: ছেদক অংশের শর্ত ও লম্ব আকার](/notes/hsc/higher-math-1st-paper/straight-line/10)
-- [ভাগ ১১: রেখা দিয়ে গঠিত আকৃতি](/notes/hsc/higher-math-1st-paper/straight-line/11)
-- [ভাগ ১২: সমান্তরাল ও লম্ব রেখা](/notes/hsc/higher-math-1st-paper/straight-line/12)
-- [ভাগ ১৩: কোণ, সমবিন্দু ও ত্রিভুজের কেন্দ্র](/notes/hsc/higher-math-1st-paper/straight-line/13)
-- [ভাগ ১৪: লম্ব দূরত্ব](/notes/hsc/higher-math-1st-paper/straight-line/14)
-- [ভাগ ১৫: কোণের সমদ্বিখণ্ডক](/notes/hsc/higher-math-1st-paper/straight-line/15)
-- [ভাগ ১৬: প্রতিবিম্ব](/notes/hsc/higher-math-1st-paper/straight-line/16)
-
 ## এক নজরে মূল কথা
 - রেখাটি x অক্ষের ধনাত্মক দিকের সঙ্গে $\theta$ কোণ করলে তার **ঢাল** $m = \tan\theta$।
 - **সমান্তরাল রেখার** ঢাল সমান। **লম্ব রেখার** ক্ষেত্রে $m_1m_2 = -1$।
@@ -97,134 +79,134 @@ $d = \frac{|3 \times 2 + 4 \times 1 - 5|}{\sqrt{3^2 + 4^2}} = \frac{5}{5} = 1$ �
 প্রশ্নে কী লেখা আছে দেখে টাইপ খুঁজে নাও। টাইপের নম্বরে চাপ দিলে সেই টাইপটি খুলবে।
 ### [ভাগ ১: বিন্দু ও দূরত্ব](/notes/hsc/higher-math-1st-paper/straight-line/1)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [১](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-১) | x অক্ষ বা y অক্ষ থেকে বিন্দুর দূরত্ব | কোটি বা ভুজের পরমমান নাও |
-| [২](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-২) | দুইটি বিন্দুর মধ্যকার দূরত্ব | দূরত্বের সূত্র বসাও |
-| [৩](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৩) | তিনটি বিন্দু একই সরলরেখায় | AB, BC, AC বের করো |
-| [৪](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৪) | সমদ্বিবাহু, সমবাহু বা সমকোণী ত্রিভুজের শীর্ষ | তিন বাহু বের করো |
-| [৫](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৫) | সামান্তরিক, আয়ত, রম্বস বা বর্গের শীর্ষ | চার বাহু ও দুই কর্ণ বের করো |
-| [৬](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৬) | বিন্দুগুলো একটি বৃত্তের উপর, কেন্দ্র দেওয়া | কেন্দ্র থেকে প্রতিটির দূরত্ব বের করো |
-| [৭](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৭) | ব্যাসার্ধ, কেন্দ্র ও জ্যা এর মধ্যবিন্দু দেওয়া | কেন্দ্র থেকে মধ্যবিন্দুর দূরত্ব বের করো |
-| [৮](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৮) | সমবাহু ত্রিভুজের দুই শীর্ষ দেওয়া, তৃতীয়টি চাই | তৃতীয় শীর্ষ $(x,y)$ ধরো |
-| [৯](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-৯) | একটি বিন্দু দুইটি বিন্দু থেকে সমদূরবর্তী | দুই দূরত্ব সমান লেখো |
-| [১০](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-১০) | দূরত্ব দেওয়া, ভুজ বা কোটি অজানা | বিন্দুটি এক চলকে ধরো |
-| [১১](/notes/hsc/higher-math-1st-paper/straight-line/1#টাইপ-১১) | অক্ষ থেকে দূরত্ব ও বিন্দু থেকে দূরত্ব সমান | পরমমান = দূরত্বের সূত্র |
+| [১](/notes/hsc/higher-math-1st-paper/straight-line/1/1) | x অক্ষ বা y অক্ষ থেকে বিন্দুর দূরত্ব | কোটি বা ভুজের পরমমান নাও |
+| [২](/notes/hsc/higher-math-1st-paper/straight-line/1/2) | দুইটি বিন্দুর মধ্যকার দূরত্ব | দূরত্বের সূত্র বসাও |
+| [৩](/notes/hsc/higher-math-1st-paper/straight-line/1/3) | তিনটি বিন্দু একই সরলরেখায় | AB, BC, AC বের করো |
+| [৪](/notes/hsc/higher-math-1st-paper/straight-line/1/4) | সমদ্বিবাহু, সমবাহু বা সমকোণী ত্রিভুজের শীর্ষ | তিন বাহু বের করো |
+| [৫](/notes/hsc/higher-math-1st-paper/straight-line/1/5) | সামান্তরিক, আয়ত, রম্বস বা বর্গের শীর্ষ | চার বাহু ও দুই কর্ণ বের করো |
+| [৬](/notes/hsc/higher-math-1st-paper/straight-line/1/6) | বিন্দুগুলো একটি বৃত্তের উপর, কেন্দ্র দেওয়া | কেন্দ্র থেকে প্রতিটির দূরত্ব বের করো |
+| [৭](/notes/hsc/higher-math-1st-paper/straight-line/1/7) | ব্যাসার্ধ, কেন্দ্র ও জ্যা এর মধ্যবিন্দু দেওয়া | কেন্দ্র থেকে মধ্যবিন্দুর দূরত্ব বের করো |
+| [৮](/notes/hsc/higher-math-1st-paper/straight-line/1/8) | সমবাহু ত্রিভুজের দুই শীর্ষ দেওয়া, তৃতীয়টি চাই | তৃতীয় শীর্ষ $(x,y)$ ধরো |
+| [৯](/notes/hsc/higher-math-1st-paper/straight-line/1/9) | একটি বিন্দু দুইটি বিন্দু থেকে সমদূরবর্তী | দুই দূরত্ব সমান লেখো |
+| [১০](/notes/hsc/higher-math-1st-paper/straight-line/1/10) | দূরত্ব দেওয়া, ভুজ বা কোটি অজানা | বিন্দুটি এক চলকে ধরো |
+| [১১](/notes/hsc/higher-math-1st-paper/straight-line/1/11) | অক্ষ থেকে দূরত্ব ও বিন্দু থেকে দূরত্ব সমান | পরমমান = দূরত্বের সূত্র |
 ### [ভাগ ২: পোলার স্থানাঙ্ক](/notes/hsc/higher-math-1st-paper/straight-line/2)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [১২](/notes/hsc/higher-math-1st-paper/straight-line/2#টাইপ-১২) | $(r,\theta)$ বিন্দু দেওয়া, কার্তেসীয় স্থানাঙ্ক চাই | $x=r\cos\theta,~y=r\sin\theta$ |
-| [১৩](/notes/hsc/higher-math-1st-paper/straight-line/2#টাইপ-১৩) | $(x,y)$ বিন্দু দেওয়া, পোলার স্থানাঙ্ক চাই | $r$ বের করো, তারপর চতুর্ভাগ দেখো |
-| [১৪](/notes/hsc/higher-math-1st-paper/straight-line/2#টাইপ-১৪) | $x,y$ এর সমীকরণ দেওয়া, পোলার সমীকরণ চাই | $x,y$ এর জায়গায় $r,\theta$ বসাও |
-| [১৫](/notes/hsc/higher-math-1st-paper/straight-line/2#টাইপ-১৫) | $r,\theta$ এর সমীকরণ দেওয়া, কার্তেসীয় সমীকরণ চাই | $r\cos\theta,~r\sin\theta$ বা $r^{2}$ তৈরি করো |
-| [১৬](/notes/hsc/higher-math-1st-paper/straight-line/2#টাইপ-১৬) | দুইটি পোলার বিন্দুর মধ্যবর্তী দূরত্ব | পোলার দূরত্বের সূত্র বসাও |
+| [১২](/notes/hsc/higher-math-1st-paper/straight-line/2/12) | $(r,\theta)$ বিন্দু দেওয়া, কার্তেসীয় স্থানাঙ্ক চাই | $x=r\cos\theta,~y=r\sin\theta$ |
+| [১৩](/notes/hsc/higher-math-1st-paper/straight-line/2/13) | $(x,y)$ বিন্দু দেওয়া, পোলার স্থানাঙ্ক চাই | $r$ বের করো, তারপর চতুর্ভাগ দেখো |
+| [১৪](/notes/hsc/higher-math-1st-paper/straight-line/2/14) | $x,y$ এর সমীকরণ দেওয়া, পোলার সমীকরণ চাই | $x,y$ এর জায়গায় $r,\theta$ বসাও |
+| [১৫](/notes/hsc/higher-math-1st-paper/straight-line/2/15) | $r,\theta$ এর সমীকরণ দেওয়া, কার্তেসীয় সমীকরণ চাই | $r\cos\theta,~r\sin\theta$ বা $r^{2}$ তৈরি করো |
+| [১৬](/notes/hsc/higher-math-1st-paper/straight-line/2/16) | দুইটি পোলার বিন্দুর মধ্যবর্তী দূরত্ব | পোলার দূরত্বের সূত্র বসাও |
 ### [ভাগ ৩: অন্তর্বিভক্তি ও বহির্বিভক্তি](/notes/hsc/higher-math-1st-paper/straight-line/3)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [১৭](/notes/hsc/higher-math-1st-paper/straight-line/3#টাইপ-১৭) | রেখাংশকে দেওয়া অনুপাতে অন্তর্বিভক্ত করে | যোগের সূত্র বসাও |
-| [১৮](/notes/hsc/higher-math-1st-paper/straight-line/3#টাইপ-১৮) | রেখাংশকে সমান তিন ভাগে ভাগ করে | অনুপাত $1:2$ ও $2:1$ নাও |
-| [১৯](/notes/hsc/higher-math-1st-paper/straight-line/3#টাইপ-১৯) | রেখাংশকে বহির্বিভক্ত করে, বা বর্ধিত করা হয় | বিয়োগের সূত্র বসাও |
-| [২০](/notes/hsc/higher-math-1st-paper/straight-line/3#টাইপ-২০) | একটি বিন্দু রেখাংশকে কী অনুপাতে বিভক্ত করে | অনুপাত $k:1$ ধরো |
-| [২১](/notes/hsc/higher-math-1st-paper/straight-line/3#টাইপ-২১) | x অক্ষ বা y অক্ষ রেখাংশকে কী অনুপাতে বিভক্ত করে | কোটির বা ভুজের অনুপাত নাও |
-| [২২](/notes/hsc/higher-math-1st-paper/straight-line/3#টাইপ-২২) | $ax+by+c=0$ রেখা কী অনুপাতে বিভক্ত করে | বিভাজন বিন্দু $k$ দিয়ে লিখে রেখায় বসাও |
+| [১৭](/notes/hsc/higher-math-1st-paper/straight-line/3/17) | রেখাংশকে দেওয়া অনুপাতে অন্তর্বিভক্ত করে | যোগের সূত্র বসাও |
+| [১৮](/notes/hsc/higher-math-1st-paper/straight-line/3/18) | রেখাংশকে সমান তিন ভাগে ভাগ করে | অনুপাত $1:2$ ও $2:1$ নাও |
+| [১৯](/notes/hsc/higher-math-1st-paper/straight-line/3/19) | রেখাংশকে বহির্বিভক্ত করে, বা বর্ধিত করা হয় | বিয়োগের সূত্র বসাও |
+| [২০](/notes/hsc/higher-math-1st-paper/straight-line/3/20) | একটি বিন্দু রেখাংশকে কী অনুপাতে বিভক্ত করে | অনুপাত $k:1$ ধরো |
+| [২১](/notes/hsc/higher-math-1st-paper/straight-line/3/21) | x অক্ষ বা y অক্ষ রেখাংশকে কী অনুপাতে বিভক্ত করে | কোটির বা ভুজের অনুপাত নাও |
+| [২২](/notes/hsc/higher-math-1st-paper/straight-line/3/22) | $ax+by+c=0$ রেখা কী অনুপাতে বিভক্ত করে | বিভাজন বিন্দু $k$ দিয়ে লিখে রেখায় বসাও |
 ### [ভাগ ৪: সামান্তরিক ও ভরকেন্দ্র](/notes/hsc/higher-math-1st-paper/straight-line/4)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [২৩](/notes/hsc/higher-math-1st-paper/straight-line/4#টাইপ-২৩) | সামান্তরিকের তিনটি শীর্ষ দেওয়া, চতুর্থটি চাই | পাশের দুই শীর্ষ যোগ, বিপরীতটি বিয়োগ |
-| [২৪](/notes/hsc/higher-math-1st-paper/straight-line/4#টাইপ-২৪) | রম্বস বা বর্গের তিন শীর্ষ দেওয়া, ক্ষেত্রফলও চাই | চতুর্থ শীর্ষ বের করো, তারপর ক্ষেত্রফল |
-| [২৫](/notes/hsc/higher-math-1st-paper/straight-line/4#টাইপ-২৫) | প্রশ্নে “ভরকেন্দ্র” বা সমান ক্ষেত্রফলের তিন ত্রিভুজ | তিন শীর্ষের গড় নাও |
-| [২৬](/notes/hsc/higher-math-1st-paper/straight-line/4#টাইপ-২৬) | ত্রিভুজের তিন বাহুর মধ্যবিন্দু দেওয়া, শীর্ষ চাই | পাশের দুই মধ্যবিন্দু যোগ, বিপরীতটি বিয়োগ |
-| [২৭](/notes/hsc/higher-math-1st-paper/straight-line/4#টাইপ-২৭) | MCQ: মধ্যবিন্দু, সমান ভাগ বা অনুপাত থেকে বিন্দু | ভুজ ও কোটি কত বদলায়, বের করো |
+| [২৩](/notes/hsc/higher-math-1st-paper/straight-line/4/23) | সামান্তরিকের তিনটি শীর্ষ দেওয়া, চতুর্থটি চাই | পাশের দুই শীর্ষ যোগ, বিপরীতটি বিয়োগ |
+| [২৪](/notes/hsc/higher-math-1st-paper/straight-line/4/24) | রম্বস বা বর্গের তিন শীর্ষ দেওয়া, ক্ষেত্রফলও চাই | চতুর্থ শীর্ষ বের করো, তারপর ক্ষেত্রফল |
+| [২৫](/notes/hsc/higher-math-1st-paper/straight-line/4/25) | প্রশ্নে “ভরকেন্দ্র” বা সমান ক্ষেত্রফলের তিন ত্রিভুজ | তিন শীর্ষের গড় নাও |
+| [২৬](/notes/hsc/higher-math-1st-paper/straight-line/4/26) | ত্রিভুজের তিন বাহুর মধ্যবিন্দু দেওয়া, শীর্ষ চাই | পাশের দুই মধ্যবিন্দু যোগ, বিপরীতটি বিয়োগ |
+| [২৭](/notes/hsc/higher-math-1st-paper/straight-line/4/27) | MCQ: মধ্যবিন্দু, সমান ভাগ বা অনুপাত থেকে বিন্দু | ভুজ ও কোটি কত বদলায়, বের করো |
 ### [ভাগ ৫: ক্ষেত্রফল](/notes/hsc/higher-math-1st-paper/straight-line/5)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [২৮](/notes/hsc/higher-math-1st-paper/straight-line/5#টাইপ-২৮) | ত্রিভুজের তিন শীর্ষ দেওয়া, ক্ষেত্রফল চাই | শীর্ষগুলো পাশাপাশি লিখে আড়াআড়ি গুণ |
-| [২৯](/notes/hsc/higher-math-1st-paper/straight-line/5#টাইপ-২৯) | শীর্ষ থেকে বিপরীত বাহুর উপর লম্বের দৈর্ঘ্য চাই | ক্ষেত্রফল ও ভূমি, দুইটিই বের করো |
-| [৩০](/notes/hsc/higher-math-1st-paper/straight-line/5#টাইপ-৩০) | চতুর্ভুজের চার শীর্ষ দেওয়া, ক্ষেত্রফলের কথা আছে | শীর্ষগুলো ঘুরে আসার ক্রমে সাজাও |
-| [৩১](/notes/hsc/higher-math-1st-paper/straight-line/5#টাইপ-৩১) | ত্রিভুজের ক্ষেত্রফল দেওয়া, শীর্ষে x, y বা t আছে | ক্ষেত্রফলের সূত্র = দেওয়া মান |
-| [৩২](/notes/hsc/higher-math-1st-paper/straight-line/5#টাইপ-৩২) | “p বর্জিত” বা “সবচেয়ে বড় মান” প্রমাণ | সারি বিয়োগ করে নির্ণায়ক ছোট করো |
+| [২৮](/notes/hsc/higher-math-1st-paper/straight-line/5/28) | ত্রিভুজের তিন শীর্ষ দেওয়া, ক্ষেত্রফল চাই | শীর্ষগুলো পাশাপাশি লিখে আড়াআড়ি গুণ |
+| [২৯](/notes/hsc/higher-math-1st-paper/straight-line/5/29) | শীর্ষ থেকে বিপরীত বাহুর উপর লম্বের দৈর্ঘ্য চাই | ক্ষেত্রফল ও ভূমি, দুইটিই বের করো |
+| [৩০](/notes/hsc/higher-math-1st-paper/straight-line/5/30) | চতুর্ভুজের চার শীর্ষ দেওয়া, ক্ষেত্রফলের কথা আছে | শীর্ষগুলো ঘুরে আসার ক্রমে সাজাও |
+| [৩১](/notes/hsc/higher-math-1st-paper/straight-line/5/31) | ত্রিভুজের ক্ষেত্রফল দেওয়া, শীর্ষে x, y বা t আছে | ক্ষেত্রফলের সূত্র = দেওয়া মান |
+| [৩২](/notes/hsc/higher-math-1st-paper/straight-line/5/32) | “p বর্জিত” বা “সবচেয়ে বড় মান” প্রমাণ | সারি বিয়োগ করে নির্ণায়ক ছোট করো |
 ### [ভাগ ৬: সমরেখ ও ক্ষেত্রফলের শর্টকাট](/notes/hsc/higher-math-1st-paper/straight-line/6)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৩৩](/notes/hsc/higher-math-1st-paper/straight-line/6#টাইপ-৩৩) | MCQ: তিন শীর্ষ থেকে দ্রুত ক্ষেত্রফল চাই | একটি শীর্ষ সব শীর্ষ থেকে বিয়োগ |
-| [৩৪](/notes/hsc/higher-math-1st-paper/straight-line/6#টাইপ-৩৪) | ত্রিভুজের শীর্ষ পোলার স্থানাঙ্কে দেওয়া | দুই বাহু ও মাঝের কোণ বের করো |
-| [৩৫](/notes/hsc/higher-math-1st-paper/straight-line/6#টাইপ-৩৫) | “সমরেখ হবে” বা “সমরেখ হলে”, সঙ্গে a বা t | নির্ণায়ক = 0, অথবা ঢাল সমান |
-| [৩৬](/notes/hsc/higher-math-1st-paper/straight-line/6#টাইপ-৩৬) | বাহু বা মধ্যমার মধ্যবিন্দু দেওয়া, ক্ষেত্রফল চাই | ছোট ত্রিভুজ বের করে 4 বা 16 গুণ |
-| [৩৭](/notes/hsc/higher-math-1st-paper/straight-line/6#টাইপ-৩৭) | চার বিন্দু দেওয়া, AB রেখা CD কে বিভক্ত করে | ছেদবিন্দু k দিয়ে লিখে সমরেখের শর্ত |
+| [৩৩](/notes/hsc/higher-math-1st-paper/straight-line/6/33) | MCQ: তিন শীর্ষ থেকে দ্রুত ক্ষেত্রফল চাই | একটি শীর্ষ সব শীর্ষ থেকে বিয়োগ |
+| [৩৪](/notes/hsc/higher-math-1st-paper/straight-line/6/34) | ত্রিভুজের শীর্ষ পোলার স্থানাঙ্কে দেওয়া | দুই বাহু ও মাঝের কোণ বের করো |
+| [৩৫](/notes/hsc/higher-math-1st-paper/straight-line/6/35) | “সমরেখ হবে” বা “সমরেখ হলে”, সঙ্গে a বা t | নির্ণায়ক = 0, অথবা ঢাল সমান |
+| [৩৬](/notes/hsc/higher-math-1st-paper/straight-line/6/36) | বাহু বা মধ্যমার মধ্যবিন্দু দেওয়া, ক্ষেত্রফল চাই | ছোট ত্রিভুজ বের করে 4 বা 16 গুণ |
+| [৩৭](/notes/hsc/higher-math-1st-paper/straight-line/6/37) | চার বিন্দু দেওয়া, AB রেখা CD কে বিভক্ত করে | ছেদবিন্দু k দিয়ে লিখে সমরেখের শর্ত |
 ### [ভাগ ৭: সঞ্চারপথ](/notes/hsc/higher-math-1st-paper/straight-line/7)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৩৮](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৩৮) | একটি বিন্দু থেকে দূরত্ব সব সময় একই | P(x, y) ধরে দূরত্ব = দেওয়া মান |
-| [৩৯](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৩৯) | “অক্ষ থেকে দূরত্ব … এর তিন গুণ, অর্ধেক, সমান” | প্রশ্নের বাক্যটি সমীকরণে লেখো |
-| [৪০](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৪০) | দুই বিন্দু থেকে দূরত্বের অনুপাত বা বর্গের অন্তর | PA ও PB দিয়ে শর্তটি লেখো |
-| [৪১](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৪১) | চলমান বিন্দু দিয়ে তৈরি ত্রিভুজের ক্ষেত্রফল স্থির | ক্ষেত্রফলের সূত্রে (x, y) বসাও |
-| [৪২](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৪২) | চলমান বিন্দুতে সমকোণ বা সমকোণী ত্রিভুজ | পিথাগোরাস: AB² = PA² + PB² |
-| [৪৩](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৪৩) | একটি বিন্দু ও একটি রেখা থেকে সমান দূরে | বিন্দুর দূরত্ব = রেখার লম্ব দূরত্ব |
-| [৪৪](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৪৪) | “t পরিবর্তনশীল হলে” বিন্দুটির সঞ্চারপথ | x = …, y = … লিখে t সরাও |
-| [৪৫](/notes/hsc/higher-math-1st-paper/straight-line/7#টাইপ-৪৫) | x, y তে cos θ, sin θ, sec θ বা tan θ আছে | অনুপাত দুইটি একা করে বর্গ করো |
+| [৩৮](/notes/hsc/higher-math-1st-paper/straight-line/7/38) | একটি বিন্দু থেকে দূরত্ব সব সময় একই | P(x, y) ধরে দূরত্ব = দেওয়া মান |
+| [৩৯](/notes/hsc/higher-math-1st-paper/straight-line/7/39) | “অক্ষ থেকে দূরত্ব … এর তিন গুণ, অর্ধেক, সমান” | প্রশ্নের বাক্যটি সমীকরণে লেখো |
+| [৪০](/notes/hsc/higher-math-1st-paper/straight-line/7/40) | দুই বিন্দু থেকে দূরত্বের অনুপাত বা বর্গের অন্তর | PA ও PB দিয়ে শর্তটি লেখো |
+| [৪১](/notes/hsc/higher-math-1st-paper/straight-line/7/41) | চলমান বিন্দু দিয়ে তৈরি ত্রিভুজের ক্ষেত্রফল স্থির | ক্ষেত্রফলের সূত্রে (x, y) বসাও |
+| [৪২](/notes/hsc/higher-math-1st-paper/straight-line/7/42) | চলমান বিন্দুতে সমকোণ বা সমকোণী ত্রিভুজ | পিথাগোরাস: AB² = PA² + PB² |
+| [৪৩](/notes/hsc/higher-math-1st-paper/straight-line/7/43) | একটি বিন্দু ও একটি রেখা থেকে সমান দূরে | বিন্দুর দূরত্ব = রেখার লম্ব দূরত্ব |
+| [৪৪](/notes/hsc/higher-math-1st-paper/straight-line/7/44) | “t পরিবর্তনশীল হলে” বিন্দুটির সঞ্চারপথ | x = …, y = … লিখে t সরাও |
+| [৪৫](/notes/hsc/higher-math-1st-paper/straight-line/7/45) | x, y তে cos θ, sin θ, sec θ বা tan θ আছে | অনুপাত দুইটি একা করে বর্গ করো |
 ### [ভাগ ৮: ঢাল ও সরলরেখার সমীকরণ](/notes/hsc/higher-math-1st-paper/straight-line/8)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৪৬](/notes/hsc/higher-math-1st-paper/straight-line/8#টাইপ-৪৬) | “ঢাল কত” বা “x অক্ষের সাথে কত কোণ” | কী দেওয়া দেখে তিন সূত্রের একটি |
-| [৪৭](/notes/hsc/higher-math-1st-paper/straight-line/8#টাইপ-৪৭) | ঢাল ও অক্ষের ছেদক অংশ, বা মূলবিন্দুগামী | y = mx + c তে বসাও |
-| [৪৮](/notes/hsc/higher-math-1st-paper/straight-line/8#টাইপ-৪৮) | একটি বিন্দু দিয়ে যায়, ঢাল বা কোণ দেওয়া | y − y₁ = m(x − x₁) |
-| [৪৯](/notes/hsc/higher-math-1st-paper/straight-line/8#টাইপ-৪৯) | দুইটি বিন্দু দিয়ে যায়, সমীকরণ চাই | দুই বিন্দুর সূত্র, বা আগে ঢাল |
-| [৫০](/notes/hsc/higher-math-1st-paper/straight-line/8#টাইপ-৫০) | তিন শীর্ষ দেওয়া, মধ্যমার সমীকরণ চাই | বিপরীত বাহুর মধ্যবিন্দু বের করো |
-| [৫১](/notes/hsc/higher-math-1st-paper/straight-line/8#টাইপ-৫১) | A(h, k) ও B(k, h) দুই রেখার উপর, AB চাই | AB: x + y = h + k |
+| [৪৬](/notes/hsc/higher-math-1st-paper/straight-line/8/46) | “ঢাল কত” বা “x অক্ষের সাথে কত কোণ” | কী দেওয়া দেখে তিন সূত্রের একটি |
+| [৪৭](/notes/hsc/higher-math-1st-paper/straight-line/8/47) | ঢাল ও অক্ষের ছেদক অংশ, বা মূলবিন্দুগামী | y = mx + c তে বসাও |
+| [৪৮](/notes/hsc/higher-math-1st-paper/straight-line/8/48) | একটি বিন্দু দিয়ে যায়, ঢাল বা কোণ দেওয়া | y − y₁ = m(x − x₁) |
+| [৪৯](/notes/hsc/higher-math-1st-paper/straight-line/8/49) | দুইটি বিন্দু দিয়ে যায়, সমীকরণ চাই | দুই বিন্দুর সূত্র, বা আগে ঢাল |
+| [৫০](/notes/hsc/higher-math-1st-paper/straight-line/8/50) | তিন শীর্ষ দেওয়া, মধ্যমার সমীকরণ চাই | বিপরীত বাহুর মধ্যবিন্দু বের করো |
+| [৫১](/notes/hsc/higher-math-1st-paper/straight-line/8/51) | A(h, k) ও B(k, h) দুই রেখার উপর, AB চাই | AB: x + y = h + k |
 ### [ভাগ ৯: অক্ষের সমান্তরাল ও ছেদক আকার](/notes/hsc/higher-math-1st-paper/straight-line/9)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৫২](/notes/hsc/higher-math-1st-paper/straight-line/9#টাইপ-৫২) | “x অক্ষের সমান্তরাল” বা “y অক্ষের সমান্তরাল” | x অক্ষ হলে y = b, y অক্ষ হলে x = a |
-| [৫৩](/notes/hsc/higher-math-1st-paper/straight-line/9#টাইপ-৫৩) | দুই রেখার ছেদবিন্দুগামী ও অক্ষের সমান্তরাল | আগে দুই সমীকরণ সমাধান |
-| [৫৪](/notes/hsc/higher-math-1st-paper/straight-line/9#টাইপ-৫৪) | রেখা দুই অক্ষকে কোথায় ছেদ করে | ডান পাশে 1 বানাও |
-| [৫৫](/notes/hsc/higher-math-1st-paper/straight-line/9#টাইপ-৫৫) | “অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিত অংশ” | ছেদক আকার থেকে A(a, 0), B(0, b) |
-| [৫৬](/notes/hsc/higher-math-1st-paper/straight-line/9#টাইপ-৫৬) | মূলবিন্দু ও খণ্ডিত অংশের ত্রিখণ্ডন বিন্দু | A, B, তারপর ত্রিখণ্ডন বিন্দু দুইটি |
+| [৫২](/notes/hsc/higher-math-1st-paper/straight-line/9/52) | “x অক্ষের সমান্তরাল” বা “y অক্ষের সমান্তরাল” | x অক্ষ হলে y = b, y অক্ষ হলে x = a |
+| [৫৩](/notes/hsc/higher-math-1st-paper/straight-line/9/53) | দুই রেখার ছেদবিন্দুগামী ও অক্ষের সমান্তরাল | আগে দুই সমীকরণ সমাধান |
+| [৫৪](/notes/hsc/higher-math-1st-paper/straight-line/9/54) | রেখা দুই অক্ষকে কোথায় ছেদ করে | ডান পাশে 1 বানাও |
+| [৫৫](/notes/hsc/higher-math-1st-paper/straight-line/9/55) | “অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিত অংশ” | ছেদক আকার থেকে A(a, 0), B(0, b) |
+| [৫৬](/notes/hsc/higher-math-1st-paper/straight-line/9/56) | মূলবিন্দু ও খণ্ডিত অংশের ত্রিখণ্ডন বিন্দু | A, B, তারপর ত্রিখণ্ডন বিন্দু দুইটি |
 ### [ভাগ ১০: ছেদক অংশের শর্ত ও লম্ব আকার](/notes/hsc/higher-math-1st-paper/straight-line/10)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৫৭](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৫৭) | অক্ষ হতে সমমানের বা বিপরীত চিহ্নের অংশ ছেদ | x + y = a অথবা x − y = a |
-| [৫৮](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৫৮) | OA ও OB এর যোগফল, অন্তর বা সম্পর্ক দেওয়া | শর্ত থেকে একটিকে অন্যটি দিয়ে লেখো |
-| [৫৯](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৫৯) | অক্ষদ্বয়ের সাথে ত্রিভুজের ক্ষেত্রফল ও একটি বিন্দু | ½ab = ক্ষেত্রফল লেখো |
-| [৬০](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৬০) | খণ্ডিত অংশ একটি বিন্দুতে সমদ্বিখণ্ডিত বা বিভক্ত | A(a, 0), B(0, b) নিয়ে বিভক্তির সূত্র |
-| [৬১](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৬১) | মূলবিন্দু থেকে লম্বের দৈর্ঘ্য বা কোণ দেওয়া | x cos α + y sin α = p |
-| [৬২](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৬২) | “একই সরলরেখা প্রকাশ বা নির্দেশ করলে” | তিন জোড়া সহগের অনুপাত সমান |
-| [৬৩](/notes/hsc/higher-math-1st-paper/straight-line/10#টাইপ-৬৩) | রেখা বদলায়, AB এর মধ্যবিন্দুর সঞ্চারপথ চাই | মধ্যবিন্দু (x, y) ধরে a = 2x, b = 2y |
+| [৫৭](/notes/hsc/higher-math-1st-paper/straight-line/10/57) | অক্ষ হতে সমমানের বা বিপরীত চিহ্নের অংশ ছেদ | x + y = a অথবা x − y = a |
+| [৫৮](/notes/hsc/higher-math-1st-paper/straight-line/10/58) | OA ও OB এর যোগফল, অন্তর বা সম্পর্ক দেওয়া | শর্ত থেকে একটিকে অন্যটি দিয়ে লেখো |
+| [৫৯](/notes/hsc/higher-math-1st-paper/straight-line/10/59) | অক্ষদ্বয়ের সাথে ত্রিভুজের ক্ষেত্রফল ও একটি বিন্দু | ½ab = ক্ষেত্রফল লেখো |
+| [৬০](/notes/hsc/higher-math-1st-paper/straight-line/10/60) | খণ্ডিত অংশ একটি বিন্দুতে সমদ্বিখণ্ডিত বা বিভক্ত | A(a, 0), B(0, b) নিয়ে বিভক্তির সূত্র |
+| [৬১](/notes/hsc/higher-math-1st-paper/straight-line/10/61) | মূলবিন্দু থেকে লম্বের দৈর্ঘ্য বা কোণ দেওয়া | x cos α + y sin α = p |
+| [৬২](/notes/hsc/higher-math-1st-paper/straight-line/10/62) | “একই সরলরেখা প্রকাশ বা নির্দেশ করলে” | তিন জোড়া সহগের অনুপাত সমান |
+| [৬৩](/notes/hsc/higher-math-1st-paper/straight-line/10/63) | রেখা বদলায়, AB এর মধ্যবিন্দুর সঞ্চারপথ চাই | মধ্যবিন্দু (x, y) ধরে a = 2x, b = 2y |
 ### [ভাগ ১১: রেখা দিয়ে গঠিত আকৃতি](/notes/hsc/higher-math-1st-paper/straight-line/11)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৬৪](/notes/hsc/higher-math-1st-paper/straight-line/11#টাইপ-৬৪) | তিনটি রেখার সমীকরণ, ত্রিভুজের ক্ষেত্রফল চাই | দুইটি করে সমাধান করে তিন শীর্ষ |
-| [৬৫](/notes/hsc/higher-math-1st-paper/straight-line/11#টাইপ-৬৫) | চতুর্ভুজের বাহুর সমীকরণ দেওয়া, কর্ণ চাই | বাহুর সমীকরণ থেকে শীর্ষ বের করো |
-| [৬৬](/notes/hsc/higher-math-1st-paper/straight-line/11#টাইপ-৬৬) | ঢাল ও একটি বিন্দু দেওয়া, r একক দূরের বিন্দু | tan θ থেকে cos θ ও sin θ |
+| [৬৪](/notes/hsc/higher-math-1st-paper/straight-line/11/64) | তিনটি রেখার সমীকরণ, ত্রিভুজের ক্ষেত্রফল চাই | দুইটি করে সমাধান করে তিন শীর্ষ |
+| [৬৫](/notes/hsc/higher-math-1st-paper/straight-line/11/65) | চতুর্ভুজের বাহুর সমীকরণ দেওয়া, কর্ণ চাই | বাহুর সমীকরণ থেকে শীর্ষ বের করো |
+| [৬৬](/notes/hsc/higher-math-1st-paper/straight-line/11/66) | ঢাল ও একটি বিন্দু দেওয়া, r একক দূরের বিন্দু | tan θ থেকে cos θ ও sin θ |
 ### [ভাগ ১২: সমান্তরাল ও লম্ব রেখা](/notes/hsc/higher-math-1st-paper/straight-line/12)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৬৭](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৬৭) | “সমান্তরাল হবে” k চাই, বা “সমান্তরাল দেখাও” | ঢাল দুইটি সমান |
-| [৬৮](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৬৮) | একটি বিন্দু দিয়ে যায় ও দেওয়া রেখার সমান্তরাল | ax + by + k = 0 ধরো |
-| [৬৯](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৬৯) | সামান্তরিকের দুই বাহু দেওয়া, অপর দুই বাহু চাই | বিপরীত শীর্ষ বের করো |
-| [৭০](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৭০) | “পরস্পর লম্ব হবে”, k বা a এর মান চাই | a₁a₂ + b₁b₂ = 0 |
-| [৭১](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৭১) | একটি বিন্দু দিয়ে যায় ও দেওয়া রেখার উপর লম্ব | bx − ay + k = 0 ধরো |
-| [৭২](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৭২) | “লম্ব সমদ্বিখণ্ডক” বা “সমকোণে সমদ্বিখণ্ডিত” | মধ্যবিন্দু ও ঢাল বের করো |
-| [৭৩](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৭৩) | বিন্দু থেকে রেখার উপর লম্বের পাদবিন্দু চাই | লম্ব রেখার সমীকরণ, তারপর সমাধান |
-| [৭৪](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৭৪) | “… রেখার সমান্তরাল বা লম্ব দিকে” দূরত্ব | বিন্দুগামী দিক রেখা, তারপর ছেদবিন্দু |
-| [৭৫](/notes/hsc/higher-math-1st-paper/straight-line/12#টাইপ-৭৫) | “অঙ্কিত সকল রেখাংশকে সমদ্বিখণ্ডিত করে” দেখাও | রেখার উপর Q(α, β) ধরো |
+| [৬৭](/notes/hsc/higher-math-1st-paper/straight-line/12/67) | “সমান্তরাল হবে” k চাই, বা “সমান্তরাল দেখাও” | ঢাল দুইটি সমান |
+| [৬৮](/notes/hsc/higher-math-1st-paper/straight-line/12/68) | একটি বিন্দু দিয়ে যায় ও দেওয়া রেখার সমান্তরাল | ax + by + k = 0 ধরো |
+| [৬৯](/notes/hsc/higher-math-1st-paper/straight-line/12/69) | সামান্তরিকের দুই বাহু দেওয়া, অপর দুই বাহু চাই | বিপরীত শীর্ষ বের করো |
+| [৭০](/notes/hsc/higher-math-1st-paper/straight-line/12/70) | “পরস্পর লম্ব হবে”, k বা a এর মান চাই | a₁a₂ + b₁b₂ = 0 |
+| [৭১](/notes/hsc/higher-math-1st-paper/straight-line/12/71) | একটি বিন্দু দিয়ে যায় ও দেওয়া রেখার উপর লম্ব | bx − ay + k = 0 ধরো |
+| [৭২](/notes/hsc/higher-math-1st-paper/straight-line/12/72) | “লম্ব সমদ্বিখণ্ডক” বা “সমকোণে সমদ্বিখণ্ডিত” | মধ্যবিন্দু ও ঢাল বের করো |
+| [৭৩](/notes/hsc/higher-math-1st-paper/straight-line/12/73) | বিন্দু থেকে রেখার উপর লম্বের পাদবিন্দু চাই | লম্ব রেখার সমীকরণ, তারপর সমাধান |
+| [৭৪](/notes/hsc/higher-math-1st-paper/straight-line/12/74) | “… রেখার সমান্তরাল বা লম্ব দিকে” দূরত্ব | বিন্দুগামী দিক রেখা, তারপর ছেদবিন্দু |
+| [৭৫](/notes/hsc/higher-math-1st-paper/straight-line/12/75) | “অঙ্কিত সকল রেখাংশকে সমদ্বিখণ্ডিত করে” দেখাও | রেখার উপর Q(α, β) ধরো |
 ### [ভাগ ১৩: কোণ, সমবিন্দু ও ত্রিভুজের কেন্দ্র](/notes/hsc/higher-math-1st-paper/straight-line/13)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৭৬](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৭৬) | “k এর সকল মানের জন্য নির্দিষ্ট বিন্দুগামী” | k যুক্ত ও k ছাড়া পদ আলাদা করো |
-| [৭৭](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৭৭) | দুই রেখার অন্তর্ভুক্ত কোণ বা সূক্ষ্মকোণ চাই | দুই ঢাল, তারপর tan θ এর সূত্র |
-| [৭৮](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৭৮) | একটি রেখার সাথে 45° বা 60° কোণ করে | ঢাল m ধরে tan θ এর সূত্র |
-| [৭৯](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৭৯) | বর্গের একটি শীর্ষ ও একটি কর্ণ দেওয়া | কর্ণ ও বাহুর কোণ 45° ধরো |
-| [৮০](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৮০) | লম্বকেন্দ্র চাই, বা লম্বকেন্দ্র দিয়ে শীর্ষ চাই | দুই শীর্ষ থেকে লম্বের সমীকরণ |
-| [৮১](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৮১) | অন্তঃকেন্দ্র বা বহিঃকেন্দ্র চাই | তিন বাহু a, b, c বের করো |
-| [৮২](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৮২) | পরিকেন্দ্র চাই | P(x, y) ধরে PA = PB = PC |
-| [৮৩](/notes/hsc/higher-math-1st-paper/straight-line/13#টাইপ-৮৩) | “সমবিন্দু” বা “একটি সাধারণ বিন্দু” | সহগের নির্ণায়ক = 0 |
+| [৭৬](/notes/hsc/higher-math-1st-paper/straight-line/13/76) | “k এর সকল মানের জন্য নির্দিষ্ট বিন্দুগামী” | k যুক্ত ও k ছাড়া পদ আলাদা করো |
+| [৭৭](/notes/hsc/higher-math-1st-paper/straight-line/13/77) | দুই রেখার অন্তর্ভুক্ত কোণ বা সূক্ষ্মকোণ চাই | দুই ঢাল, তারপর tan θ এর সূত্র |
+| [৭৮](/notes/hsc/higher-math-1st-paper/straight-line/13/78) | একটি রেখার সাথে 45° বা 60° কোণ করে | ঢাল m ধরে tan θ এর সূত্র |
+| [৭৯](/notes/hsc/higher-math-1st-paper/straight-line/13/79) | বর্গের একটি শীর্ষ ও একটি কর্ণ দেওয়া | কর্ণ ও বাহুর কোণ 45° ধরো |
+| [৮০](/notes/hsc/higher-math-1st-paper/straight-line/13/80) | লম্বকেন্দ্র চাই, বা লম্বকেন্দ্র দিয়ে শীর্ষ চাই | দুই শীর্ষ থেকে লম্বের সমীকরণ |
+| [৮১](/notes/hsc/higher-math-1st-paper/straight-line/13/81) | অন্তঃকেন্দ্র বা বহিঃকেন্দ্র চাই | তিন বাহু a, b, c বের করো |
+| [৮২](/notes/hsc/higher-math-1st-paper/straight-line/13/82) | পরিকেন্দ্র চাই | P(x, y) ধরে PA = PB = PC |
+| [৮৩](/notes/hsc/higher-math-1st-paper/straight-line/13/83) | “সমবিন্দু” বা “একটি সাধারণ বিন্দু” | সহগের নির্ণায়ক = 0 |
 ### [ভাগ ১৪: লম্ব দূরত্ব](/notes/hsc/higher-math-1st-paper/straight-line/14)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৮৪](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৮৪) | বিন্দু থেকে রেখার দূরত্ব, বা “সমদূরবর্তী” দেখাও | সমীকরণ = 0 আকারে এনে সূত্রে বসাও |
-| [৮৫](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৮৫) | লম্ব দূরত্ব দেওয়া বা সমান, অজানা মান চাই | দূরত্বের সূত্র লিখে $|\;\;|$ তুলে ± |
-| [৮৬](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৮৬) | একটি বিন্দু থেকে d একক দূরে এমন রেখা চাই | শর্ত মেনে রেখা ধরো, দূরত্ব = d |
-| [৮৭](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৮৭) | রেখায় cos θ, sin θ আছে, “θ বর্জিত” দেখাও | দুই লম্বের দৈর্ঘ্য আলাদা করে লেখো |
-| [৮৮](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৮৮) | দুইটি সমান্তরাল রেখা, মধ্যবর্তী দূরত্ব চাই | x, y এর সহগ দুই রেখায় সমান করো |
-| [৮৯](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৮৯) | দেওয়া রেখার সমান্তরাল ও তা থেকে d একক দূরে | ax + by + k = 0 ধরো |
-| [৯০](/notes/hsc/higher-math-1st-paper/straight-line/14#টাইপ-৯০) | বর্গের পাশাপাশি দুই শীর্ষ দেওয়া, অন্যটি চাই | ভুজ ও কোটির বদল অদলবদল করো |
+| [৮৪](/notes/hsc/higher-math-1st-paper/straight-line/14/84) | বিন্দু থেকে রেখার দূরত্ব, বা “সমদূরবর্তী” দেখাও | সমীকরণ = 0 আকারে এনে সূত্রে বসাও |
+| [৮৫](/notes/hsc/higher-math-1st-paper/straight-line/14/85) | লম্ব দূরত্ব দেওয়া বা সমান, অজানা মান চাই | দূরত্বের সূত্র লিখে $|\;\;|$ তুলে ± |
+| [৮৬](/notes/hsc/higher-math-1st-paper/straight-line/14/86) | একটি বিন্দু থেকে d একক দূরে এমন রেখা চাই | শর্ত মেনে রেখা ধরো, দূরত্ব = d |
+| [৮৭](/notes/hsc/higher-math-1st-paper/straight-line/14/87) | রেখায় cos θ, sin θ আছে, “θ বর্জিত” দেখাও | দুই লম্বের দৈর্ঘ্য আলাদা করে লেখো |
+| [৮৮](/notes/hsc/higher-math-1st-paper/straight-line/14/88) | দুইটি সমান্তরাল রেখা, মধ্যবর্তী দূরত্ব চাই | x, y এর সহগ দুই রেখায় সমান করো |
+| [৮৯](/notes/hsc/higher-math-1st-paper/straight-line/14/89) | দেওয়া রেখার সমান্তরাল ও তা থেকে d একক দূরে | ax + by + k = 0 ধরো |
+| [৯০](/notes/hsc/higher-math-1st-paper/straight-line/14/90) | বর্গের পাশাপাশি দুই শীর্ষ দেওয়া, অন্যটি চাই | ভুজ ও কোটির বদল অদলবদল করো |
 ### [ভাগ ১৫: কোণের সমদ্বিখণ্ডক](/notes/hsc/higher-math-1st-paper/straight-line/15)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৯১](/notes/hsc/higher-math-1st-paper/straight-line/15#টাইপ-৯১) | দুই রেখার কোণের সমদ্বিখণ্ডকসমূহ চাই | দুই রেখার লম্ব দূরত্ব সমান, ± সহ |
-| [৯২](/notes/hsc/higher-math-1st-paper/straight-line/15#টাইপ-৯২) | “সূক্ষ্মকোণের” বা “স্থূলকোণের” সমদ্বিখণ্ডক | a₁a₂ + b₁b₂ এর চিহ্ন দেখো |
-| [৯৩](/notes/hsc/higher-math-1st-paper/straight-line/15#টাইপ-৯৩) | “বিন্দুধারী” বা “মূলবিন্দুধারী” কোণ | বিন্দুটি দুই রেখায় বসিয়ে চিহ্ন দেখো |
-| [৯৪](/notes/hsc/higher-math-1st-paper/straight-line/15#টাইপ-৯৪) | বিন্দুটি সূক্ষ্মকোণে নাকি স্থূলকোণে | তিনটি রাশির গুণফলের চিহ্ন |
+| [৯১](/notes/hsc/higher-math-1st-paper/straight-line/15/91) | দুই রেখার কোণের সমদ্বিখণ্ডকসমূহ চাই | দুই রেখার লম্ব দূরত্ব সমান, ± সহ |
+| [৯২](/notes/hsc/higher-math-1st-paper/straight-line/15/92) | “সূক্ষ্মকোণের” বা “স্থূলকোণের” সমদ্বিখণ্ডক | a₁a₂ + b₁b₂ এর চিহ্ন দেখো |
+| [৯৩](/notes/hsc/higher-math-1st-paper/straight-line/15/93) | “বিন্দুধারী” বা “মূলবিন্দুধারী” কোণ | বিন্দুটি দুই রেখায় বসিয়ে চিহ্ন দেখো |
+| [৯৪](/notes/hsc/higher-math-1st-paper/straight-line/15/94) | বিন্দুটি সূক্ষ্মকোণে নাকি স্থূলকোণে | তিনটি রাশির গুণফলের চিহ্ন |
 ### [ভাগ ১৬: প্রতিবিম্ব](/notes/hsc/higher-math-1st-paper/straight-line/16)
 | টাইপ | প্রশ্নে যা লেখা থাকে | প্রথম কাজ |
-| [৯৫](/notes/hsc/higher-math-1st-paper/straight-line/16#টাইপ-৯৫) | x অক্ষ, y অক্ষ বা y = x এর সাপেক্ষে | চিহ্ন বদলাও বা x, y অদলবদল |
-| [৯৬](/notes/hsc/higher-math-1st-paper/straight-line/16#টাইপ-৯৬) | একটি বিন্দুর সাপেক্ষে আরেকটি বিন্দুর প্রতিবিম্ব | আয়না বিন্দুটি মধ্যবিন্দু |
-| [৯৭](/notes/hsc/higher-math-1st-paper/straight-line/16#টাইপ-৯৭) | যেকোনো রেখার সাপেক্ষে বিন্দু বা বৃত্তের প্রতিবিম্ব | লম্বের পাদবিন্দু M বের করো |
-| [৯৮](/notes/hsc/higher-math-1st-paper/straight-line/16#টাইপ-৯৮) | রেখার প্রতিবিম্ব, বা প্রতিফলিত আলোক রশ্মি | দেখো: সমান্তরাল, লম্ব না ছেদ করে |
+| [৯৫](/notes/hsc/higher-math-1st-paper/straight-line/16/95) | x অক্ষ, y অক্ষ বা y = x এর সাপেক্ষে | চিহ্ন বদলাও বা x, y অদলবদল |
+| [৯৬](/notes/hsc/higher-math-1st-paper/straight-line/16/96) | একটি বিন্দুর সাপেক্ষে আরেকটি বিন্দুর প্রতিবিম্ব | আয়না বিন্দুটি মধ্যবিন্দু |
+| [৯৭](/notes/hsc/higher-math-1st-paper/straight-line/16/97) | যেকোনো রেখার সাপেক্ষে বিন্দু বা বৃত্তের প্রতিবিম্ব | লম্বের পাদবিন্দু M বের করো |
+| [৯৮](/notes/hsc/higher-math-1st-paper/straight-line/16/98) | রেখার প্রতিবিম্ব, বা প্রতিফলিত আলোক রশ্মি | দেখো: সমান্তরাল, লম্ব না ছেদ করে |
 
 # Circle
 A circle is the set of points at a fixed distance from the centre. Learn to read the centre and radius from the equation.

@@ -144,7 +144,7 @@ function Lines({ lines, linked }) {
   );
 }
 
-// One chapter, or one part of a long chapter, from lib/parseNotes.js.
+// One chapter, one part of a long chapter, or one type, from lib/parseNotes.js.
 // A server component, so KaTeX itself never reaches the browser. `children` go under the introduction.
 export default function NoteBody({ intro, sections, children }) {
   return (
@@ -152,16 +152,16 @@ export default function NoteBody({ intro, sections, children }) {
     <div className="[&_.katex-base]:my-1">
       <p className="mt-4 text-lg leading-relaxed text-pretty text-muted"><Rich text={intro} /></p>
       {children}
-      {sections.map(({ heading, id, lines }) => (
-        <section key={heading} id={id} className={`mt-8 scroll-mt-24 overflow-x-auto overflow-y-hidden ${id ? "border-t border-line pt-8" : ""} ${boxFor(heading)}`}>
+      {sections.map(({ heading, lines }) => (
+        <section key={heading} className={`mt-8 overflow-x-auto overflow-y-hidden ${boxFor(heading) || "pb-1"}`}>
           <h2 className="mb-4 text-xl font-bold">{heading}</h2>
           {group(lines, (line) => line.startsWith("### ")).map((part, i) => {
-            if (!part[0].startsWith("### ")) return <Lines key={i} lines={part} />;
+            if (!part[0].startsWith("### ")) return <Lines key={i} lines={part} linked={heading === "এই টাইপের ম্যাথ"} />;
             const [title, ...body] = [part[0].slice(4), ...part.slice(1)];
             return (
               <div key={i} className={`mt-6 overflow-x-auto overflow-y-hidden ${boxFor(title) || "pb-1"}`}>
                 <h3 className="mb-3 font-bold"><Rich text={title} /></h3>
-                <Lines lines={body} linked={title === "এই টাইপের ম্যাথ"} />
+                <Lines lines={body} />
               </div>
             );
           })}
