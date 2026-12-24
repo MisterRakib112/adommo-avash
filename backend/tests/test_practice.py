@@ -87,9 +87,11 @@ class MenuTests(PracticeBase):
 
     def test_hsc_and_students_without_a_batch(self):
         self.client.force_authenticate(self.rafi)
-        self.add_questions(1, level="hsc", version="bn")  # HSC is still switched off
-        self.assertEqual([self.get("practice/")[k] for k in ("level", "isOpen", "subjects")], ["hsc", False, []])
-        self.start(400)
+        self.add_questions(1, level="hsc", version="bn")
+        data = self.get("practice/")
+        self.assertEqual((data["level"], data["isOpen"]), ("hsc", True))
+        self.assertEqual({s["name"]: s["chapters"] for s in data["subjects"]}["Physics"], [{"name": "Light", "questionCount": 1}])
+        self.assertEqual(len(self.start()["questions"]), 1)
         self.client.force_authenticate(User.objects.create_user(phone="01811111111", password="secret1", name="New"))
         self.assertFalse(self.get("practice/")["isOpen"])
         self.start(400)

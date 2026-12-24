@@ -48,6 +48,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
     setErrors((e) => ({ ...e, [field]: undefined }));
     // A different version, level or subject means the chosen questions no longer fit
     if (["version", "level", "subject"].includes(field) && selected.length) setSelected([]);
+    if (field === "level") setPick((p) => ({ ...p, category: "", chapter: "" })); // each level has its own sections
     setForm((f) => {
       const next = { ...f, [field]: value };
       // A different version or level also means different batches
