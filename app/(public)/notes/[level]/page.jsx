@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const name = (await params).level.toUpperCase();
   return {
     title: `${name} notes by subject | Adommo Avash`,
-    description: `Chapter-wise ${name} notes for science students: physics, chemistry, biology and math.`,
+    description: `Chapter-wise ${name} notes for science students: physics, chemistry, biology, math and ICT.`,
   };
 }
 
