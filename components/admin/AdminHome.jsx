@@ -7,6 +7,7 @@ import LoadState from "@/components/LoadState";
 import Icon from "@/components/landing/Icon";
 import { BarChart } from "@/components/charts";
 import RoomBoard from "@/components/admin/RoomBoard";
+import ScrollReveal from "@/components/ScrollReveal";
 import { useAuth } from "@/context/AuthContext";
 import { dhakaClock, formatDay, formatExamTime, partOfDay, timeUntil, toMinutes } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
@@ -35,19 +36,21 @@ export default function AdminHome() {
       <LoadState loading={false} error={data ? null : error} onRetry={reload}>
         {data ? (
           <>
-            <Card title="Today's classes" action={<Link href="/admin/routine" className={textLink}>Open routine</Link>}>
-              {data.todayClasses.length ? (
-                <RoomBoard classes={data.todayClasses} minutes={clock?.minutes} />
-              ) : (
-                <EmptyState icon="calendar" text={data.today ? "No classes are published for today." : "Friday is the day off. A new week starts tomorrow."} />
-              )}
-            </Card>
+            <ScrollReveal>
+              <Card title="Today's classes" action={<Link href="/admin/routine" className={textLink}>Open routine</Link>}>
+                {data.todayClasses.length ? (
+                  <RoomBoard classes={data.todayClasses} minutes={clock?.minutes} />
+                ) : (
+                  <EmptyState icon="calendar" text={data.today ? "No classes are published for today." : "Friday is the day off. A new week starts tomorrow."} />
+                )}
+              </Card>
+            </ScrollReveal>
             <div className="grid gap-4 md:gap-6 xl:grid-cols-5">
               {/* The site can be newer than the API for a few minutes, so these three may be missing */}
-              {data.waiting && <div className="scroll-reveal min-w-0 xl:col-span-3"><Waiting waiting={data.waiting} /></div>}
-              {data.nextExams && <div className="scroll-reveal min-w-0 xl:col-span-2"><NextExams exams={data.nextExams.filter((e) => now < new Date(e.endAt).getTime())} now={now} /></div>}
-              {data.studentsPerDay && <div className="scroll-reveal min-w-0 xl:col-span-3"><Studying days={data.studentsPerDay} /></div>}
-              <div className="scroll-reveal min-w-0 xl:col-span-2"><Totals stats={data.stats} /></div>
+              {data.waiting && <ScrollReveal order={1} className="min-w-0 xl:col-span-3"><Waiting waiting={data.waiting} /></ScrollReveal>}
+              {data.nextExams && <ScrollReveal order={2} className="min-w-0 xl:col-span-2"><NextExams exams={data.nextExams.filter((e) => now < new Date(e.endAt).getTime())} now={now} /></ScrollReveal>}
+              {data.studentsPerDay && <ScrollReveal order={1} className="min-w-0 xl:col-span-3"><Studying days={data.studentsPerDay} /></ScrollReveal>}
+              <ScrollReveal order={2} className="min-w-0 xl:col-span-2"><Totals stats={data.stats} /></ScrollReveal>
             </div>
           </>
         ) : (
