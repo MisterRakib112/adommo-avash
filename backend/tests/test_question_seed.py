@@ -13,7 +13,7 @@ from academics.models import Subject
 from accounts.models import User
 from exams.models import Exam, ExamQuestion
 from questions.models import McqOption, Question
-from questions.seed import HSC_CIRCLE, HSC_STRAIGHT_LINE, SEED_DIR, SSC_HIGHER_MATH
+from questions.seed import HSC_CIRCLE, HSC_COMPLEX_NUMBERS, HSC_STRAIGHT_LINE, SEED_DIR, SSC_HIGHER_MATH
 from questions.serializers import QuestionSerializer
 
 from .test_api import ADMIN, Base
@@ -34,7 +34,7 @@ class SeedQuestionTests(Base):
             self.assertTrue(form.is_valid(), (q.text, form.errors))
 
     def test_every_figure_exists(self):
-        text = "".join((SEED_DIR / file).read_text(encoding="utf-8") for file in (SSC_HIGHER_MATH, HSC_STRAIGHT_LINE, HSC_CIRCLE))
+        text = "".join((SEED_DIR / file).read_text(encoding="utf-8") for file in (SSC_HIGHER_MATH, HSC_STRAIGHT_LINE, HSC_CIRCLE, HSC_COMPLEX_NUMBERS))
         found = FIGURE.findall(text)
         self.assertEqual(text.count("!["), len(found))
         for path in found:
@@ -42,7 +42,7 @@ class SeedQuestionTests(Base):
 
     def test_bank_shows_them_in_the_order_of_the_file(self):
         self.login(ADMIN)
-        for level, expected in (("ssc", rows(SSC_HIGHER_MATH)), ("hsc", rows(HSC_CIRCLE) + rows(HSC_STRAIGHT_LINE))):  # newest file first
+        for level, expected in (("ssc", rows(SSC_HIGHER_MATH)), ("hsc", rows(HSC_COMPLEX_NUMBERS) + rows(HSC_CIRCLE) + rows(HSC_STRAIGHT_LINE))):  # newest file first
             bank = self.client.get(f"/api/questions/?version=bn&level={level}").json()
             self.assertEqual([q["text"] for q in bank], [q["text"] for q in expected])
 
@@ -53,6 +53,7 @@ class MigrationTests(Base):
         for add, chapter, count in (
             (import_module("questions.migrations.0003_hsc_straight_line").add_straight_line, "সরলরেখা", 284),
             (import_module("questions.migrations.0004_hsc_circle").add_circle, "বৃত্ত", 177),
+            (import_module("questions.migrations.0006_hsc_complex_numbers").add_complex_numbers, "জটিল সংখ্যা", 72),
         ):
             before = set(Question.objects.values_list("id", flat=True))
             add(apps, None)
