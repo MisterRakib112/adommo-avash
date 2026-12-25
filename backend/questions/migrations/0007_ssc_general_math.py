@@ -13,6 +13,6 @@ def add_general_math(apps, schema_editor):
 
 class Migration(migrations.Migration):
 
-    dependencies = [("questions", "0004_hsc_circle")]
+    dependencies = [("questions", "0006_hsc_complex_numbers")]
 
     operations = [migrations.RunPython(add_general_math, migrations.RunPython.noop)]

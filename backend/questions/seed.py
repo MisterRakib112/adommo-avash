@@ -10,6 +10,7 @@ SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
 SSC_HIGHER_MATH = "questions.json"
 HSC_STRAIGHT_LINE = "hsc-straight-line.json"
 HSC_CIRCLE = "hsc-circle.json"
+HSC_COMPLEX_NUMBERS = "hsc-complex-numbers.json"
 SSC_GENERAL_MATH = "ssc-general-math.json"
 
 
