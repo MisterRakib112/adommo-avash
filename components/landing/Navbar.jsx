@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, m } from "motion/react";
 import { buttonClass, Container } from "@/components/ui";
 import { ease, dur, exit } from "@/lib/motion";
+import { ColorButton, ColorSwatches } from "@/components/ColorPicker";
 import Logo from "./Logo";
 import { useFees, useTeachers } from "./WebsiteProvider";
 
@@ -59,6 +60,8 @@ export default function Navbar() {
         </ul>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          {/* Phones have no room for it: the colours are in the menu instead */}
+          <div className="hidden sm:block"><ColorButton /></div>
           {/* wrapper hides it: buttonClass's own inline-flex would win over `hidden` */}
           <span className="hidden sm:contents">
             <Link href="/login" className={buttonClass("outline", "sm")}>
@@ -113,6 +116,9 @@ export default function Navbar() {
                     </Link>
                   </li>
                 ))}
+                <li className="mt-2 border-t border-line pt-3 sm:hidden">
+                  <ColorSwatches />
+                </li>
                 <li className="mt-2 border-t border-line pt-4 pb-2">
                   <Link href="/login" onClick={close} className={buttonClass("outline", "md", "w-full")}>
                     Login

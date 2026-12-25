@@ -14,7 +14,7 @@ export default function Switch({ checked, onChange, label, className = "", ...pr
       <span
         aria-hidden="true"
         className="relative h-7 w-12 shrink-0 overflow-hidden rounded-full bg-line-strong
-          before:absolute before:inset-0 before:bg-accent before:opacity-0 before:transition-opacity before:duration-(--dur-fast)
+          before:absolute before:inset-0 before:bg-purple before:opacity-0 before:transition-opacity before:duration-(--dur-fast)
           group-aria-checked:before:opacity-100"
       >
         <span className="absolute left-1 top-1 size-5 rounded-full bg-white shadow-sm transition-[translate] duration-(--dur-fast) ease-out group-aria-checked:translate-x-5 motion-reduce:transition-none" />

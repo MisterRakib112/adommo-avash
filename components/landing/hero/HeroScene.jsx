@@ -7,25 +7,42 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
+import { useColor } from "@/components/ColorPicker";
 
 const SPIN = (Math.PI * 2) / 30; // idle auto-rotation: one turn in 30 s
 const TILT = THREE.MathUtils.degToRad(15); // most the scene turns towards the cursor
-const PLANET_COLORS = ["#22d3ee", "#a855f7", "#ec4899", "#fbbf24"];
+const PLANET_COLORS = ["cyan", "violet", "pink", "amber"];
 const FORMULAS = [
-  ["E = mc²", -5.3, 3.3, -2.2, "#c4b5fd"], ["π", -2.4, 4.1, -3.5, "#67e8f9"], ["H₂O", 5.9, 0.7, -3.2, "#f9a8d4"],
-  ["∑", 1.9, 4.4, -4.5, "#fde68a"], ["√x", -6.4, 0.5, -3.6, "#a5f3fc"], ["sin²θ + cos²θ = 1", 1.4, -4.3, -3.4, "#ddd6fe"],
-  ["∫ f(x) dx", -2.9, -4.0, -2.6, "#f9a8d4"], ["F = ma", 6.1, -2.5, -2.6, "#fde68a"], ["PV = nRT", -6.2, -2.9, -4.2, "#a7f3d0"],
-  ["Δx", 3.8, -3.7, -1.6, "#c4b5fd"], ["a² + b² = c²", -0.6, 5.0, -5.5, "#c4b5fd"],
+  ["E = mc²", -5.3, 3.3, -2.2, "violet"], ["π", -2.4, 4.1, -3.5, "cyan"], ["H₂O", 5.9, 0.7, -3.2, "pink"],
+  ["∑", 1.9, 4.4, -4.5, "amber"], ["√x", -6.4, 0.5, -3.6, "cyan"], ["sin²θ + cos²θ = 1", 1.4, -4.3, -3.4, "violet"],
+  ["∫ f(x) dx", -2.9, -4.0, -2.6, "pink"], ["F = ma", 6.1, -2.5, -2.6, "amber"], ["PV = nRT", -6.2, -2.9, -4.2, "cyan"],
+  ["Δx", 3.8, -3.7, -1.6, "violet"], ["a² + b² = c²", -0.6, 5.0, -5.5, "violet"],
 ];
 
+// The theme's colours as hex, which three.js and canvas text need. "soft" ones are mixed with white.
+function usePalette() {
+  const theme = useColor();
+  return useMemo(() => {
+    const css = getComputedStyle(document.documentElement);
+    const palette = { soft: {} };
+    for (const name of ["violet", "purple", "pink", "pink-deep", "cyan", "amber"]) {
+      const color = new THREE.Color(css.getPropertyValue(`--brand-${name}`).trim());
+      palette[name] = `#${color.getHexString()}`;
+      palette.soft[name] = `#${color.lerp(new THREE.Color("white"), 0.35).getHexString()}`;
+    }
+    palette.night = `#${new THREE.Color(palette.purple).multiplyScalar(0.07).getHexString()}`; // cap and name tags
+    return palette;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the CSS variables read here change with the theme
+  }, [theme]);
+}
+
 /**
- * accent:  hex colour of the platform, rings, light and label borders
  * modules: [{ title, text }], one orbiting planet each
  * active:  false stops the render loop (hero off screen)
  * reducedMotion: nothing moves by itself and drags have no inertia. Cursor tilt, drag and planets still work
  * tipRef / stageRef: DOM tooltip shown over a hovered planet
  */
-export default function HeroScene({ accent, modules, active, reducedMotion, tipRef, stageRef, onReady }) {
+export default function HeroScene({ modules, active, reducedMotion, tipRef, stageRef, onReady }) {
   const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, 1.5));
   return (
     <Canvas
@@ -42,12 +59,14 @@ export default function HeroScene({ accent, modules, active, reducedMotion, tipR
         onDecline={() => setDpr(1)}
         onIncline={() => setDpr(Math.min(window.devicePixelRatio, 1.75))}
       />
-      <World accent={accent} modules={modules} reducedMotion={reducedMotion} tipRef={tipRef} stageRef={stageRef} onReady={onReady} />
+      <World modules={modules} reducedMotion={reducedMotion} tipRef={tipRef} stageRef={stageRef} onReady={onReady} />
     </Canvas>
   );
 }
 
-function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
+function World({ modules, reducedMotion, tipRef, stageRef, onReady }) {
+  const palette = usePalette();
+  const accent = palette.cyan; // platform, rings, light and label borders
   const { camera, gl, size } = useThree();
   const root = useRef();
   const center = useRef();
@@ -134,9 +153,9 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
   // Planet name tags
   useEffect(() => {
     labels.current.forEach((label, i) => {
-      setSpriteText(label, modules[i].title, { color: "#ffffff", fontSize: 56, weight: 700, bg: "rgba(20,11,54,.82)", border: accent, height: 0.36 });
+      setSpriteText(label, modules[i].title, { color: "#ffffff", fontSize: 56, weight: 700, bg: `${palette.night}d1`, border: palette.cyan, height: 0.36 });
     });
-  }, [accent, modules]);
+  }, [palette, modules]);
 
   const tmp = useMemo(() => new THREE.Vector3(), []);
   const t = useRef(0);
@@ -219,18 +238,18 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
 
   return (
     <>
-      <ambientLight color="#c7bfff" intensity={0.75} />
+      <ambientLight color={palette.soft.violet} intensity={0.75} />
       <directionalLight position={[4, 8, 7]} intensity={1.7} />
       <pointLight color={accent} position={[-6, 2, 4]} intensity={2.4} decay={0} />
-      <pointLight color="#22d3ee" position={[6, -3, 3]} intensity={1.6} decay={0} />
+      <pointLight color={palette.cyan} position={[6, -3, 3]} intensity={1.6} decay={0} />
 
       <group ref={root} scale={small ? 0.8 : 1}>
         {/* Books + graduation cap */}
         <group ref={center}>
           <group position-y={-1.25}>
-            <Book color="#7c3aed" width={3.3} y={0} rotY={0.05} />
-            <Book color="#0ea5b7" width={3.1} y={0.48} rotY={0.32} />
-            <Book color="#db2777" width={2.9} y={0.96} rotY={-0.14} />
+            <Book color={palette.purple} width={3.3} y={0} rotY={0.05} />
+            <Book color={palette.cyan} width={3.1} y={0.48} rotY={0.32} />
+            <Book color={palette["pink-deep"]} width={2.9} y={0.96} rotY={-0.14} />
           </group>
           <Cap ref={cap} />
         </group>
@@ -255,7 +274,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
           <group ref={orbit}>
             {modules.map((m, i) => {
               const a = (i / modules.length) * Math.PI * 2;
-              const c = PLANET_COLORS[i % PLANET_COLORS.length];
+              const c = palette[PLANET_COLORS[i % PLANET_COLORS.length]];
               return (
                 // Handlers on the group: the halo and label count too, as the sphere alone is a tiny touch target.
                 // A finger tap fires no hover, so it selects through onClick until the next tap elsewhere.
@@ -287,20 +306,20 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
         <group ref={atom} position={[4.3, 3, -2.2]}>
           <mesh>
             <sphereGeometry args={[0.26, 24, 24]} />
-            <meshStandardMaterial color="#ec4899" emissive="#ec4899" emissiveIntensity={0.6} />
+            <meshStandardMaterial color={palette.pink} emissive={palette.pink} emissiveIntensity={0.6} />
           </mesh>
           <sprite scale={1.4}>
-            <spriteMaterial map={glow} color="#ec4899" transparent blending={THREE.AdditiveBlending} depthWrite={false} />
+            <spriteMaterial map={glow} color={palette.pink} transparent blending={THREE.AdditiveBlending} depthWrite={false} />
           </sprite>
           {[0, 1, 2].map((i) => (
             <group key={i} rotation={[1.1, 0, (i * Math.PI) / 3]}>
               <mesh>
                 <torusGeometry args={[0.95, 0.014, 6, 90]} />
-                <meshBasicMaterial color="#c4b5fd" transparent opacity={0.7} />
+                <meshBasicMaterial color={palette.soft.violet} transparent opacity={0.7} />
               </mesh>
               <mesh ref={(el) => (electrons.current[i] = el)}>
                 <sphereGeometry args={[0.075, 12, 12]} />
-                <meshBasicMaterial color="#67e8f9" />
+                <meshBasicMaterial color={palette.soft.cyan} />
               </mesh>
             </group>
           ))}
@@ -309,7 +328,7 @@ function World({ accent, modules, reducedMotion, tipRef, stageRef, onReady }) {
         <Dna ref={dna} />
 
         {FORMULAS.map(([txt, x, y, z, col], i) => (
-          <FormulaSprite key={txt} ref={(el) => (formulas.current[i] = el)} text={txt} color={col} position={[x, y, z]} />
+          <FormulaSprite key={txt} ref={(el) => (formulas.current[i] = el)} text={txt} color={palette.soft[col]} position={[x, y, z]} />
         ))}
       </group>
 
@@ -349,9 +368,10 @@ function Book({ color, width: w, y, rotY }) {
 }
 
 function Cap({ ref }) {
+  const palette = usePalette();
   const reach = 2.7 / Math.SQRT2 - 0.06;
   const gold = <meshStandardMaterial color="#fbbf24" metalness={0.75} roughness={0.28} emissive="#3a2600" />;
-  const cloth = <meshStandardMaterial color="#1d1748" roughness={0.38} metalness={0.45} />;
+  const cloth = <meshStandardMaterial color={palette.night} roughness={0.38} metalness={0.45} />;
   return (
     <group ref={ref} position-y={0.28} rotation-z={-0.07}>
       <mesh>
@@ -383,6 +403,7 @@ function Cap({ ref }) {
 }
 
 function OrbitDots() {
+  const palette = usePalette();
   const geo = useMemo(() => {
     const p = [];
     for (let i = 0; i < 140; i++) {
@@ -393,22 +414,23 @@ function OrbitDots() {
   }, []);
   return (
     <points geometry={geo}>
-      <pointsMaterial color="#8b7fd6" size={0.06} transparent opacity={0.6} />
+      <pointsMaterial color={palette.violet} size={0.06} transparent opacity={0.6} />
     </points>
   );
 }
 
 function Dna({ ref }) {
+  const palette = usePalette();
   const steps = useMemo(() => Array.from({ length: 15 }, (_, k) => ({ y: k * 0.22 - 1.5, a: k * 0.52 })), []);
   const bead = useMemo(() => new THREE.SphereGeometry(0.1, 12, 12), []);
   const rod = useMemo(() => new THREE.CylinderGeometry(0.022, 0.022, 1, 6), []);
   const mats = useMemo(
     () => ({
-      a: new THREE.MeshStandardMaterial({ color: "#22d3ee", emissive: "#0e7490", emissiveIntensity: 0.5 }),
-      b: new THREE.MeshStandardMaterial({ color: "#ec4899", emissive: "#9d174d", emissiveIntensity: 0.5 }),
-      rod: new THREE.MeshStandardMaterial({ color: "#d8d2ff", transparent: true, opacity: 0.55 }),
+      a: new THREE.MeshStandardMaterial({ color: palette.cyan, emissive: palette.cyan, emissiveIntensity: 0.2 }),
+      b: new THREE.MeshStandardMaterial({ color: palette.pink, emissive: palette.pink, emissiveIntensity: 0.2 }),
+      rod: new THREE.MeshStandardMaterial({ color: palette.soft.violet, transparent: true, opacity: 0.55 }),
     }),
-    []
+    [palette]
   );
   return (
     <group ref={ref} position={[-4.7, -1.9, -1.4]} rotation-z={0.25}>
@@ -442,6 +464,7 @@ function FormulaSprite({ ref, text, color, position }) {
 }
 
 function Particles({ ref, count, glow }) {
+  const palette = usePalette();
   const geo = useMemo(() => {
     const p = [];
     const rand = seeded(7); // same field every render
@@ -453,7 +476,7 @@ function Particles({ ref, count, glow }) {
   }, [count]);
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial map={glow} color="#c4b5fd" size={0.18} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
+      <pointsMaterial map={glow} color={palette.soft.violet} size={0.18} transparent opacity={0.75} blending={THREE.AdditiveBlending} depthWrite={false} />
     </points>
   );
 }

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Button } from "@/components/ui";
 
-// Pixel size of public/hero-poster.webp (captured from the live scene)
+// Pixel size of public/hero-poster.webp (captured from the live scene, in the violet theme: hue 293)
 const POSTER = { width: 672, height: 716 };
 
 // three + R3F live in their own chunk, fetched only on this page and only when check3D() allows it
@@ -33,7 +33,7 @@ const subscribeReduce = (cb) => {
   return () => mq.removeEventListener("change", cb);
 };
 
-export default function HeroStage({ accent, modules }) {
+export default function HeroStage({ modules }) {
   const stageRef = useRef(null);
   const tipRef = useRef(null);
   const reducedMotion = useSyncExternalStore(subscribeReduce, () => matchMedia(REDUCE).matches, () => false);
@@ -88,12 +88,12 @@ export default function HeroStage({ accent, modules }) {
           height={POSTER.height}
           loading="eager"
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className={`absolute inset-0 size-full object-contain transition-opacity duration-(--dur-reveal) ${ready ? "opacity-0" : "opacity-100"}`}
+          className={`absolute inset-0 size-full object-contain [filter:hue-rotate(calc((var(--h)-293)*1deg))] transition-opacity duration-(--dur-reveal) ${ready ? "opacity-0" : "opacity-100"}`}
         />
         {load3D && (
           <SceneBoundary onFail={() => setAsk(false)}>
             <div className={`absolute inset-0 transition-opacity duration-(--dur-reveal) ${ready ? "opacity-100" : "opacity-0"}`}>
-              <HeroScene accent={accent} modules={modules} active={onScreen} reducedMotion={reducedMotion} tipRef={tipRef} stageRef={stageRef} onReady={() => setReady(true)} />
+              <HeroScene modules={modules} active={onScreen} reducedMotion={reducedMotion} tipRef={tipRef} stageRef={stageRef} onReady={() => setReady(true)} />
             </div>
           </SceneBoundary>
         )}

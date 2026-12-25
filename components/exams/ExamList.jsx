@@ -97,8 +97,8 @@ export default function ExamList({ basePath }) {
       <div className="flex gap-2">
         {STATUS_TABS.map((t) => (
           <button key={t.value} aria-pressed={status === t.value} onClick={() => setStatus(t.value)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium ${status === t.value ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"}`}>
-            {t.label} <span className={status === t.value ? "text-white/75" : "text-muted"}>{(data ?? []).filter((e) => !t.value || e.status === t.value).length}</span>
+            className={`rounded-full px-4 py-1.5 text-sm font-medium ${status === t.value ? "bg-purple text-white" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"}`}>
+            {t.label} <span className={status === t.value ? "text-white/90" : "text-muted"}>{(data ?? []).filter((e) => !t.value || e.status === t.value).length}</span>
           </button>
         ))}
       </div>

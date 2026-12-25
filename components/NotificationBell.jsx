@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
+import { useDismiss } from "@/lib/useDismiss";
 import { formatDateTime } from "@/lib/time";
 
 // Bell icon with the unread count. Click to see the latest notifications.
@@ -17,18 +18,7 @@ export default function NotificationBell() {
     return () => clearInterval(timer);
   }, [reload]);
 
-  // Escape or a press outside closes the menu. No backdrop, so that press still reaches the page.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
-    const onDown = (e) => !root.current?.contains(e.target) && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onDown);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onDown);
-    };
-  }, [open]);
+  useDismiss(root, open, setOpen);
 
   async function markAllRead() {
     await api.post("/notifications/read-all/");

@@ -17,7 +17,7 @@ export default function RoomBoard({ classes, minutes }) {
 
 const STATE = {
   done: "border-line bg-surface-2 text-ink", // finished classes stay readable; the plain fill marks them done
-  live: "border-accent bg-accent text-accent-ink",
+  live: "border-accent bg-purple text-white",
   later: "border-accent/30 bg-[color-mix(in_srgb,var(--accent)_10%,var(--surface))] text-ink", // not see-through: the lines are behind it
 };
 const NOTE = { done: "Finished", live: "Going on now", later: "" };

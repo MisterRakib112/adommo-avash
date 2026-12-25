@@ -47,7 +47,7 @@ function DailyView({ sessions, viewer }) {
             key={d.key}
             onClick={() => setDay(d.key)}
             className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium press ${
-              day === d.key ? "bg-accent text-white in-data-[theme=dark]:bg-purple" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"
+              day === d.key ? "bg-purple text-white" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"
             }`}
           >
             {d.short}

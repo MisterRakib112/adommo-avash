@@ -216,7 +216,7 @@ function Field({ field: f, value, error, isEdit, onChange }) {
             return (
               <button key={o.value} type="button" aria-pressed={on}
                 onClick={() => onChange(on ? chosen.filter((x) => x !== o.value) : [...chosen, o.value])}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${on ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"}`}>
+                className={`rounded-full px-3 py-1.5 text-sm font-medium ${on ? "bg-purple text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"}`}>
                 {o.label}
               </button>
             );
