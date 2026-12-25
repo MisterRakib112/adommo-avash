@@ -58,10 +58,10 @@ python manage.py runserver
 | `python manage.py seed_exam_demo --minutes 10` | Made-up exams and marks for the demo students, one running now. After `seed_activity_demo`. Local SQLite only |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 
-## Question bank (`seed/questions.json`, `seed/hsc-straight-line.json`)
+## Question bank (`seed/questions.json`, `seed/hsc-straight-line.json`, `seed/hsc-circle.json`)
 
 One question per line; `answer` is the letter of the correct option. `seed_demo` loads the files, and the migrations
-`questions/0002` and `0003` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
+`questions/0002` to `0004` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
 `public/question-figures/`, written in a question or an option as `![what it shows](/question-figures/ssc-higher-math/49.png)`.
 
 ## Demo accounts (from `seed_demo`)

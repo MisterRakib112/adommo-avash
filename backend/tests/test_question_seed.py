@@ -13,7 +13,7 @@ from academics.models import Subject
 from accounts.models import User
 from exams.models import Exam, ExamQuestion
 from questions.models import McqOption, Question
-from questions.seed import HSC_STRAIGHT_LINE, SEED_DIR, SSC_HIGHER_MATH
+from questions.seed import HSC_CIRCLE, HSC_STRAIGHT_LINE, SEED_DIR, SSC_HIGHER_MATH
 from questions.serializers import QuestionSerializer
 
 from .test_api import ADMIN, Base
@@ -34,7 +34,7 @@ class SeedQuestionTests(Base):
             self.assertTrue(form.is_valid(), (q.text, form.errors))
 
     def test_every_figure_exists(self):
-        text = "".join((SEED_DIR / file).read_text(encoding="utf-8") for file in (SSC_HIGHER_MATH, HSC_STRAIGHT_LINE))
+        text = "".join((SEED_DIR / file).read_text(encoding="utf-8") for file in (SSC_HIGHER_MATH, HSC_STRAIGHT_LINE, HSC_CIRCLE))
         found = FIGURE.findall(text)
         self.assertEqual(text.count("!["), len(found))
         for path in found:
@@ -42,19 +42,23 @@ class SeedQuestionTests(Base):
 
     def test_bank_shows_them_in_the_order_of_the_file(self):
         self.login(ADMIN)
-        for level, file in (("ssc", SSC_HIGHER_MATH), ("hsc", HSC_STRAIGHT_LINE)):
+        for level, expected in (("ssc", rows(SSC_HIGHER_MATH)), ("hsc", rows(HSC_CIRCLE) + rows(HSC_STRAIGHT_LINE))):  # newest file first
             bank = self.client.get(f"/api/questions/?version=bn&level={level}").json()
-            self.assertEqual([q["text"] for q in bank], [q["text"] for q in rows(file)])
+            self.assertEqual([q["text"] for q in bank], [q["text"] for q in expected])
 
 
 class MigrationTests(Base):
-    def test_straight_line_adds_only_its_own_file(self):
+    def test_a_chapter_adds_only_its_own_file(self):
         Question.objects.filter(level="hsc").delete()
-        before = set(Question.objects.values_list("id", flat=True))
-        import_module("questions.migrations.0003_hsc_straight_line").add_straight_line(apps, None)
-        new = Question.objects.exclude(id__in=before)
-        self.assertEqual((new.count(), new.filter(level="hsc", chapter="সরলরেখা").count()), (284, 284))
-        self.assertEqual(McqOption.objects.filter(question__in=new, is_correct=True).count(), 284)
+        for add, chapter, count in (
+            (import_module("questions.migrations.0003_hsc_straight_line").add_straight_line, "সরলরেখা", 284),
+            (import_module("questions.migrations.0004_hsc_circle").add_circle, "বৃত্ত", 177),
+        ):
+            before = set(Question.objects.values_list("id", flat=True))
+            add(apps, None)
+            new = Question.objects.exclude(id__in=before)
+            self.assertEqual((new.count(), new.filter(level="hsc", chapter=chapter).count()), (count, count))
+            self.assertEqual(McqOption.objects.filter(question__in=new, is_correct=True).count(), count)
 
     def test_demo_questions_go_and_other_questions_stay(self):
         migration = import_module("questions.migrations.0002_replace_demo_questions")
