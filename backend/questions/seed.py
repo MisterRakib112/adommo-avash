@@ -9,6 +9,7 @@ from pathlib import Path
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
 SSC_HIGHER_MATH = "questions.json"
 HSC_STRAIGHT_LINE = "hsc-straight-line.json"
+HSC_CIRCLE = "hsc-circle.json"
 
 
 def add_questions(Question, McqOption, subjects, file=SSC_HIGHER_MATH):
