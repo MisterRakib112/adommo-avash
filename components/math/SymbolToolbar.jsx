@@ -40,7 +40,7 @@ export default function SymbolToolbar({ onInsert }) {
         <div className="mt-2 max-h-56 space-y-3 overflow-y-auto border-t border-line pt-2 pr-1">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <button type="button" onMouseDown={keepFocus} onClick={() => setEditing((x) => !x)}
-              className={`rounded-md px-2 py-1 font-medium ${editing ? "bg-accent text-white" : "bg-surface text-ink ring-1 ring-line-strong"}`}>
+              className={`rounded-md px-2 py-1 font-medium ${editing ? "bg-purple text-white" : "bg-surface text-ink ring-1 ring-line-strong"}`}>
               {editing ? "Done customising" : "Customise my quick bar"}
             </button>
             {editing && (

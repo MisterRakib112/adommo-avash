@@ -14,7 +14,7 @@ function initials(name) {
 export function TeacherPhoto({ name, src, className = "" }) {
   const [broken, setBroken] = useState(null); // the src that failed
   return (
-    <span className={`relative grid aspect-square shrink-0 place-items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,#0e7490,var(--brand-purple)_55%,#be185d)] font-bold text-white ${className}`}>
+    <span className={`relative grid aspect-square shrink-0 place-items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,color-mix(in_oklab,var(--brand-cyan),black_40%),var(--brand-purple)_55%,var(--brand-pink-deep))] font-bold text-white ${className}`}>
       <span aria-hidden={Boolean(src)}>{initials(name)}</span>
       {src && src !== broken && (
         // eslint-disable-next-line @next/next/no-img-element -- already a small 480px WebP from our API

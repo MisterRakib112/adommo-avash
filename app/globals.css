@@ -1,15 +1,29 @@
 @import "tailwindcss";
 
 /* =========================================================
-   Brand colours, from design/eduhero.html :root
+   Colour themes: data-color on <html>, picked in components/ColorPicker.jsx
    ========================================================= */
+/* Violet is the default, from design/eduhero.html. The names are violet's own; in another theme
+   the same variable holds that theme's colour for the same job:
+   --h: hue of every background, text and border   violet: main colour
+   purple: main colour, dark, under white text     pink-deep: end of the button and logo gradient, under white text (4.5:1, both)
+   cyan, pink: the two colours beside it */
+:root,
+[data-color="violet"] { --h: 293; --brand-violet: #a855f7; --brand-purple: #7c3aed; --brand-pink-deep: #db2777; --brand-cyan: #22d3ee; --brand-pink: #ec4899; }
+[data-color="pink"]   { --h: 350; --brand-violet: #f472b6; --brand-purple: #be185d; --brand-pink-deep: #c2255c; --brand-cyan: #e879f9; --brand-pink: #fb7185; }
+[data-color="red"]    { --h: 22;  --brand-violet: #f87171; --brand-purple: #b91c1c; --brand-pink-deep: #be185d; --brand-cyan: #f472b6; --brand-pink: #fb923c; }
+[data-color="orange"] { --h: 48;  --brand-violet: #fb923c; --brand-purple: #b43c0a; --brand-pink-deep: #b91c1c; --brand-cyan: #fb7185; --brand-pink: #facc15; }
+[data-color="gold"]   { --h: 85;  --brand-violet: #facc15; --brand-purple: #8a5a00; --brand-pink-deep: #b45309; --brand-cyan: #fb923c; --brand-pink: #a3e635; }
+[data-color="lime"]   { --h: 128; --brand-violet: #a3e635; --brand-purple: #456f0e; --brand-pink-deep: #15803d; --brand-cyan: #facc15; --brand-pink: #4ade80; }
+[data-color="green"]  { --h: 155; --brand-violet: #4ade80; --brand-purple: #137638; --brand-pink-deep: #0f766e; --brand-cyan: #a3e635; --brand-pink: #2dd4bf; }
+[data-color="teal"]   { --h: 185; --brand-violet: #2dd4bf; --brand-purple: #0f766e; --brand-pink-deep: #0e7490; --brand-cyan: #4ade80; --brand-pink: #38bdf8; }
+[data-color="sky"]    { --h: 232; --brand-violet: #38bdf8; --brand-purple: #0369a1; --brand-pink-deep: #1d4ed8; --brand-cyan: #2dd4bf; --brand-pink: #818cf8; }
+[data-color="blue"]   { --h: 262; --brand-violet: #60a5fa; --brand-purple: #1d4ed8; --brand-pink-deep: #6d28d9; --brand-cyan: #22d3ee; --brand-pink: #a78bfa; }
+
 :root {
-  --brand-bg: #0a0620;
-  --brand-bg2: #140b36;
-  --brand-violet: #a855f7;
-  --brand-purple: #7c3aed;
-  --brand-pink: #ec4899;
-  --brand-cyan: #22d3ee;
+  --brand-bg: oklch(0.149 0.054 calc(var(--h) - 7));
+  --brand-bg2: oklch(0.195 0.079 calc(var(--h) - 7));
+  /* The same in every theme: they carry a meaning (warning, correct) */
   --brand-amber: #fbbf24;
   --brand-green: #34d399;
 
@@ -36,22 +50,21 @@
 /* ---------- Semantic tokens: light is the default (dashboard) ---------- */
 :root,
 [data-theme="light"] {
-  --canvas: #f7f5ff;
+  --canvas: oklch(0.975 0.013 var(--h));
   --surface: #ffffff;
-  --surface-2: #f1eefb;
-  --ink: #1a1033;
-  --muted: #5b5478;
-  --line: #e4def5;
-  --line-strong: #8a82a8;   /* input borders: 3:1 against surface */
-  --accent: #7c3aed;
-  --accent-ink: #ffffff;    /* text on accent fills */
+  --surface-2: oklch(0.955 0.018 var(--h));
+  --ink: oklch(0.209 0.066 var(--h));
+  --muted: oklch(0.467 0.058 var(--h));
+  --line: oklch(0.912 0.032 var(--h));
+  --line-strong: oklch(0.627 0.057 var(--h)); /* input borders: 3:1 against surface */
+  --accent: var(--brand-purple);
   --success: #047857;
   --danger: #b91c1c;
   --warning: #92400e;
-  --info: #6d28d9;
+  --info: color-mix(in oklab, var(--brand-purple) 90%, black);
   --card-shadow: 0 1px 2px rgb(26 16 51 / 0.06), 0 8px 24px rgb(26 16 51 / 0.06);
   --primary-fill: var(--brand-purple);
-  --primary-shadow: 0 1px 2px rgb(76 29 149 / 0.25);
+  --primary-shadow: 0 1px 2px color-mix(in srgb, var(--brand-purple) 30%, transparent);
   color-scheme: light;
 }
 
@@ -59,21 +72,19 @@
 [data-theme="dark"] {
   --canvas: var(--brand-bg);
   --surface: var(--brand-bg2);
-  --surface-2: #1d1247;
-  --ink: #f5f3ff;
-  --muted: #b9b3d6;
-  --line: rgb(168 85 247 / 0.28);
-  --line-strong: rgb(196 181 253 / 0.5);
+  --surface-2: oklch(0.235 0.094 calc(var(--h) - 7));
+  --ink: oklch(0.969 0.016 var(--h));
+  --muted: oklch(0.783 0.05 var(--h));
+  --line: color-mix(in srgb, var(--brand-violet) 28%, transparent);
+  --line-strong: oklch(0.811 0.101 var(--h) / 0.5);
   --accent: var(--brand-violet);
-  --accent-ink: #ffffff;
   --success: var(--brand-green);
   --danger: #f87171;
   --warning: var(--brand-amber);
   --info: var(--brand-cyan);
   --card-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
-  /* ends on pink-600, not the brand pink: white text needs 4.5:1 */
-  --primary-fill: linear-gradient(135deg, var(--brand-purple), #db2777);
-  --primary-shadow: 0 10px 30px rgb(168 85 247 / 0.45);
+  --primary-fill: linear-gradient(135deg, var(--brand-purple), var(--brand-pink-deep));
+  --primary-shadow: 0 10px 30px color-mix(in srgb, var(--brand-violet) 45%, transparent);
   color-scheme: dark;
 }
 
@@ -86,7 +97,6 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
@@ -104,7 +114,7 @@
   --font-bangla: var(--font-hind), var(--font-sora), sans-serif;
 
   --shadow-card: var(--card-shadow);
-  --shadow-glow: 0 10px 30px rgb(168 85 247 / 0.45);
+  --shadow-glow: 0 10px 30px color-mix(in srgb, var(--brand-violet) 45%, transparent);
 }
 
 @theme {
@@ -269,10 +279,10 @@ body:has([data-public], [data-student], [data-admin][data-theme="dark"], [data-t
 /* ---------- Hero ---------- */
 .hero-bg {
   background:
-    radial-gradient(900px 620px at 76% 42%, rgb(124 58 237 / 0.38), transparent 62%),
-    radial-gradient(700px 480px at 8% 92%, rgb(34 211 238 / 0.13), transparent 60%),
-    radial-gradient(500px 360px at 40% 0%, rgb(236 72 153 / 0.12), transparent 70%),
-    linear-gradient(180deg, #0a0620 0%, #0e0829 55%, #0a0620 100%);
+    radial-gradient(900px 620px at 76% 42%, color-mix(in srgb, var(--brand-purple) 38%, transparent), transparent 62%),
+    radial-gradient(700px 480px at 8% 92%, color-mix(in srgb, var(--brand-cyan) 13%, transparent), transparent 60%),
+    radial-gradient(500px 360px at 40% 0%, color-mix(in srgb, var(--brand-pink) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--brand-bg) 0%, color-mix(in srgb, var(--brand-bg) 60%, var(--brand-bg2)) 55%, var(--brand-bg) 100%);
 }
 
 /* Perspective grid floor. The grid moves with translate on a child (compositor), not background-position. */
@@ -291,8 +301,8 @@ body:has([data-public], [data-student], [data-admin][data-theme="dark"], [data-t
   position: absolute;
   inset: -64px 0 0;
   background-image:
-    linear-gradient(rgb(168 85 247 / 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(168 85 247 / 0.22) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--brand-violet) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-violet) 22%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
   animation: grid-move 6s linear infinite;
 }

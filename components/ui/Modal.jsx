@@ -19,7 +19,7 @@ export default function Modal({ open, onClose, title, children, footer, size = "
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0620]/55 p-4 transition-opacity duration-200 ease-out starting:opacity-0"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-(--brand-bg)/55 p-4 transition-opacity duration-200 ease-out starting:opacity-0"
       onMouseDown={(e) => { pressedOutside.current = e.target === e.currentTarget; }}
       onClick={() => pressedOutside.current && onClose()}
     >

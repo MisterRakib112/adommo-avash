@@ -237,14 +237,14 @@ function TabRow({ items, active, onChange, big = false, pills = false }) {
       {items.map((it) => {
         const isActive = active === it.value;
         const cls = pills
-          ? `rounded-full px-4 py-1.5 text-sm font-medium ${isActive ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"}`
+          ? `rounded-full px-4 py-1.5 text-sm font-medium ${isActive ? "bg-purple text-white" : "bg-surface text-muted ring-1 ring-line hover:bg-surface-2"}`
           : `border-b-2 px-4 py-2 font-semibold ${big ? "text-base" : "text-sm"} ${
               isActive ? "border-accent text-accent" : "border-transparent text-muted hover:text-ink"
             }`;
         return (
           <button key={it.value} onClick={() => onChange(it.value)} aria-pressed={isActive} className={`whitespace-nowrap ${cls}`}>
             {it.label}
-            {it.count !== undefined && <span className={`ml-1.5 ${isActive ? "text-white/75" : "text-muted"}`}>{it.count}</span>}
+            {it.count !== undefined && <span className={`ml-1.5 ${isActive ? "text-white/90" : "text-muted"}`}>{it.count}</span>}
             {it.soon && <span className="ml-1.5 rounded bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning">Soon</span>}
           </button>
         );

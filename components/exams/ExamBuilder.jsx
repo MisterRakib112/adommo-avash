@@ -155,7 +155,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
                 {batchOptions.map((b) => (
                   <button key={b.id} type="button" aria-pressed={form.batches.includes(b.id)} onClick={() => toggleBatch(b.id)}
                     className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                      form.batches.includes(b.id) ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"
+                      form.batches.includes(b.id) ? "bg-purple text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"
                     }`}>
                     {b.name}
                   </button>

@@ -24,9 +24,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // The script sets the visitor's colour theme (components/ColorPicker.jsx) before the first paint;
+  // suppressHydrationWarning because React did not put that attribute there.
   // data-scroll-behavior: a new page opens at the top at once, only same-page links scroll smoothly
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${bangla.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${sora.variable} ${bangla.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var c=localStorage.getItem("color-theme");if(c)document.documentElement.dataset.color=c}catch(e){}` }} />
+      </head>
       <body className="min-h-full flex flex-col"><Providers>{children}</Providers></body>
     </html>
   );

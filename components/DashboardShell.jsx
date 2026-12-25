@@ -12,6 +12,7 @@ import Icon from "@/components/landing/Icon";
 import { TeacherPhoto } from "@/components/landing/TeacherCard";
 import TabBar from "@/components/student/TabBar";
 import { useTheme } from "@/components/ThemeScope";
+import { ColorButton } from "@/components/ColorPicker";
 
 // The frame around every dashboard page: sidebar + top bar.
 // Used by app/admin/layout.jsx, app/teacher/layout.jsx and app/student/layout.jsx.
@@ -101,6 +102,7 @@ function Shell({ role, children }) {
           <div className="hidden md:block" />
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <ColorButton />
             <ThemeButton />
             <NotificationBell />
             {!isStudent && <div className="hidden text-right sm:block">

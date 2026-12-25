@@ -107,7 +107,7 @@ export default function ResponseForm({ request, existing, myClasses, onSubmit })
                     {[["none", "Not free"], ["whole", "Whole day"], ["times", "Specific times"]].map(([m, label]) => (
                       <button key={m} type="button" onClick={() => setMode(day, m)}
                         className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                          mode === m ? "bg-accent text-white" : "bg-surface-2 text-muted hover:bg-line"
+                          mode === m ? "bg-purple text-white" : "bg-surface-2 text-muted hover:bg-line"
                         }`}>
                         {label}
                       </button>

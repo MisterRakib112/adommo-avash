@@ -7,7 +7,7 @@ import { modules } from "./content";
 import { Reveal, SectionHeader } from "./Reveal";
 
 // Same order and colours as the module planets in the hero
-const TINTS = ["#22d3ee", "#a855f7", "#ec4899", "#fbbf24"];
+const TINTS = ["var(--brand-cyan)", "var(--brand-violet)", "var(--brand-pink)", "var(--brand-amber)"];
 
 // Desktop: the text blocks scroll normally while a sticky panel beside them shows the module
 // in the middle of the screen. Phones: plain stacked cards, no sticky part.
@@ -97,7 +97,7 @@ export default function Modules() {
                   </span>
                   <div className="h-1 flex-1 overflow-hidden rounded-full bg-ink/10">
                     <m.div
-                      className="h-full origin-left rounded-full bg-[linear-gradient(90deg,#22d3ee,#a855f7,#ec4899)]"
+                      className="h-full origin-left rounded-full bg-linear-to-r from-cyan via-violet to-pink"
                       style={{ scaleX: scrollYProgress }}
                     />
                   </div>

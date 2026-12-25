@@ -61,7 +61,7 @@ export default function CreateRequestModal({ open, onClose, onCreate, subjects }
                 onClick={() => toggleDay(d.key)}
                 aria-pressed={days.includes(d.key)}
                 className={`rounded-full px-3 py-1.5 text-sm font-medium press ${
-                  days.includes(d.key) ? "bg-accent text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"
+                  days.includes(d.key) ? "bg-purple text-white" : "bg-surface text-muted ring-1 ring-line-strong hover:bg-surface-2"
                 }`}
               >
                 {d.short}

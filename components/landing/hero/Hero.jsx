@@ -5,7 +5,6 @@ import { modules } from "../content";
 import { useFees } from "../WebsiteProvider";
 import HeroStage from "./HeroStage";
 
-const ACCENT = "#22d3ee"; // label dot, 3D platform, rings and light
 const HEADLINE = ["Get", "ready", "for", "SSC", "and", "HSC,", "the", "smart", "way"];
 const PLANETS = modules.map((mod) => ({ title: mod.short, text: mod.title }));
 
@@ -13,7 +12,7 @@ export default function Hero() {
   const noFees = useFees()?.length === 0; // then the fees section is not on the page
 
   return (
-    <section className="hero-bg relative isolate overflow-hidden" style={{ "--accent": ACCENT }}>
+    <section className="hero-bg relative isolate overflow-hidden" style={{ "--accent": "var(--brand-cyan)" }}>
       <div className="hero-grid" aria-hidden="true" />
       <Container className="grid min-h-dvh items-center gap-6 pb-16 pt-24 lg:grid-cols-[1.02fr_1fr] lg:pt-28">
         <div className="relative z-10">
@@ -53,7 +52,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <HeroStage accent={ACCENT} modules={PLANETS} />
+        <HeroStage modules={PLANETS} />
       </Container>
     </section>
   );
