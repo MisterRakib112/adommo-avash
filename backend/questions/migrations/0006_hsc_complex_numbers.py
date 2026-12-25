@@ -13,7 +13,6 @@ def add_complex_numbers(apps, schema_editor):
 
 class Migration(migrations.Migration):
 
-    # 0005 is SSC General Math, on a branch of its own. Whichever is merged second must depend on the other.
     dependencies = [("questions", "0004_hsc_circle")]
 
     operations = [migrations.RunPython(add_complex_numbers, migrations.RunPython.noop)]
