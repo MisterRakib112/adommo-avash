@@ -19,7 +19,7 @@ from videos.services import continue_watching, videos_for
 
 from . import services
 from .models import Bookmark, DailyActivity, FocusTimer, Mistake, PracticeAnswer, StudentGoal
-from .serializers import (ActivityDaySerializer, AnswerSerializer, FocusTimerSerializer, HeartbeatSerializer,
+from .serializers import (ActivityDaySerializer, AnswerSerializer, CqSerializer, FocusTimerSerializer, HeartbeatSerializer,
                           NewSetSerializer, PracticeQuestionSerializer, SavedQuestionSerializer, StudentGoalSerializer)
 
 ENABLED_METRICS = ["questions", "study"]
@@ -159,22 +159,48 @@ def bookmarked_ids(user):
     return set(Bookmark.objects.filter(student=user).values_list("question_id", flat=True))
 
 
+def chapter_menu(batch, questions):
+    """The subjects of the batch's level, each with its chapters and how many of these questions they have"""
+    chapters = {}
+    for row in questions.order_by("chapter").values("subject_id", "chapter").annotate(count=Count("id")):
+        chapters.setdefault(row["subject_id"], []).append({"name": row["chapter"], "question_count": row["count"]})
+    is_open = bool(batch) and batch.level in ENABLED_LEVELS
+    subjects = Subject.objects.filter(**{f"for_{batch.level}": True}) if is_open else []
+    return {
+        "level": batch.level if batch else None,
+        "is_open": is_open,
+        "subjects": [{"id": s.id, "name": s.name, "chapters": chapters.get(s.id, [])} for s in subjects],
+    }
+
+
+@api_view(["GET"])
+@permission_classes([IsStudent])
+def cq(request):
+    """GET /api/student/cq/  -> the subjects and chapters with creative questions"""
+    batch = batch_of(request.user)
+    return Response(chapter_menu(batch, services.cq_questions(batch)))
+
+
+@api_view(["GET"])
+@permission_classes([IsStudent])
+def cq_chapter(request):
+    """GET /api/student/cq/questions/?subject={id}&chapter=..  -> the newest creative questions of one chapter"""
+    subject, chapter = request.query_params.get("subject", ""), request.query_params.get("chapter")
+    if not subject.isdecimal() or not chapter:
+        raise ValidationError({"detail": "Choose a subject and a chapter."})
+    rows = services.cq_questions(batch_of(request.user)).filter(subject=subject, chapter=chapter)
+    questions = rows.select_related("subject").prefetch_related("parts")[:LIST_LIMIT]
+    return Response({"count": rows.count(), "questions": CqSerializer(questions, many=True).data})
+
+
 @api_view(["GET"])
 @permission_classes([IsStudent])
 def practice(request):
     """GET /api/student/practice/  -> the subjects and chapters this student can practise"""
     count_finished_exams(request.user)
     batch = batch_of(request.user)
-    chapters = {}
-    rows = services.practice_questions(batch).order_by("chapter").values("subject_id", "chapter").annotate(count=Count("id"))
-    for row in rows:
-        chapters.setdefault(row["subject_id"], []).append({"name": row["chapter"], "question_count": row["count"]})
-    is_open = bool(batch) and batch.level in ENABLED_LEVELS
-    subjects = Subject.objects.filter(**{f"for_{batch.level}": True}) if is_open else []
     return Response({
-        "level": batch.level if batch else None,
-        "is_open": is_open,
-        "subjects": [{"id": s.id, "name": s.name, "chapters": chapters.get(s.id, [])} for s in subjects],
+        **chapter_menu(batch, services.practice_questions(batch)),
         "mistake_count": services.not_in_open_exam(Mistake.objects.filter(student=request.user)).count(),
         "bookmark_count": services.not_in_open_exam(Bookmark.objects.filter(student=request.user)).count(),
     })

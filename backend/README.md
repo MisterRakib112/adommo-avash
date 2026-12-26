@@ -10,7 +10,7 @@ The API for the Adommo Avash website. The Next.js frontend (the folder above thi
 | `academics` | Batches, subjects, rooms |
 | `routine` | Weekly class sessions (the admin's draft), published copies, clash check (`routine/clash.py`) |
 | `availability` | Availability requests, one reply per teacher, free time slots |
-| `questions` | Question bank (MCQ, versions, SSC/HSC sections, measured difficulty) |
+| `questions` | Question bank (MCQ and CQ, versions, SSC/HSC sections, measured difficulty) |
 | `exams` | Exams built from the bank, published to batches; students' attempts, marks, ranks and leaderboard (rules in `exams/services.py`) |
 | `notifications` | In-app notifications (bell icon) |
 
@@ -64,6 +64,9 @@ One question per line; `answer` is the letter of the correct option. `seed_demo`
 `questions/0002` to `0007` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
 `public/question-figures/`, written in a question or an option as `![what it shows](/question-figures/ssc-higher-math/49.png)`.
 
+A CQ has a stem and parts: four (marks 1, 2, 3, 4) or three for the math subjects (2, 4, 4). The server sets the marks
+(`CQ_MARKS` in `questions/models.py`). Each part can have a model answer. Online exams take MCQs only.
+
 ## Demo accounts (from `seed_demo`)
 
 | Role | Phone | Password |
@@ -101,6 +104,7 @@ All start with `/api/`. Every request except login, register and the batch list 
 | `student/practice/` | students | Subjects and chapters to practise |
 | `student/practice/sets/` | students | POST: a new set of up to 10 questions, without answers |
 | `student/practice/sets/{id}/answer/` | students | POST one answer, get the correct option and explanation |
+| `student/cq/`, `student/cq/questions/?subject={id}&chapter=..` | students | Chapters with creative questions; the questions of one chapter with model answers |
 | `student/mistakes/` | students | Mistake book: in after a wrong answer, out after one correct answer |
 | `student/bookmarks/`, `student/bookmarks/{question id}/` | students | List; PUT adds, DELETE removes |
 | `videos/` | admin | The YouTube videos for students |

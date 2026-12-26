@@ -20,7 +20,7 @@ class QuestionViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAdminOrTeacher]
 
     def get_queryset(self):
-        qs = Question.objects.select_related("subject", "created_by").prefetch_related("options")
+        qs = Question.objects.select_related("subject", "created_by").prefetch_related("options", "parts")
         p = self.request.query_params
         for field in ("version", "level", "type", "category", "chapter", "board", "year"):
             if p.get(field):

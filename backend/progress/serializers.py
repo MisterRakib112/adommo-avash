@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from questions.models import Question
-from questions.serializers import OptionSerializer
+from questions.serializers import OptionSerializer, PartSerializer
 
 from . import services
 from .models import DailyActivity, FocusTimer, StudentGoal
@@ -62,6 +62,17 @@ class SavedQuestionSerializer(PracticeQuestionSerializer):
 
     def get_answer(self, question):
         return services.correct_answer(question) if question.id in self.context["answered"] else None
+
+
+class CqSerializer(serializers.ModelSerializer):
+    """A CQ as a student reads it. The model answers are included: the page shows them after a tap."""
+
+    subject = serializers.CharField(source="subject.name")
+    parts = PartSerializer(many=True)
+
+    class Meta:
+        model = Question
+        fields = ["id", "version", "level", "category", "board", "year", "institution", "subject", "chapter", "text", "parts"]
 
 
 class NewSetSerializer(serializers.Serializer):

@@ -1,10 +1,10 @@
 import { Badge } from "@/components/ui";
 import MathText from "@/components/MathText";
-import { CQ_PARTS, VERSIONS, sourceLabel, levelOf } from "@/lib/questionConfig";
+import { VERSIONS, sourceLabel, levelOf, partLetter } from "@/lib/questionConfig";
 import { getDifficulty } from "@/lib/difficulty";
 
 // Shows one question.
-// showAnswer: highlight the correct option and show the explanation
+// showAnswer: highlight the correct option and show the explanation (CQ: the model answers)
 // showMeta:   show the level, source, subject, difficulty and stats line
 // children:   optional action buttons (Edit / Delete)
 export default function QuestionCard({ question: q, showAnswer = true, showMeta = true, children }) {
@@ -18,7 +18,10 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
             <Badge color="blue">{levelOf(q.level)?.label} {q.type.toUpperCase()}</Badge>
             <Badge color="gray">{VERSIONS.find((v) => v.value === q.version)?.short}</Badge>
             <Badge color="gray">{sourceLabel(q)}</Badge>
-            <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
+            {/* Difficulty is measured from MCQ answers */}
+            {q.type === "mcq" && (
+              <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
+            )}
           </div>
           <p className="text-xs text-muted">
             {q.subject} · {q.chapter} · by {q.createdByName || "Admin"}
@@ -46,16 +49,21 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
         </div>
       )}
 
-      {/* CQ display is ready for when CQ is switched on */}
       {q.type === "cq" && (
-        <ol className="mt-3 space-y-2">
+        <ol className="mt-3 space-y-3">
           {q.parts.map((p) => (
-            <li key={p.label} className="flex gap-2 text-sm">
-              <span className="font-semibold">{p.label}.</span>
-              <MathText text={p.text} className="flex-1" />
-              <span className="whitespace-nowrap text-xs text-muted">
-                {CQ_PARTS.find((c) => c.label === p.label)?.name} · {p.marks}
-              </span>
+            <li key={p.label} className="text-sm">
+              <div className="flex gap-2">
+                <span className="font-semibold">{partLetter(q.version, p.label)}.</span>
+                <MathText text={p.text} className="min-w-0 flex-1 wrap-break-word" />
+                <span className="font-semibold text-muted" aria-label={`${p.marks} marks`}>{p.marks}</span>
+              </div>
+              {showAnswer && p.answer && (
+                <div className="mt-2 overflow-x-auto rounded-lg bg-surface-2 px-3 py-2 text-muted">
+                  <span className="font-medium">Answer: </span>
+                  <MathText text={p.answer} />
+                </div>
+              )}
             </li>
           ))}
         </ol>

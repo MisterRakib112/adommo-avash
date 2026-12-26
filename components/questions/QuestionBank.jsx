@@ -62,7 +62,7 @@ export default function QuestionBank() {
     (!filters.year || q.year === filters.year) &&
     (!filters.difficulty || getDifficulty(q).value === filters.difficulty) &&
     (!onlyMine || q.createdBy === user.id) &&
-    (!text || [q.text, q.chapter, q.institution].some((s) => s.toLowerCase().includes(text)))
+    (!text || [q.text, q.chapter, q.institution, ...(q.parts ?? []).map((p) => p.text)].some((s) => s.toLowerCase().includes(text)))
   );
 
   const canEdit = (q) => isAdmin || q.createdBy === user.id;
@@ -88,7 +88,7 @@ export default function QuestionBank() {
   }
 
   function openNew() {
-    setForm({ initial: { version, level, category: category === "all" ? levelInfo.categories[0].value : category } });
+    setForm({ initial: { version, level, type, category: category === "all" ? levelInfo.categories[0].value : category } });
   }
 
   return (
@@ -98,7 +98,7 @@ export default function QuestionBank() {
           <h1 className="text-2xl font-bold">Question bank</h1>
           <p className="text-sm text-muted">{questions.length} questions in total</p>
         </div>
-        {sectionOpen && <Button onClick={openNew}>+ New {levelInfo.label} MCQ</Button>}
+        {sectionOpen && <Button onClick={openNew}>+ New {levelInfo.label} {typeInfo.label}</Button>}
       </div>
 
       {/* Version: two separate banks */}
@@ -163,8 +163,10 @@ export default function QuestionBank() {
               options={allSubjects.filter((s) => subjectAtLevel(s, level)).map((s) => ({ value: s.name, label: s.name }))} />
             <Select label="Chapter" name="chapterFilter" value={filters.chapter} onChange={(e) => setFilter("chapter", e.target.value)}
               placeholder="All chapters" options={chapters.map((c) => ({ value: c, label: c }))} />
-            <Select label="Difficulty" name="difficultyFilter" value={filters.difficulty}
-              onChange={(e) => setFilter("difficulty", e.target.value)} placeholder="Any" options={DIFFICULTY_FILTERS} />
+            {type === "mcq" && (
+              <Select label="Difficulty" name="difficultyFilter" value={filters.difficulty}
+                onChange={(e) => setFilter("difficulty", e.target.value)} placeholder="Any" options={DIFFICULTY_FILTERS} />
+            )}
             {category === "board" && (
               <Select label="Board" name="boardFilter" value={filters.board} onChange={(e) => setFilter("board", e.target.value)}
                 placeholder="All boards" options={BOARDS.map((b) => ({ value: b, label: b }))} />

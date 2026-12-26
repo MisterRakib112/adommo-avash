@@ -1,10 +1,10 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
-import { Card, Chip, Spinner } from "@/components/ui";
+import { Card } from "@/components/ui";
 import EmptyState from "@/components/EmptyState";
 import LoadState from "@/components/LoadState";
 import Icon from "@/components/landing/Icon";
+import ChapterPicker, { questions } from "@/components/student/ChapterPicker";
 import PracticeSet, { usePractice } from "@/components/student/PracticeSet";
 import { useApi } from "@/lib/useApi";
 
@@ -25,7 +25,10 @@ export default function Practice() {
       <LoadState loading={!data} error={data ? null : error} onRetry={reload}>
         {data && (
           <>
-            {data.isOpen ? <Chapters subjects={data.subjects} practice={practice} /> : (
+            {data.isOpen ? (
+              <ChapterPicker subjects={data.subjects} icon="pencil" busy={practice.starting}
+                onPick={(subject, chapter) => practice.start(chapter, { subject: subject.id, chapter })} />
+            ) : (
               <Card>
                 <EmptyState
                   icon="pencil"
@@ -42,47 +45,6 @@ export default function Practice() {
         )}
       </LoadState>
     </div>
-  );
-}
-
-const questions = (n) => `${n} ${n === 1 ? "question" : "questions"}`;
-
-function Chapters({ subjects, practice }) {
-  const [picked, setPicked] = useState(null);
-  const subject = subjects.find((s) => s.id === picked) ?? subjects.find((s) => s.chapters.length) ?? subjects[0];
-  if (!subject) return <Card><EmptyState icon="pencil" text="Practice questions will show up here soon." /></Card>;
-
-  return (
-    <Card title="Pick a subject">
-      <div role="group" aria-label="Subject" className="flex flex-wrap gap-2">
-        {subjects.map((s) => <Chip key={s.id} selected={s === subject} onClick={() => setPicked(s.id)}>{s.name}</Chip>)}
-      </div>
-      <h2 className="mb-4 mt-6 font-semibold">Pick a chapter</h2>
-      {subject.chapters.length === 0 ? (
-        <EmptyState icon="pencil" text={`No ${subject.name} questions here yet. Try another subject for now.`} />
-      ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {subject.chapters.map((c) => (
-            <li key={c.name} className="min-w-0">
-              <button
-                type="button"
-                disabled={Boolean(practice.starting)}
-                onClick={() => practice.start(c.name, { subject: subject.id, chapter: c.name })}
-                className="press lift flex h-full min-h-16 w-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface-2 px-4 py-3 text-left [--press-scale:0.985]"
-              >
-                <span className="min-w-0">
-                  <span className="block font-semibold wrap-break-word">{c.name}</span>
-                  <span className="mt-0.5 block text-sm text-muted">{questions(c.questionCount)}</span>
-                </span>
-                <span className="shrink-0 text-(--metric-questions)">
-                  {practice.starting === c.name ? <Spinner size={20} /> : <Icon name="pencil" size={20} />}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Card>
   );
 }
 
