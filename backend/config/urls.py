@@ -11,8 +11,8 @@ from doubts.views import DoubtViewSet
 from exams import student_views as student_exams
 from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
-from progress.views import (activity, badges, bookmark, bookmarks, focus, focus_log, goals, heartbeat, mistakes, overview,
-                            practice, practice_answer, practice_sets)
+from progress.views import (activity, badges, bookmark, bookmarks, cq, cq_chapter, focus, focus_log, goals, heartbeat, mistakes,
+                            overview, practice, practice_answer, practice_sets)
 from questions.views import QuestionViewSet
 from routine.views import ClassSessionViewSet, discard_changes, publish_routine, published_routine, routine_status
 from videos.views import VideoViewSet, student_videos, student_watch
@@ -56,6 +56,8 @@ api = [
     path("student/practice/", practice),
     path("student/practice/sets/", practice_sets),
     path("student/practice/sets/<int:pk>/answer/", practice_answer),
+    path("student/cq/", cq),
+    path("student/cq/questions/", cq_chapter),
     path("student/mistakes/", mistakes),
     path("student/bookmarks/", bookmarks),
     path("student/bookmarks/<int:question_id>/", bookmark),

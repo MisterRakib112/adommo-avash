@@ -249,6 +249,13 @@ def practice_questions(batch):
             .exclude(exam_uses__exam__in=open_exam_ids()))
 
 
+def cq_questions(batch):
+    """The CQs a student of this batch may read, with the model answers. They are never in an online exam."""
+    if not batch or batch.level not in ENABLED_LEVELS:
+        return Question.objects.none()
+    return Question.objects.filter(level=batch.level, version=batch.version, type=Question.Type.CQ)
+
+
 def not_in_open_exam(rows):
     """rows = Mistake or Bookmark. Left out until the exam is over, because these lists show the answers."""
     return rows.exclude(question__exam_uses__exam__in=open_exam_ids())

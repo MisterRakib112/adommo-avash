@@ -8,9 +8,12 @@ CATEGORIES = {
     "ssc": ["board", "school", "advanced"],
     "hsc": ["board", "college", "varsity", "advanced"],
 }
-# Parts that are switched on today. CQ has its place but is "coming soon".
+# Parts that are switched on today
 ENABLED_LEVELS = {"ssc", "hsc"}
-ENABLED_TYPES = {"mcq"}
+ENABLED_TYPES = {"mcq", "cq"}
+# Marks of the parts of a CQ, by the number of parts. Always 10 in total.
+# 4 parts: most subjects. 3 parts: the math subjects.
+CQ_MARKS = {4: [1, 2, 3, 4], 3: [2, 4, 4]}
 
 # Difficulty is measured, not chosen: see Question.difficulty
 MIN_ATTEMPTS = 30
@@ -79,3 +82,17 @@ class McqOption(models.Model):
     class Meta:
         ordering = ["label"]
         constraints = [models.UniqueConstraint(fields=["question", "label"], name="unique_option_label")]
+
+
+class CqPart(models.Model):
+    """One part (a, b, c, d) of a CQ. The stem is Question.text."""
+
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="parts")
+    label = models.CharField(max_length=1)  # a, b, c, d
+    text = models.TextField()
+    marks = models.PositiveSmallIntegerField()  # set by the server from CQ_MARKS
+    answer = models.TextField(blank=True)  # model answer, optional
+
+    class Meta:
+        ordering = ["label"]
+        constraints = [models.UniqueConstraint(fields=["question", "label"], name="unique_part_label")]

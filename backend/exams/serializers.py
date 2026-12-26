@@ -59,6 +59,8 @@ class ExamSerializer(serializers.ModelSerializer):
                 q = found.get(qid)
                 if q is None:
                     raise serializers.ValidationError({"question_ids": f"Question {qid} does not exist."})
+                if q.type != Question.Type.MCQ:
+                    raise serializers.ValidationError({"question_ids": "Online exams take MCQs only."})
                 if (q.version, q.level, q.subject_id) != (version, level, subject.id):
                     raise serializers.ValidationError({"question_ids": f"Question {qid} is not a {level.upper()} {subject.name} question in this version."})
 
