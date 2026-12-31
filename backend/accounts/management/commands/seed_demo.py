@@ -16,8 +16,9 @@ from django.utils import timezone
 from academics.models import Batch, Room, Subject
 from accounts.models import StudentProfile, TeacherProfile, User
 from availability.models import AvailabilityRequest, AvailabilityResponse, AvailabilitySlot
-from questions.models import McqOption, Question
-from questions.seed import HSC_CIRCLE, HSC_COMPLEX_NUMBERS, HSC_STRAIGHT_LINE, SSC_GENERAL_MATH, add_questions
+from questions.models import CqPart, McqOption, Question
+from questions.seed import (HSC_CIRCLE, HSC_COMPLEX_NUMBERS, HSC_ICT_NUMBER_SYSTEMS_CQ, HSC_STRAIGHT_LINE, SSC_GENERAL_MATH,
+                            add_cqs, add_questions)
 from routine.models import ClassSession, RoutinePublication
 from routine.views import current_snapshot
 
@@ -89,6 +90,7 @@ class Command(BaseCommand):
         add_questions(Question, McqOption, subjects, HSC_CIRCLE)
         add_questions(Question, McqOption, subjects, HSC_COMPLEX_NUMBERS)
         add_questions(Question, McqOption, subjects, SSC_GENERAL_MATH)
+        add_cqs(Question, CqPart, subjects, HSC_ICT_NUMBER_SYSTEMS_CQ)
 
         # ---- Availability ----
         avail = load("availability.json")

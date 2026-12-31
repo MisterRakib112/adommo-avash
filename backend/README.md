@@ -59,10 +59,10 @@ python manage.py runserver
 | `python manage.py cq_trial` | Compares AI marks with a teacher's marks on real CQ answers, see below |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 
-## Question bank (`seed/questions.json`, `seed/hsc-straight-line.json`, `seed/hsc-circle.json`, `seed/hsc-complex-numbers.json`, `seed/ssc-general-math.json`)
+## Question bank (`seed/questions.json`, `seed/hsc-straight-line.json`, `seed/hsc-circle.json`, `seed/hsc-complex-numbers.json`, `seed/ssc-general-math.json`, `seed/hsc-ict-number-systems-cq.json`)
 
-One question per line; `answer` is the letter of the correct option. `seed_demo` loads the files, and the migrations
-`questions/0002` to `0007` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
+One question per line; an MCQ has the letter of the correct option in `answer`, a CQ has `parts`. `seed_demo` loads the files, and the migrations
+`questions/0002` to `0009` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
 `public/question-figures/`, written in a question or an option as `![what it shows](/question-figures/ssc-higher-math/49.png)`.
 
 A CQ has a stem and 3 or 4 parts. Each part has its marks and a model answer, and the marks add up to 10. For now CQs are only in the
