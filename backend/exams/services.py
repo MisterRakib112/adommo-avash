@@ -7,7 +7,8 @@
   right without one. Activity, mistake book and question numbers are added by count_finished_exams, which the
   student pages call before they show anything.
 - A CQ exam is written on paper. The student sends photos until closes_at (the end + UPLOAD_TIME); photos that were sent but
-  not handed in count too. A teacher gives marks after that, and only then the student gets a result. CQ marks have no rank
+  not handed in count too. A teacher can mark a paper once it is handed in, the others after closes_at. The student gets the
+  result when there are marks and closes_at has passed. CQ marks have no rank
   and are not on the leaderboard, because they come in one by one.
 """
 import random
@@ -150,8 +151,9 @@ def give_marks(attempt, marks, teacher):
     the first time."""
     attempt = ExamAttempt.objects.select_for_update().get(pk=attempt.pk)
     exam = attempt.exam
-    if timezone.now() < exam.closes_at:
-        raise ExamClosed("Students can still send photos. Marking opens after that.")
+    closed = timezone.now() >= exam.closes_at
+    if not attempt.submitted_at and not closed:
+        raise ExamClosed("This student has not handed in yet.")
     parts = {(row.question_id, part.label): (row, part.marks)
              for row in exam.exam_questions.prefetch_related("question__parts") for part in row.question.parts.all()}
     if set(marks) != set(parts):
@@ -167,7 +169,8 @@ def give_marks(attempt, marks, teacher):
     attempt.score, attempt.marked_at, attempt.marked_by = sum(marks.values()), timezone.now(), teacher
     attempt.save(update_fields=["score", "marked_at", "marked_by"])
     if first_time:
-        notify([attempt.student], "Your CQ marks are ready", f"{exam.title}: see your marks for every part.", f"/student/results/{exam.id}")
+        when = "" if closed else f" from {timezone.localtime(exam.closes_at):%I:%M %p}, when the exam is over for everyone"
+        notify([attempt.student], "Your CQ paper is marked", f"{exam.title}: see your marks for every part{when}.", f"/student/results/{exam.id}")
 
 
 # ---- Correcting a question ----

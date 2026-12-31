@@ -21,7 +21,7 @@ export default function ExamEditor({ id, basePath }) {
       <LoadState loading={exam.loading || subjects.loading} error={exam.error || subjects.error} onRetry={() => { exam.reload(); subjects.reload(); }}>
         {exam.data?.status === "published" ? (
           <p className="rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm text-warning">
-            This exam is published, so it cannot be changed. <Link href={basePath} className="font-semibold underline">Back to exams</Link>
+            This exam is published. To change it, choose &quot;Edit or delete&quot; in the exam list first. <Link href={basePath} className="font-semibold underline">Back to exams</Link>
           </p>
         ) : mine.length === 0 ? (
           <p className="rounded-xl border border-warning/30 bg-warning/10 p-4 text-sm text-warning">

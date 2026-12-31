@@ -18,12 +18,13 @@ class ExamSerializer(serializers.ModelSerializer):
     questions = serializers.SerializerMethodField()
     total_marks = serializers.SerializerMethodField()
     created_by_name = serializers.CharField(source="created_by.name", read_only=True, default="")
+    taken = serializers.SerializerMethodField()
 
     class Meta:
         model = Exam
         fields = ["id", "type", "title", "kind", "version", "level", "subject", "batches", "batch_names", "start_at",
                   "duration_minutes", "shuffle_questions", "shuffle_options", "status", "question_ids", "questions",
-                  "total_marks", "created_by", "created_by_name", "created_at", "published_at"]
+                  "total_marks", "taken", "created_by", "created_by_name", "created_at", "published_at"]
         read_only_fields = ["status", "created_by", "created_at", "published_at"]
 
     def get_batch_names(self, exam):
@@ -35,6 +36,10 @@ class ExamSerializer(serializers.ModelSerializer):
     def get_total_marks(self, exam):
         return sum(eq.marks for eq in exam.exam_questions.all())
 
+    def get_taken(self, exam):
+        """A student has started it. The view adds this; an exam made a moment ago does not have it yet."""
+        return getattr(exam, "taken", False)
+
     def validate_duration_minutes(self, value):
         if not 5 <= value <= LONGEST_EXAM.total_seconds() / 60:
             raise serializers.ValidationError("Duration must be between 5 and 240 minutes.")
@@ -42,7 +47,7 @@ class ExamSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         if self.instance and self.instance.status == Exam.Status.PUBLISHED:
-            raise serializers.ValidationError({"detail": "A published exam cannot be changed."})
+            raise serializers.ValidationError({"detail": "A published exam cannot be changed. Make it a draft first."})
         get = lambda f: attrs.get(f, getattr(self.instance, f, None))
         exam_type, version, level, subject = get("type") or Question.Type.MCQ, get("version"), get("level"), get("subject")
 

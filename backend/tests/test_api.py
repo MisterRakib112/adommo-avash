@@ -323,6 +323,13 @@ class ExamTests(Base):
         self.assertEqual(pub.json()["notified"], 1)  # Sara is the only student in SSC 26 - English Version
         self.assertEqual(self.client.patch(f"/api/exams/{eid}/", {"title": "x"}, format="json").status_code, 400)
         self.assertEqual(self.client.delete(f"/api/exams/{eid}/").status_code, 403)
+        # As a draft it can be changed again; the students hear about it
+        draft = self.client.post(f"/api/exams/{eid}/unpublish/")
+        self.assertEqual((draft.status_code, draft.json()["status"], draft.json()["publishedAt"]), (200, "draft", None), draft.content)
+        self.assertEqual(self.client.post(f"/api/exams/{eid}/unpublish/").status_code, 400)
+        self.assertEqual(Notification.objects.filter(title__startswith="Exam on hold").count(), 1)
+        self.assertEqual(self.client.patch(f"/api/exams/{eid}/", {"title": "x"}, format="json").status_code, 200)
+        self.assertEqual(self.client.post(f"/api/exams/{eid}/publish/").status_code, 200)
         # a question used in an exam cannot be deleted
         used = res.json()["questions"][0]
         self.assertEqual(self.client.delete(f"/api/questions/{used}/").status_code, 400)
@@ -368,7 +375,7 @@ class ExamTests(Base):
         self.assertIn("subject", self.exam(subject="Chemistry", questionIds=[]).json())
         self.assertIn("subject", self.client.patch(mine, {"subject": "Chemistry", "questionIds": []}, format="json").json())
         self.assertEqual(self.client.patch(mine, {"title": "Better title"}, format="json").status_code, 200)
-        for method, path in (("get", ""), ("patch", ""), ("delete", ""), ("post", "publish/")):
+        for method, path in (("get", ""), ("patch", ""), ("delete", ""), ("post", "publish/"), ("post", "unpublish/")):
             self.assertEqual(getattr(self.client, method)(f"/api/exams/{other}/{path}").status_code, 404, method)
         self.login(NUSRAT)
         self.assertEqual(self.client.post(f"{mine}publish/").status_code, 404)

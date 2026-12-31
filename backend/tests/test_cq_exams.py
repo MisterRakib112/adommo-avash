@@ -157,8 +157,6 @@ class ReviewTests(CqExamBase):
     def test_marks_and_result(self):
         self.hand_in("one", "two")
         self.staff(ADMIN)
-        self.assertFalse(self.review()[0]["open"])
-        self.mark(status=409)  # photos can still come from others
         self.at(WED)
         self.assertEqual([(e["open"], e["waiting"], e["marked"], e["photos"]) for e in self.review()], [(True, 1, 0, 2)])
         self.client.force_authenticate(self.sara)
@@ -172,7 +170,7 @@ class ReviewTests(CqExamBase):
         paper = self.mark("1230044")["papers"][0]
         self.assertEqual((paper["score"], paper["markedBy"], len(paper["marks"])), (14, User.objects.get(phone=ADMIN[0]).name, 7))
         self.mark("1234044")  # corrected
-        self.assertEqual(Notification.objects.filter(user=self.sara, title__contains="marks").count(), 1)
+        self.assertEqual(Notification.objects.filter(user=self.sara, title__contains="marked").count(), 1)
 
         self.client.force_authenticate(self.sara)
         result = self.result()
@@ -185,6 +183,31 @@ class ReviewTests(CqExamBase):
         self.make_exam(type="cq", count=1, start=dhaka(WED, "20:00"))
         parts = [q["parts"][0]["modelAnswer"] for q in self.result()["questions"]]
         self.assertEqual(parts, [None, f"{SECRET} a"])
+
+    def test_a_paper_handed_in_early(self):
+        mina = self.student("Mina", "01811111112")
+        self.hand_in("one")
+        self.client.force_authenticate(mina)
+        self.call("start/")
+        self.add(jpeg("mina"))  # not handed in
+        self.staff(ADMIN)
+        self.assertEqual([(e["open"], e["waiting"], e["photos"]) for e in self.review()], [(False, 1, 2)])
+        self.assertEqual([p["student"] for p in self.review(f"{self.exam.id}/")["papers"]], [self.sara.name])
+        self.mark(status=409, attempt=ExamAttempt.objects.get(student=mina))
+        self.mark()
+        self.review(f"{self.exam.id}/photos/", 400, "delete")  # Mina is still sending hers
+        self.assertIn("from 01:45 PM", Notification.objects.get(user=self.sara, title__contains="marked").body)
+        self.assertEqual(self.client.post(f"/api/exams/{self.exam.id}/unpublish/").status_code, 400)
+
+        # Sara sees nothing while others can still write
+        self.client.force_authenticate(self.sara)
+        self.assertFalse(self.call()["hasResult"])
+        self.assertEqual(self.get("results/"), [])
+        self.result(404)
+        self.at(TUE, "13:45")
+        self.assertEqual(self.result()["score"], 20)
+        self.staff(ADMIN)
+        self.assertEqual([(e["open"], e["waiting"], e["marked"]) for e in self.review()], [(True, 1, 1)])
 
     def test_nothing_else_counts_the_marks(self):
         self.hand_in("one")

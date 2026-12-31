@@ -35,7 +35,7 @@ export default function CqReviewList({ basePath }) {
     <div className="mx-auto max-w-3xl space-y-4">
       <div>
         <h1 className="text-2xl font-bold">CQ review</h1>
-        <p className="text-sm text-muted">Read the students&apos; papers and give marks for every part. Students see their marks as soon as you save them.</p>
+        <p className="text-sm text-muted">Read the students&apos; papers and give marks for every part. Students see their marks when the exam is over for everyone.</p>
       </div>
       <LoadState loading={!data} error={data ? null : error} onRetry={reload}>
         {data?.length === 0 && <Card><EmptyState icon="pencil" text="No CQ exam has started yet. Make one under Exams and choose CQ." /></Card>}
@@ -48,7 +48,7 @@ export default function CqReviewList({ basePath }) {
             <p className="mt-1 text-sm text-muted">{e.subject} · {e.batches.join(", ")} · {formatExamTime(e.startAt)}</p>
             <p className="mt-1 text-sm text-muted">{e.marked} marked · {e.waiting} waiting · {e.photos} {e.photos === 1 ? "photo" : "photos"}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href={`${basePath}/${e.id}`} className={buttonClass(e.open && e.waiting ? "primary" : "outline")}>{e.open && e.waiting ? "Give marks" : "Open"}</Link>
+              <Link href={`${basePath}/${e.id}`} className={buttonClass(e.waiting ? "primary" : "outline")}>{e.waiting ? "Give marks" : "Open"}</Link>
               {user.role === "admin" && e.open && e.waiting === 0 && e.photos > 0 && (
                 <Button variant="ghost" className="text-danger!" onClick={() => setToClear(e)}>Delete photos</Button>
               )}
@@ -70,7 +70,7 @@ export default function CqReviewList({ basePath }) {
 }
 
 function StatusBadge({ exam: e }) {
-  if (!e.open) return <Badge className="shrink-0">Students are writing</Badge>;
   if (e.waiting) return <Badge color="yellow" className="shrink-0">{e.waiting} to mark</Badge>;
+  if (!e.open) return <Badge className="shrink-0">Students are writing</Badge>;
   return <Badge color="green" className="shrink-0">{e.marked ? "All marked" : "No papers"}</Badge>;
 }
