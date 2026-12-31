@@ -4,7 +4,7 @@ from rest_framework import serializers
 from academics.models import Subject
 from exams.services import regrading
 
-from .models import CATEGORIES, ENABLED_LEVELS, ENABLED_TYPES, McqOption, Question
+from .models import CATEGORIES, CQ_TOTAL, ENABLED_LEVELS, ENABLED_TYPES, CqPart, McqOption, Question
 
 
 class OptionSerializer(serializers.ModelSerializer):
@@ -16,17 +16,26 @@ class OptionSerializer(serializers.ModelSerializer):
         fields = ["id", "text", "is_correct"]
 
 
+class CqPartSerializer(serializers.ModelSerializer):
+    marks = serializers.IntegerField(min_value=1, max_value=CQ_TOTAL)
+
+    class Meta:
+        model = CqPart
+        fields = ["label", "text", "marks", "model_answer"]
+
+
 class QuestionSerializer(serializers.ModelSerializer):
     # Subject is sent and received by name ("Physics"), which keeps the frontend simple
     subject = serializers.SlugRelatedField(slug_field="name", queryset=Subject.objects.all())
-    options = OptionSerializer(many=True)
+    options = OptionSerializer(many=True, required=False)  # MCQ
+    parts = CqPartSerializer(many=True, required=False)  # CQ
     difficulty = serializers.CharField(read_only=True)
     created_by_name = serializers.CharField(source="created_by.name", read_only=True, default="")
 
     class Meta:
         model = Question
         fields = ["id", "version", "level", "type", "category", "board", "year", "institution", "subject", "chapter",
-                  "text", "explanation", "options", "attempts", "correct", "difficulty", "created_by", "created_by_name",
+                  "text", "explanation", "options", "parts", "attempts", "correct", "difficulty", "created_by", "created_by_name",
                   "created_at", "updated_at"]
         read_only_fields = ["attempts", "correct", "created_by", "created_at", "updated_at"]
 
@@ -37,7 +46,9 @@ class QuestionSerializer(serializers.ModelSerializer):
         if level not in ENABLED_LEVELS:
             raise serializers.ValidationError({"level": f"{level.upper()} questions are coming soon."})
         if qtype not in ENABLED_TYPES:
-            raise serializers.ValidationError({"type": "CQ questions are coming soon."})
+            raise serializers.ValidationError({"type": f"{qtype.upper()} questions are coming soon."})
+        if self.instance and qtype != self.instance.type:  # exams and practice may already use it
+            raise serializers.ValidationError({"type": "An MCQ cannot become a CQ, or the other way round. Make a new question."})
         if category not in CATEGORIES[level]:
             raise serializers.ValidationError({"category": f"{level.upper()} has no '{category}' section."})
 
@@ -55,7 +66,23 @@ class QuestionSerializer(serializers.ModelSerializer):
         if user.role == "teacher" and subject and not user.teacher_profile.subjects.filter(id=subject.id).exists():
             raise serializers.ValidationError({"subject": f"You do not teach {subject.name}."})
 
-        options = attrs.get("options")
+        if qtype == "cq":
+            attrs.pop("options", None)
+            self.check_parts(attrs.get("parts"))
+        else:
+            attrs.pop("parts", None)
+            self.check_options(attrs.get("options"))
+
+        # Keep only the source fields that belong to the category
+        if category == "board":
+            attrs["institution"] = ""
+        elif category in ("school", "college", "varsity"):
+            attrs["board"] = ""
+        else:
+            attrs["board"] = attrs["year"] = attrs["institution"] = ""
+        return attrs
+
+    def check_options(self, options):
         if options is not None:
             texts = [o["text"].strip() for o in options]
             if len(options) != 4 or sorted(o["label"] for o in options) != ["a", "b", "c", "d"]:
@@ -69,29 +96,37 @@ class QuestionSerializer(serializers.ModelSerializer):
         elif self.instance is None:
             raise serializers.ValidationError({"options": "Options are required."})
 
-        # Keep only the source fields that belong to the category
-        if category == "board":
-            attrs["institution"] = ""
-        elif category in ("school", "college", "varsity"):
-            attrs["board"] = ""
-        else:
-            attrs["board"] = attrs["year"] = attrs["institution"] = ""
-        return attrs
+    def check_parts(self, parts):
+        if parts is not None:
+            if [p["label"] for p in parts] not in (["a", "b", "c"], ["a", "b", "c", "d"]):
+                raise serializers.ValidationError({"parts": "A CQ needs 3 parts (a to c) or 4 parts (a to d)."})
+            total = sum(p["marks"] for p in parts)
+            if total != CQ_TOTAL:
+                raise serializers.ValidationError({"parts": f"The marks must add up to {CQ_TOTAL}, not {total}."})
+        elif self.instance is None:
+            raise serializers.ValidationError({"parts": "Parts are required."})
+
+    def save_choices(self, question, options, parts):
+        """None = not sent, so keep what is there"""
+        if options is not None:
+            question.options.all().delete()
+            McqOption.objects.bulk_create([McqOption(question=question, **o) for o in options])
+        if parts is not None:
+            question.parts.all().delete()
+            CqPart.objects.bulk_create([CqPart(question=question, **p) for p in parts])
 
     @transaction.atomic
     def create(self, data):
-        options = data.pop("options")
+        options, parts = data.pop("options", None), data.pop("parts", None)
         question = Question.objects.create(**data)
-        McqOption.objects.bulk_create([McqOption(question=question, **o) for o in options])
+        self.save_choices(question, options, parts)
         return question
 
     def update(self, question, data):
-        options = data.pop("options", None)
+        options, parts = data.pop("options", None), data.pop("parts", None)
         with regrading(question):
             for field, value in data.items():
                 setattr(question, field, value)
             question.save()
-            if options is not None:
-                question.options.all().delete()
-                McqOption.objects.bulk_create([McqOption(question=question, **o) for o in options])
+            self.save_choices(question, options, parts)
         return question

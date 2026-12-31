@@ -32,8 +32,8 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
   const [saving, setSaving] = useState(false);
   const [pick, setPick] = useState({ category: "", chapter: "", search: "" });
 
-  // Questions that fit this exam: same version, level and subject
-  const bank = useApi(form.subject ? withQuery("/questions/", { version: form.version, level: form.level, subject: form.subject }) : null);
+  // Questions that fit this exam: MCQs of the same version, level and subject
+  const bank = useApi(form.subject ? withQuery("/questions/", { type: "mcq", version: form.version, level: form.level, subject: form.subject }) : null);
   const pool = form.subject ? bank.data ?? [] : [];
   const byId = Object.fromEntries(pool.map((q) => [q.id, q]));
   const chapters = [...new Set(pool.map((q) => q.chapter))].sort();
