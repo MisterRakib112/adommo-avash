@@ -72,8 +72,8 @@ them only in CQ exams, never in practice.
 
 An exam has only MCQs or only CQs. In a CQ exam the student reads the questions on the site and writes on paper. They can send photos until
 15 minutes after the end (`UPLOAD_TIME` in `exams/models.py`), 3 per question at most. `exams/pdf.py` makes one PDF of them when somebody opens it.
-A teacher of the subject, the one who made the exam or the admin gives marks for every part under **CQ review**. Only then the student sees
-the marks and the model answers. CQ marks have no rank and do not count for the leaderboard, the mistake book or question numbers.
+A teacher of the subject, the one who made the exam or the admin gives marks for every part under **CQ review**, for a paper that is handed in
+also before the exam is over. The student sees the marks and the model answers when the time for photos is over for everyone. CQ marks have no rank and do not count for the leaderboard, the mistake book or question numbers.
 
 The photos are in the database, up to 300 KB each. When all papers of an exam are marked, the admin can delete its photos in CQ review; the marks stay.
 

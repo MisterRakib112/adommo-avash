@@ -12,11 +12,16 @@ from accounts.permissions import IsAdmin, IsAdminOrTeacher
 from questions.models import Question
 
 from . import services
-from .models import AnswerPage, Exam, ExamAttempt
+from .models import AnswerPage, Exam, ExamAttempt, open_exam_ids
 from .serializers import GiveMarksSerializer
 from .student_views import answer_pdf
 
 EXAM_LIMIT = 100  # shortcut: the newest 100 CQ exams, add pages when there are more
+
+
+def ready(attempt=""):
+    """A paper can be marked once the student handed it in, or when the time for photos is over."""
+    return Q(**{f"{attempt}submitted_at__isnull": False}) | ~Q(**{f"{attempt}exam__in": open_exam_ids()})
 
 
 def exams_to_review(user):
@@ -26,7 +31,7 @@ def exams_to_review(user):
         mine = Exam.objects.filter(Q(created_by=user) | Q(subject__teachers__user=user)).values("id")
         exams = exams.filter(id__in=mine)
     return (exams.select_related("subject").prefetch_related("batches")
-            .annotate(waiting=Count("attempts", Q(attempts__marked_at=None, attempts__pages__isnull=False), distinct=True),
+            .annotate(waiting=Count("attempts", ready("attempts__") & Q(attempts__marked_at=None, attempts__pages__isnull=False), distinct=True),
                       marked=Count("attempts", Q(attempts__marked_at__isnull=False), distinct=True),
                       photos=Count("attempts__pages", distinct=True)).order_by("-start_at", "-id"))
 
@@ -47,13 +52,13 @@ def exams(request):
 @api_view(["GET"])
 @permission_classes([IsAdminOrTeacher])
 def exam(request, pk):
-    """GET /api/cq-review/{exam id}/  -> the questions with model answers, and the paper of every student who took part"""
+    """GET /api/cq-review/{exam id}/  -> the questions with model answers, and every paper that can be marked"""
     return exam_state(request, pk)
 
 
 def exam_state(request, pk):
     exam = get_object_or_404(exams_to_review(request.user), pk=pk)
-    papers = (exam.attempts.select_related("student", "batch", "marked_by").prefetch_related("cq_marks__exam_question")
+    papers = (exam.attempts.filter(ready()).select_related("student", "batch", "marked_by").prefetch_related("cq_marks__exam_question")
               .annotate(page_count=Count("pages")).order_by("student__name", "id"))
     return Response({
         **exam_data(exam),

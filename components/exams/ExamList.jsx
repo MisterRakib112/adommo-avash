@@ -25,6 +25,7 @@ export default function ExamList({ basePath }) {
   const { data, loading, error, reload } = useApi("/exams/");
   const [status, setStatus] = useState("");
   const [toPublish, setToPublish] = useState(null);
+  const [toDraft, setToDraft] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [busy, setBusy] = useState(false);
 
@@ -41,6 +42,7 @@ export default function ExamList({ basePath }) {
     } finally {
       setBusy(false);
       setToPublish(null);
+      setToDraft(null);
       setToDelete(null);
     }
   }
@@ -52,8 +54,10 @@ export default function ExamList({ basePath }) {
         <button className="min-h-11 text-sm font-medium text-success hover:underline" onClick={() => setToPublish(e)}>Publish</button>
         <button className="min-h-11 text-sm font-medium text-danger hover:underline" onClick={() => setToDelete(e)}>Delete</button>
       </div>
+    ) : e.taken ? (
+      <span className="text-xs text-muted">Locked, students took it</span>
     ) : (
-      <span className="text-xs text-muted">Locked</span>
+      <button className="min-h-11 whitespace-nowrap text-sm font-medium text-accent hover:underline" onClick={() => setToDraft(e)}>Edit or delete</button>
     );
 
   const columns = [
@@ -117,10 +121,20 @@ export default function ExamList({ basePath }) {
         {toPublish && (
           <p className="text-sm text-muted">
             <b>{toPublish.title}</b> ({toPublish.questions.length} questions, {toPublish.durationMinutes} minutes) will be shown to{" "}
-            {toPublish.batchNames.join(", ")} from {formatExamTime(toPublish.startAt)}. After publishing it cannot be changed.
+            {toPublish.batchNames.join(", ")} from {formatExamTime(toPublish.startAt)}. You can change it until the first student starts.
             {toPublish.type === "cq" && " Students write on paper and have 15 more minutes after the end to send photos."}
           </p>
         )}
+      </Modal>
+
+      <Modal open={Boolean(toDraft)} onClose={() => setToDraft(null)} title="Make this exam a draft again?"
+        footer={<>
+          <Button variant="outline" onClick={() => setToDraft(null)}>Cancel</Button>
+          <Button loading={busy} onClick={() => run(() => api.post(`/exams/${toDraft.id}/unpublish/`), () => "The exam is a draft again. Now you can edit or delete it.")}>Make it a draft</Button>
+        </>}>
+        <p className="text-sm text-muted">
+          <b>{toDraft?.title}</b> is published. As a draft you can edit or delete it. Its students get a message, and see it again after you publish it.
+        </p>
       </Modal>
 
       <Modal open={Boolean(toDelete)} onClose={() => setToDelete(null)} title="Delete this draft?"

@@ -40,11 +40,14 @@ export default function CqReview({ basePath }) {
             <div>
               <h1 className="text-2xl font-bold wrap-break-word">{exam.title}</h1>
               <p className="text-sm text-muted">{exam.subject} · {exam.batches.join(", ")} · {exam.marked} marked, {exam.waiting} waiting</p>
+              {!exam.open && (
+                <p className="text-sm text-muted">
+                  Students can send photos until {formatExamTime(exam.opensAt)}. You can mark a paper as soon as it is handed in; students see their marks after that time.
+                </p>
+              )}
             </div>
-            {!exam.open ? (
-              <Card><EmptyState icon="clock" text={`Students can send photos until ${formatExamTime(exam.opensAt)}. Marking opens then.`} /></Card>
-            ) : !paper ? (
-              <Card><EmptyState icon="clipboard" text="No student took this exam." /></Card>
+            {!paper ? (
+              <Card><EmptyState icon={exam.open ? "clipboard" : "clock"} text={exam.open ? "No student took this exam." : "No student has handed in a paper yet."} /></Card>
             ) : (
               <>
                 <div role="group" aria-label="Papers" className="flex flex-wrap gap-2">
