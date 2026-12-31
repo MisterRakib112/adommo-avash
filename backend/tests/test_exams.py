@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from django.core.management import CommandError, call_command
 from django.db import connection
+from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
 
 from academics.models import Batch
@@ -14,7 +15,7 @@ from progress.models import DailyActivity, Mistake
 from progress.services import streak
 from questions.models import Question
 
-from .test_api import ADMIN, KARIM
+from .test_api import ADMIN, KARIM, PLAIN_STATIC
 from .test_practice import PracticeBase
 from .test_progress import FRI, MON, SAT, THU, TUE, WED, dhaka
 
@@ -350,6 +351,84 @@ class ResultTests(ExamBase):
         self.assertEqual(len(self.get()["upcomingExams"]), 1)
         self.take(self.sara, "b")
         self.assertEqual(self.get()["upcomingExams"], [])
+
+
+class CorrectedQuestionTests(ExamBase):
+    """The teacher finds out that c is the right option of question 1, not b."""
+
+    def setUp(self):
+        super().setUp()
+        self.admin = User.objects.get(phone=ADMIN[0])
+        self.nila = self.student("Nila", "01811111122")
+        self.at(TUE, "13:05")
+        self.take(self.sara, "bb")  # 2 marks, will be 1
+        self.take(self.nila, "ca")  # 0 marks, will be 1
+
+    def correct(self, label, question=None):
+        question = question or self.questions[0]
+        self.client.force_authenticate(self.admin)
+        options = [{"id": x, "text": f"text {x}", "isCorrect": x == label} for x in "abcd"]
+        res = self.client.patch(f"/api/questions/{question.id}/", {"options": options}, format="json")
+        self.assertEqual(res.status_code, 200, res.content)
+        self.assertEqual([o["id"] for o in res.json()["options"] if o["isCorrect"]], [label])
+
+    def scores(self):
+        return [ExamAttempt.objects.get(exam=self.exam, student=s).score for s in (self.sara, self.nila)]
+
+    def test_marks_ranks_and_review_follow(self):
+        ExamQuestion.objects.filter(exam=self.exam, question=self.questions[0]).update(marks=3)
+        self.at(TUE, "14:00")
+        self.correct("c")
+        self.assertEqual(self.scores(), [1, 3])
+        for student, chosen, is_correct, rank in ((self.sara, "b", False, 2), (self.nila, "c", True, 1)):
+            self.client.force_authenticate(student)
+            data = self.result()
+            row = next(q for q in data["questions"] if q["id"] == self.questions[0].id)
+            self.assertEqual((data["rank"], row["chosen"], row["answer"]["isCorrect"], row["answer"]["correctOption"]),
+                             (rank, chosen, is_correct, "c"))
+        self.assertEqual([r["name"] for r in self.get("leaderboard/")["rows"]], ["Nila", "Sara"])
+
+    def test_during_the_exam_and_back_again(self):
+        late = self.student("Late", "01811111133")
+        self.take(late, "", hand_in=False)
+        self.correct("c")
+        self.assertEqual(self.scores(), [1, 1])
+        self.client.force_authenticate(late)
+        self.save({self.questions[0]: "c"})
+        self.assertEqual(ExamAttempt.objects.get(student=late).score, 1)
+        self.correct("b")
+        self.assertEqual(self.scores(), [2, 0])
+
+    def test_other_exams_and_questions_stay(self):
+        other = self.make_exam(first=4)
+        self.take(self.sara, "bbb", other)
+        self.correct("c")
+        self.assertEqual(ExamAttempt.objects.get(exam=other).score, 3)
+        self.correct("d", self.questions[3])  # nobody answered it
+        self.assertEqual(self.scores(), [1, 1])
+
+    def test_all_exams_with_the_question(self):
+        again = self.make_exam(count=1)
+        self.take(self.sara, "b", again)
+        self.correct("c")
+        self.assertEqual(ExamAttempt.objects.get(exam=again).score, 0)
+
+    @override_settings(STORAGES=PLAIN_STATIC)
+    def test_django_admin_site_too(self):
+        question = self.questions[0]
+        options = list(question.options.all())
+        data = {f: getattr(question, f) or "" for f in ("version", "level", "type", "category", "board", "year", "institution",
+                                                        "chapter", "text", "explanation", "attempts", "correct")}
+        data |= {"attempts": 0, "correct": 0, "subject": question.subject_id, "created_by": self.admin.id, "options-TOTAL_FORMS": 4, "options-INITIAL_FORMS": 4}
+        for i, o in enumerate(options):
+            data |= {f"options-{i}-id": o.id, f"options-{i}-question": question.id, f"options-{i}-label": o.label, f"options-{i}-text": o.text}
+            if o.label == "c":
+                data[f"options-{i}-is_correct"] = "on"
+        self.client.force_authenticate(None)
+        self.client.force_login(self.admin, backend="django.contrib.auth.backends.ModelBackend")
+        res = self.client.post(f"/django-admin/questions/question/{question.id}/change/", data)
+        self.assertEqual(res.status_code, 302, res.context and res.context["errors"])
+        self.assertEqual(self.scores(), [1, 1])
 
 
 class NoLeakTests(ExamBase):

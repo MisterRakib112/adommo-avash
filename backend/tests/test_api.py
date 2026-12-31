@@ -24,6 +24,10 @@ NUSRAT = ("01700000004", "teacher123")  # Higher Math
 RAFI = ("01700000003", "student123")  # HSC 26 - A
 
 
+# For tests that open pages of /django-admin/: the real storage needs collectstatic first
+PLAIN_STATIC = {"staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}}
+
+
 class Base(APITestCase):
     @classmethod
     def setUpTestData(cls):

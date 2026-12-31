@@ -79,7 +79,7 @@ All start with `/api/`. Every request except login, register and the batch list 
 
 | Address | Who | What |
 |---|---|---|
-| `POST auth/login/`, `POST auth/register/`, `GET auth/me/`, `POST auth/refresh/` | anyone / logged in | Login with phone + password, JWT tokens |
+| `POST auth/login/`, `POST auth/register/`, `GET auth/me/`, `POST auth/refresh/` | anyone / logged in | Login with phone + password, JWT tokens. 429 after too many wrong passwords (`accounts/login_limit.py`). A new password logs out every device |
 | `students/`, `teachers/` | admin | List, add, edit; DELETE deactivates |
 | `public/teachers/`, `public/fees/` | anyone | What the website shows |
 | `fees/` (+ `reorder/`, `{id}/duplicate/`) | admin | Courses and fees on the website |
@@ -114,6 +114,7 @@ All start with `/api/`. Every request except login, register and the batch list 
 
 ## Online exams: the rules
 
+- When the correct option of a question is changed, the marks, ranks and leaderboard of its exams change too.
 - One try per exam. It ends at `start_at` + `duration_minutes` for everyone, also for a student who starts late.
 - The server keeps the time. Answers are still taken 30 seconds after the end (`GRACE` in `exams/models.py`), for slow networks.
   Marks, ranks and correct answers are sent only after that.

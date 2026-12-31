@@ -9,6 +9,7 @@
 """
 import random
 import re
+from contextlib import contextmanager
 
 from django.db import transaction
 from django.db.models import Case, Count, F, IntegerField, OuterRef, Subquery, Sum, Value, When
@@ -21,7 +22,7 @@ from progress.models import Mistake
 from progress.services import record_activity
 from questions.models import Question
 
-from .models import Exam, ExamAnswer, ExamAttempt, open_exam_ids
+from .models import Exam, ExamAnswer, ExamAttempt, ExamQuestion, open_exam_ids
 
 COUNT_LIMIT = 20  # attempts counted in one request, so no student waits long for the others
 LEADERBOARD_SIZE = 10
@@ -103,6 +104,25 @@ def in_order(attempt, rows):
             random.Random(f"{attempt.id}-{row.id}").shuffle(options)
         ordered.append((row, options))
     return ordered
+
+
+# ---- Correcting a question ----
+
+@contextmanager
+def regrading(question):
+    """Every change to a question's options goes inside this. The answers saved in exams and their marks then follow the
+    option that is correct now. The attempts are locked first, so an answer saved right now waits for the new options."""
+    with transaction.atomic():
+        attempts = ExamAttempt.objects.filter(exam__in=ExamQuestion.objects.filter(question=question).values("exam"))
+        list(attempts.select_for_update().order_by("id").values_list("id"))
+        yield
+        right = list(question.options.filter(is_correct=True).values_list("label", flat=True))
+        answers = ExamAnswer.objects.filter(exam_question__question=question)
+        answers.filter(chosen__in=right).update(is_correct=True)
+        answers.exclude(chosen__in=right).update(is_correct=False)
+        marks = (ExamAnswer.objects.filter(attempt=OuterRef("pk"), is_correct=True).order_by().values("attempt")
+                 .annotate(total=Sum("exam_question__marks")).values("total"))
+        attempts.update(score=Coalesce(Subquery(marks), 0))
 
 
 # ---- Counting a finished exam ----
