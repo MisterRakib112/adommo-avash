@@ -107,6 +107,7 @@ class ExamAttempt(models.Model):
     # CQ exams only. null = no teacher gave marks yet, so the student sees no result
     marked_at = models.DateTimeField(null=True, blank=True)
     marked_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="marked_attempts")
+    ai = models.JSONField(default=dict, blank=True)  # what the AI read and suggests, only for teachers. ai.py says what is in it
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["exam", "student"], name="one_try_per_exam")]

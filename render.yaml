@@ -19,5 +19,7 @@ services:
         generateValue: true          # Render creates a long random key
       - key: DATABASE_URL
         sync: false                  # you paste the Neon string in Render; it is never stored in git
+      - key: GROQ_API_KEY
+        sync: false                  # optional, for AI suggestions in CQ review; you paste it in Render
       - key: CORS_ALLOWED_ORIGINS
         value: https://adommo-avash.vercel.app

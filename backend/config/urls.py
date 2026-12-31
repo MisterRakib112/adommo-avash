@@ -78,6 +78,7 @@ api = [
     path("cq-review/<int:pk>/photos/", cq_review.photos),
     path("cq-review/papers/<int:pk>/pdf/", cq_review.paper_pdf),
     path("cq-review/papers/<int:pk>/marks/", cq_review.paper_marks),
+    path("cq-review/papers/<int:pk>/ai/", cq_review.paper_ai),
     path("public/teachers/", public_teachers),
     path("public/teachers/<int:pk>/photo/", public_teacher_photo),
     path("public/fees/", public_fees),

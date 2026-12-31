@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Badge, Button, Card, Chip, Input, useToast } from "@/components/ui";
+import { AiCard, AiPart } from "@/components/exams/AiMarks";
 import AnswerPdf from "@/components/exams/AnswerPdf";
 import EmptyState from "@/components/EmptyState";
 import LoadState from "@/components/LoadState";
@@ -10,6 +11,7 @@ import MathText from "@/components/MathText";
 import { api } from "@/lib/api";
 import { formatExamTime } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
+import { useAiMarks } from "@/lib/useAiMarks";
 
 const keyOf = (question, part) => `${question}-${part}`;
 const savedMarks = (paper) => Object.fromEntries(paper.marks.map((m) => [keyOf(m.question, m.part), String(m.marks)]));
@@ -20,6 +22,8 @@ export default function CqReview({ basePath }) {
   const { data: exam, error, reload, setData } = useApi(`/cq-review/${id}/`);
   const [picked, setPicked] = useState(null); // the id of a paper
   const [drafts, setDrafts] = useState({}); // { paper id: marks typed but not saved }, so looking at another paper loses nothing
+
+  const ai = useAiMarks((id, state) => setData((d) => ({ ...d, papers: d.papers.map((p) => (p.id === id ? { ...p, ai: state } : p)) })));
 
   const paper = exam?.papers.find((p) => p.id === picked) ?? exam?.papers.find((p) => !p.markedAt && p.pageCount) ?? exam?.papers[0];
 
@@ -72,9 +76,9 @@ export default function CqReview({ basePath }) {
                     )}
                   </Card>
                   <MarksForm
-                    key={`form-${paper.id}`} exam={exam} paper={paper} onSaved={onSaved}
+                    key={`form-${paper.id}`} exam={exam} paper={paper} ai={ai} onSaved={onSaved}
                     marks={drafts[paper.id] ?? savedMarks(paper)}
-                    setMark={(key, value) => setDrafts((d) => ({ ...d, [paper.id]: { ...(d[paper.id] ?? savedMarks(paper)), [key]: value } }))}
+                    setMarks={(marks) => setDrafts((d) => ({ ...d, [paper.id]: { ...(d[paper.id] ?? savedMarks(paper)), ...marks } }))}
                   />
                 </div>
               </>
@@ -86,7 +90,7 @@ export default function CqReview({ basePath }) {
   );
 }
 
-function MarksForm({ exam, paper, marks, setMark, onSaved }) {
+function MarksForm({ exam, paper, ai, marks, setMarks, onSaved }) {
   const toast = useToast();
   const [saving, setSaving] = useState(false);
   const [checked, setChecked] = useState(false); // show what is missing only after the first try
@@ -96,6 +100,7 @@ function MarksForm({ exam, paper, marks, setMark, onSaved }) {
   const isFine = (value, full) => /^\d+$/.test(value) && Number(value) <= full;
   const total = parts.reduce((sum, p) => sum + (isFine(p.value, p.full) ? Number(p.value) : 0), 0);
   const full = parts.reduce((sum, p) => sum + p.full, 0);
+  const suggested = Object.fromEntries(paper.ai.marks.map((m) => [keyOf(m.question, m.part), m]));
 
   async function save(e) {
     e.preventDefault();
@@ -116,6 +121,9 @@ function MarksForm({ exam, paper, marks, setMark, onSaved }) {
 
   return (
     <form onSubmit={save} noValidate className="min-w-0 space-y-4">
+      {(paper.ai.marks.length > 0 || (exam.aiReady && paper.pageCount > 0)) && (
+        <AiCard paper={paper} full={full} ai={ai} onUse={() => setMarks(savedMarks({ marks: paper.ai.marks }))} />
+      )}
       {exam.questions.map((q, i) => (
         <Card key={q.id} title={`Question ${i + 1}`}>
           <div lang={q.version} className="overflow-x-auto overflow-y-hidden py-0.5 text-sm"><MathText text={q.text} className="block" /></div>
@@ -129,9 +137,10 @@ function MarksForm({ exam, paper, marks, setMark, onSaved }) {
                     <p lang={q.version} className="min-w-0 flex-1 wrap-break-word"><b>{p.label}.</b> <MathText text={p.text} /></p>
                     <div className="w-24 shrink-0">
                       <Input label={`Out of ${p.marks}`} aria-label={`Question ${i + 1}, part ${p.label}, out of ${p.marks}`} inputMode="numeric" autoComplete="off" value={value}
-                        onChange={(e) => setMark(key, e.target.value.trim())} error={(checked || value !== "") && !isFine(value, p.marks) ? `0 to ${p.marks}` : undefined} />
+                        onChange={(e) => setMarks({ [key]: e.target.value.trim() })} error={(checked || value !== "") && !isFine(value, p.marks) ? `0 to ${p.marks}` : undefined} />
                     </div>
                   </div>
+                  {suggested[key] && <AiPart suggestion={suggested[key]} full={p.marks} lang={q.version} />}
                   <details className="rounded-lg bg-success/10 px-3 py-2">
                     <summary className="min-h-6 cursor-pointer font-medium text-success">Model answer</summary>
                     <div lang={q.version} className="mt-1 overflow-x-auto overflow-y-hidden py-0.5"><MathText text={p.modelAnswer} /></div>
