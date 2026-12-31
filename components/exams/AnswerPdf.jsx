@@ -45,7 +45,7 @@ export default function AnswerPdf({ path, frame = false }) {
   return (
     <div className="space-y-3">
       <a href={url} target="_blank" rel="noreferrer" className={buttonClass("outline")}>Open the PDF</a>
-      {frame && <iframe src={url} title="The student's answers" className="hidden h-[75vh] w-full rounded-xl border border-line bg-white lg:block" />}
+      {frame && <iframe src={url} title="The student's answers" className="hidden h-[calc(100dvh-18rem)] min-h-80 w-full rounded-xl border border-line bg-white lg:block" />}
     </div>
   );
 }
