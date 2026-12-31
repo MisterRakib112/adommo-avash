@@ -2,6 +2,7 @@ from django.db import transaction
 from rest_framework import serializers
 
 from academics.models import Subject
+from exams.services import regrading
 
 from .models import CATEGORIES, ENABLED_LEVELS, ENABLED_TYPES, McqOption, Question
 
@@ -84,13 +85,13 @@ class QuestionSerializer(serializers.ModelSerializer):
         McqOption.objects.bulk_create([McqOption(question=question, **o) for o in options])
         return question
 
-    @transaction.atomic
     def update(self, question, data):
         options = data.pop("options", None)
-        for field, value in data.items():
-            setattr(question, field, value)
-        question.save()
-        if options is not None:
-            question.options.all().delete()
-            McqOption.objects.bulk_create([McqOption(question=question, **o) for o in options])
+        with regrading(question):
+            for field, value in data.items():
+                setattr(question, field, value)
+            question.save()
+            if options is not None:
+                question.options.all().delete()
+                McqOption.objects.bulk_create([McqOption(question=question, **o) for o in options])
         return question

@@ -86,6 +86,16 @@ DATABASES = {
 
 # Our own user model: people log in with their phone number
 AUTH_USER_MODEL = "accounts.User"
+AUTHENTICATION_BACKENDS = [
+    "accounts.login_limit.LoginLimitBackend",  # must be first: stops password guessing
+    "django.contrib.auth.backends.ModelBackend",
+]
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "OPTIONS": {"MAX_ENTRIES": 10_000},  # the default of 300 would let someone push the login counts out
+    }
+}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 6}},
@@ -124,6 +134,7 @@ if DEBUG:
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "CHECK_REVOKE_TOKEN": True,  # a new password logs out every device
 }
 
 # ---- CORS: which websites may call this API ----

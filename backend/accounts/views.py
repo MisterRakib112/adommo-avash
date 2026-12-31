@@ -6,9 +6,11 @@ from django.http import Http404
 from django.utils import timezone
 from rest_framework import generics, permissions, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import Throttled
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
 
+from .login_limit import RegisterThrottle
 from .models import TeacherProfile, User
 from .permissions import IsAdmin
 from .serializers import (LoginSerializer, PhotoSerializer, RegisterSerializer, ReorderSerializer, StudentSerializer,
@@ -27,6 +29,10 @@ class RegisterView(generics.CreateAPIView):
 
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [RegisterThrottle]
+
+    def throttled(self, request, wait):
+        raise Throttled(detail="Too many sign-ups from this network. Please try again in an hour.")
 
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)

@@ -5,11 +5,13 @@ from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
 from django.db.models import Max
 from rest_framework import serializers
+from rest_framework.exceptions import Throttled
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from academics.models import Batch, Subject
 
+from .login_limit import is_blocked
 from .models import StudentProfile, TeacherProfile, User
 
 
@@ -30,11 +32,14 @@ def tokens_for(user):
 
 
 class LoginSerializer(TokenObtainPairSerializer):
-    """POST {phone, password} -> {access, refresh, user}. Wrong password or inactive user -> 401."""
+    """POST {phone, password} -> {access, refresh, user}. Wrong password or inactive user -> 401,
+    too many wrong passwords -> 429."""
 
     default_error_messages = {"no_active_account": "Wrong phone number or password."}
 
     def validate(self, attrs):
+        if is_blocked(self.context["request"], attrs["phone"]):
+            raise Throttled(detail="Too many wrong passwords. Wait 15 minutes, then try again.")
         data = super().validate(attrs)
         data["user"] = user_payload(self.user)
         return data
