@@ -65,7 +65,8 @@ class ExamQuestion(models.Model):
     """EXAM_QUESTION: which questions are in an exam, in what order, worth how many marks."""
 
     exam = models.ForeignKey(Exam, on_delete=models.CASCADE, related_name="exam_questions")
-    question = models.ForeignKey("questions.Question", on_delete=models.PROTECT, related_name="exam_uses")
+    # MCQ only: marks and ranks come from one chosen letter per question
+    question = models.ForeignKey("questions.Question", on_delete=models.PROTECT, related_name="exam_uses", limit_choices_to={"type": "mcq"})
     order = models.PositiveIntegerField()
     marks = models.PositiveIntegerField(default=1)
 

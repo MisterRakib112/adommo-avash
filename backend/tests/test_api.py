@@ -227,6 +227,13 @@ def mcq(**change):
     return data
 
 
+def cq(marks=(1, 2, 3, 4), **change):
+    data = {**mcq(type="cq"), "text": "A car moves.",
+            "parts": [{"label": x, "text": f"Part {x}?", "marks": m, "modelAnswer": f"Because {x}."} for x, m in zip("abcde", marks)]}
+    del data["options"]
+    return {**data, **change}
+
+
 class QuestionTests(Base):
     def test_create_and_rules(self):
         self.login(KARIM)
@@ -235,11 +242,48 @@ class QuestionTests(Base):
         self.assertEqual(self.client.post("/api/questions/", mcq(level="hsc"), format="json").status_code, 201)
         self.assertIn("category", self.client.post("/api/questions/", mcq(level="hsc", category="school"), format="json").json())
         self.assertIn("institution", self.client.post("/api/questions/", mcq(level="hsc", category="varsity"), format="json").json())
-        self.assertIn("type", self.client.post("/api/questions/", mcq(type="cq"), format="json").json())  # coming soon
         self.assertIn("subject", self.client.post("/api/questions/", mcq(subject="Chemistry"), format="json").json())  # not his subject
         dup = mcq()
         dup["options"][1]["text"] = "N"
         self.assertIn("options", self.client.post("/api/questions/", dup, format="json").json())
+
+    def test_cq(self):
+        self.login(KARIM)
+        send = lambda **data: self.client.post("/api/questions/", cq(**data), format="json")
+        res = send()
+        self.assertEqual(res.status_code, 201, res.content)
+        saved = res.json()
+        self.assertEqual((saved["parts"], saved["options"]), (cq()["parts"], []))
+        self.assertEqual(send(marks=(2, 4, 4)).status_code, 201)
+
+        for marks in ((1, 2, 3, 3), (5, 5), (2, 2, 2, 2, 2), (0, 3, 3, 4)):
+            self.assertIn("parts", send(marks=marks).json(), marks)
+        for field in ("text", "modelAnswer"):
+            parts = cq()["parts"]
+            parts[1][field] = " "
+            self.assertIn("parts", send(parts=parts).json(), field)
+        self.assertIn("parts", send(parts=cq()["parts"][::-1]).json())
+        self.assertIn("parts", self.client.post("/api/questions/", mcq(type="cq"), format="json").json())
+        self.assertIn("options", self.client.post("/api/questions/", cq(type="mcq"), format="json").json())
+
+        path = f"/api/questions/{saved['id']}/"
+        self.assertEqual(self.client.put(path, cq(marks=(2, 4, 4)), format="json").json()["parts"], cq(marks=(2, 4, 4))["parts"])
+        self.assertEqual(len(self.client.patch(path, {"chapter": "Force"}, format="json").json()["parts"]), 3)
+        self.assertIn("type", self.client.put(path, mcq(), format="json").json())
+        self.assertEqual([q["id"] for q in self.client.get("/api/questions/?type=cq&chapter=Force").json()], [saved["id"]])
+        self.login(NUSRAT)
+        self.assertEqual(self.client.patch(path, {"chapter": "X"}, format="json").status_code, 403)
+        self.login(KARIM)
+        self.assertEqual(self.client.delete(path).status_code, 204)
+
+    def test_students_do_not_get_a_cq(self):
+        self.login(KARIM)
+        question = self.client.post("/api/questions/", cq(chapter="Only a CQ"), format="json").json()["id"]
+        self.login(("01700000009", "student123"))  # Sara, SSC English version
+        chapters = [c["name"] for s in self.client.get("/api/student/practice/").json()["subjects"] for c in s["chapters"]]
+        self.assertIn("Force", chapters)
+        self.assertNotIn("Only a CQ", chapters)
+        self.assertEqual(self.client.put(f"/api/student/bookmarks/{question}/").status_code, 404)
 
     def test_only_author_or_admin_can_edit(self):
         nusrat_q = Question.objects.filter(created_by__phone=NUSRAT[0]).first()
@@ -289,6 +333,8 @@ class ExamTests(Base):
         self.assertIn("batches", self.exam(batches=[batches["HSC 26 - Section A"]]).json())
         bangla_q = Question.objects.filter(version="bn").first().id
         self.assertIn("questionIds", self.exam(questionIds=[bangla_q]).json())
+        a_cq = self.client.post("/api/questions/", cq(), format="json").json()["id"]
+        self.assertIn("is a CQ", self.exam(questionIds=[a_cq]).json()["questionIds"][0])
 
     def test_publish_rules(self):
         self.login(ADMIN)

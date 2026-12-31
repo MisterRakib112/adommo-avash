@@ -48,4 +48,6 @@ backend/.env
 backend/venv/
 backend/.venv/
 backend/staticfiles/
+# Photos of students' answers for the AI marking trial: never in git, the repository is public
+backend/cq_trial/
 local_test.sqlite3

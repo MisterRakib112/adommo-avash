@@ -1,0 +1,4 @@
+-r requirements.txt
+# Only for "python manage.py cq_trial", not for the live server
+anthropic>=2.25,<3
+pillow>=12

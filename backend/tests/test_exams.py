@@ -419,7 +419,8 @@ class CorrectedQuestionTests(ExamBase):
         options = list(question.options.all())
         data = {f: getattr(question, f) or "" for f in ("version", "level", "type", "category", "board", "year", "institution",
                                                         "chapter", "text", "explanation", "attempts", "correct")}
-        data |= {"attempts": 0, "correct": 0, "subject": question.subject_id, "created_by": self.admin.id, "options-TOTAL_FORMS": 4, "options-INITIAL_FORMS": 4}
+        data |= {"attempts": 0, "correct": 0, "subject": question.subject_id, "created_by": self.admin.id, "options-TOTAL_FORMS": 4, "options-INITIAL_FORMS": 4,
+                 "parts-TOTAL_FORMS": 0, "parts-INITIAL_FORMS": 0}
         for i, o in enumerate(options):
             data |= {f"options-{i}-id": o.id, f"options-{i}-question": question.id, f"options-{i}-label": o.label, f"options-{i}-text": o.text}
             if o.label == "c":

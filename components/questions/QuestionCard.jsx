@@ -1,10 +1,10 @@
 import { Badge } from "@/components/ui";
 import MathText from "@/components/MathText";
-import { CQ_PARTS, VERSIONS, sourceLabel, levelOf } from "@/lib/questionConfig";
+import { CQ_PART_NAMES, VERSIONS, sourceLabel, levelOf } from "@/lib/questionConfig";
 import { getDifficulty } from "@/lib/difficulty";
 
 // Shows one question.
-// showAnswer: highlight the correct option and show the explanation
+// showAnswer: highlight the correct option and show the explanation, or show the model answers of a CQ
 // showMeta:   show the level, source, subject, difficulty and stats line
 // children:   optional action buttons (Edit / Delete)
 export default function QuestionCard({ question: q, showAnswer = true, showMeta = true, children }) {
@@ -18,7 +18,9 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
             <Badge color="blue">{levelOf(q.level)?.label} {q.type.toUpperCase()}</Badge>
             <Badge color="gray">{VERSIONS.find((v) => v.value === q.version)?.short}</Badge>
             <Badge color="gray">{sourceLabel(q)}</Badge>
-            <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
+            {q.type === "mcq" && (
+              <Badge color={difficulty.color}>{difficulty.value === "unmeasured" ? difficulty.label : `Difficulty: ${difficulty.label}`}</Badge>
+            )}
           </div>
           <p className="text-xs text-muted">
             {q.subject} · {q.chapter} · by {q.createdByName || "Admin"}
@@ -46,15 +48,22 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
         </div>
       )}
 
-      {/* CQ display is ready for when CQ is switched on */}
       {q.type === "cq" && (
         <ol className="mt-3 space-y-2">
           {q.parts.map((p) => (
             <li key={p.label} className="flex gap-2 text-sm">
               <span className="font-semibold">{p.label}.</span>
-              <MathText text={p.text} className="flex-1" />
+              <div className="min-w-0 flex-1">
+                <MathText text={p.text} />
+                {showAnswer && p.modelAnswer && (
+                  <p className="mt-1 rounded-lg bg-success/10 px-3 py-2">
+                    <span className="font-medium text-success">Model answer: </span>
+                    <MathText text={p.modelAnswer} />
+                  </p>
+                )}
+              </div>
               <span className="whitespace-nowrap text-xs text-muted">
-                {CQ_PARTS.find((c) => c.label === p.label)?.name} · {p.marks}
+                {q.parts.length === 4 && `${CQ_PART_NAMES[p.label]} · `}{p.marks} {p.marks === 1 ? "mark" : "marks"}
               </span>
             </li>
           ))}

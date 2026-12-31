@@ -10,7 +10,7 @@ The API for the Adommo Avash website. The Next.js frontend (the folder above thi
 | `academics` | Batches, subjects, rooms |
 | `routine` | Weekly class sessions (the admin's draft), published copies, clash check (`routine/clash.py`) |
 | `availability` | Availability requests, one reply per teacher, free time slots |
-| `questions` | Question bank (MCQ, versions, SSC/HSC sections, measured difficulty) |
+| `questions` | Question bank (MCQ and CQ, versions, SSC/HSC sections, measured difficulty) |
 | `exams` | Exams built from the bank, published to batches; students' attempts, marks, ranks and leaderboard (rules in `exams/services.py`) |
 | `notifications` | In-app notifications (bell icon) |
 
@@ -56,6 +56,7 @@ python manage.py runserver
 | `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again |
 | `python manage.py seed_activity_demo` | 60 days of made-up study activity for the demo students. Local SQLite only |
 | `python manage.py seed_exam_demo --minutes 10` | Made-up exams and marks for the demo students, one running now. After `seed_activity_demo`. Local SQLite only |
+| `python manage.py cq_trial` | Compares AI marks with a teacher's marks on real CQ answers, see below |
 | `python manage.py makemigrations` then `migrate` | After changing a model |
 
 ## Question bank (`seed/questions.json`, `seed/hsc-straight-line.json`, `seed/hsc-circle.json`, `seed/hsc-complex-numbers.json`, `seed/ssc-general-math.json`)
@@ -63,6 +64,31 @@ python manage.py runserver
 One question per line; `answer` is the letter of the correct option. `seed_demo` loads the files, and the migrations
 `questions/0002` to `0007` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
 `public/question-figures/`, written in a question or an option as `![what it shows](/question-figures/ssc-higher-math/49.png)`.
+
+A CQ has a stem and 3 or 4 parts. Each part has its marks and a model answer, and the marks add up to 10. For now CQs are only in the
+bank: students do not get them, and exams take MCQs only.
+
+## CQ marking trial
+
+Before students can send CQ answers, `cq_trial` shows how close three Claude models come to a teacher's marks. It reads the CQs from the
+database in `.env` and changes nothing there.
+
+1. `pip install -r requirements-trial.txt`
+2. Add the CQs to the question bank. The number of a CQ is in its address in `/django-admin/questions/question/`.
+3. Run `python manage.py cq_trial`. The first time it makes `cq_trial/marks.csv`. Write one row per answer with the teacher's marks. Leave
+   `d` empty for a CQ with 3 parts:
+   ```
+   answer,question,a,b,c,d
+   1,1334,1,2,2,3
+   2,1335,2,3,4,
+   ```
+4. Put the photos of answer 1 in the folder `cq_trial/1/`, up to 3 JPG or PNG files, named in page order. **Cover the student's name,
+   roll and phone number first**: the photos go to Anthropic, the company that makes Claude.
+5. Put `ANTHROPIC_API_KEY=` and the key in `.env`. The key must have credit.
+6. Run `python manage.py cq_trial` again. It checks the files and says roughly what it will cost. Then add `--run` to start.
+
+It prints how often each model gave the teacher's marks. `cq_trial/results.csv` has every mark, comment and what the AI read. Answers in
+that file are not paid for again: delete it to start over, for example after changing a model answer. The folder is never put in git.
 
 ## Demo accounts (from `seed_demo`)
 
