@@ -103,6 +103,9 @@ class QuestionSerializer(serializers.ModelSerializer):
             total = sum(p["marks"] for p in parts)
             if total != CQ_TOTAL:
                 raise serializers.ValidationError({"parts": f"The marks must add up to {CQ_TOTAL}, not {total}."})
+            if self.instance and self.instance.exam_uses.filter(exam__status="published").exists() and (
+                    [(p["label"], p["marks"]) for p in parts] != list(self.instance.parts.values_list("label", "marks"))):
+                raise serializers.ValidationError({"parts": "This CQ is in a published exam, so its parts and their marks must stay the same. You can change the texts."})
         elif self.instance is None:
             raise serializers.ValidationError({"parts": "Parts are required."})
 

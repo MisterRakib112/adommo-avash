@@ -8,6 +8,7 @@ from academics.views import BatchViewSet, RoomViewSet, SubjectViewSet
 from accounts.views import LoginView, MeView, RegisterView, StudentViewSet, TeacherViewSet
 from availability.views import AvailabilityRequestViewSet
 from doubts.views import DoubtViewSet
+from exams import review_views as cq_review
 from exams import student_views as student_exams
 from exams.views import ExamViewSet
 from notifications.views import mark_all_read, my_notifications
@@ -66,9 +67,17 @@ api = [
     path("student/exams/<int:pk>/start/", student_exams.exam_start),
     path("student/exams/<int:pk>/answers/", student_exams.exam_answers),
     path("student/exams/<int:pk>/submit/", student_exams.exam_submit),
+    path("student/exams/<int:pk>/pages/", student_exams.exam_pages),
+    path("student/exams/<int:pk>/pages/<int:page_id>/", student_exams.exam_page),
+    path("student/exams/<int:pk>/pdf/", student_exams.exam_pdf),
     path("student/results/", student_exams.results),
     path("student/results/<int:pk>/", student_exams.result),
     path("student/leaderboard/", student_exams.leaderboard),
+    path("cq-review/", cq_review.exams),
+    path("cq-review/<int:pk>/", cq_review.exam),
+    path("cq-review/<int:pk>/photos/", cq_review.photos),
+    path("cq-review/papers/<int:pk>/pdf/", cq_review.paper_pdf),
+    path("cq-review/papers/<int:pk>/marks/", cq_review.paper_marks),
     path("public/teachers/", public_teachers),
     path("public/teachers/<int:pk>/photo/", public_teacher_photo),
     path("public/fees/", public_fees),

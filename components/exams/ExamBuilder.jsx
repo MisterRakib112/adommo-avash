@@ -9,12 +9,17 @@ import LoadState from "@/components/LoadState";
 import { api, fieldErrors, withQuery } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { toLocalInput } from "@/lib/time";
-import { LEVELS, VERSIONS, levelOf, subjectAtLevel } from "@/lib/questionConfig";
+import { CQ_TOTAL, LEVELS, VERSIONS, levelOf, subjectAtLevel } from "@/lib/questionConfig";
 
 const KINDS = [
   { value: "daily", label: "Daily", minutes: 20 },
   { value: "weekly", label: "Weekly", minutes: 40 },
   { value: "monthly", label: "Monthly", minutes: 60 },
+];
+
+const TYPES = [
+  { value: "mcq", label: "MCQ, answered on the phone" },
+  { value: "cq", label: "CQ, written on paper" },
 ];
 
 // Create or edit an exam: details on the left, questions from the bank on the right.
@@ -32,8 +37,8 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
   const [saving, setSaving] = useState(false);
   const [pick, setPick] = useState({ category: "", chapter: "", search: "" });
 
-  // Questions that fit this exam: MCQs of the same version, level and subject
-  const bank = useApi(form.subject ? withQuery("/questions/", { type: "mcq", version: form.version, level: form.level, subject: form.subject }) : null);
+  // Questions that fit this exam: the same type, version, level and subject
+  const bank = useApi(form.subject ? withQuery("/questions/", { type: form.type, version: form.version, level: form.level, subject: form.subject }) : null);
   const pool = form.subject ? bank.data ?? [] : [];
   const byId = Object.fromEntries(pool.map((q) => [q.id, q]));
   const chapters = [...new Set(pool.map((q) => q.chapter))].sort();
@@ -42,12 +47,13 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
     (!pick.chapter || q.chapter === pick.chapter) &&
     (!pick.search || q.text.toLowerCase().includes(pick.search.toLowerCase()))
   );
+  const isCq = form.type === "cq";
   const batchOptions = (batches.data ?? []).filter((b) => b.isActive && b.level === form.level && b.version === form.version);
 
   function set(field, value) {
     setErrors((e) => ({ ...e, [field]: undefined }));
-    // A different version, level or subject means the chosen questions no longer fit
-    if (["version", "level", "subject"].includes(field) && selected.length) setSelected([]);
+    // A different type, version, level or subject means the chosen questions no longer fit
+    if (["type", "version", "level", "subject"].includes(field) && selected.length) setSelected([]);
     if (field === "level") setPick((p) => ({ ...p, category: "", chapter: "" })); // each level has its own sections
     setForm((f) => {
       const next = { ...f, [field]: value };
@@ -135,6 +141,12 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
           <div className="space-y-3">
             <Input label="Title" name="title" value={form.title} onChange={(e) => set("title", e.target.value)} error={errors.title}
               placeholder="e.g. Physics daily exam - Motion" />
+            <Select label="Questions" name="type" value={form.type} onChange={(e) => set("type", e.target.value)} options={TYPES} />
+            {isCq && (
+              <p className="rounded-lg bg-surface-2 px-3 py-2 text-xs text-muted">
+                Students write on paper and send photos. After the end they have 15 more minutes for the photos. Then a teacher gives the marks in CQ review.
+              </p>
+            )}
             <div className="grid grid-cols-2 gap-3">
               <Select label="Type" name="kind" value={form.kind} onChange={(e) => set("kind", e.target.value)} options={KINDS} />
               <Input label="Duration (min)" name="durationMinutes" type="number" min={5} max={240} value={form.durationMinutes}
@@ -164,18 +176,22 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
               {errors.batches && <p className="text-xs text-danger">{errors.batches}</p>}
             </fieldset>
 
-            <label className="flex items-center gap-2 text-sm text-ink">
-              <input type="checkbox" checked={form.shuffleQuestions} onChange={(e) => set("shuffleQuestions", e.target.checked)} />
-              Shuffle question order for each student
-            </label>
-            <label className="flex items-center gap-2 text-sm text-ink">
-              <input type="checkbox" checked={form.shuffleOptions} onChange={(e) => set("shuffleOptions", e.target.checked)} />
-              Shuffle options (a-d) for each student
-            </label>
+            {!isCq && (
+              <>
+                <label className="flex items-center gap-2 text-sm text-ink">
+                  <input type="checkbox" checked={form.shuffleQuestions} onChange={(e) => set("shuffleQuestions", e.target.checked)} />
+                  Shuffle question order for each student
+                </label>
+                <label className="flex items-center gap-2 text-sm text-ink">
+                  <input type="checkbox" checked={form.shuffleOptions} onChange={(e) => set("shuffleOptions", e.target.checked)} />
+                  Shuffle options (a-d) for each student
+                </label>
+              </>
+            )}
           </div>
         </Card>
 
-        <Card title={`Chosen questions (${selected.length}) · ${selected.length} marks`}>
+        <Card title={`Chosen questions (${selected.length}) · ${selected.length * (isCq ? CQ_TOTAL : 1)} marks`}>
           {selected.length === 0 ? (
             <p className="text-sm text-muted">Pick questions from the bank on the right.</p>
           ) : (
@@ -219,7 +235,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
           </div>
           <div className="ml-auto flex gap-2">
             <Button variant="outline" size="sm" disabled={!shown.length} onClick={() => addRandom(5)}>+ 5 random</Button>
-            <Button variant="outline" size="sm" disabled={!shown.length} onClick={() => addRandom(10)}>+ 10 random</Button>
+            {!isCq && <Button variant="outline" size="sm" disabled={!shown.length} onClick={() => addRandom(10)}>+ 10 random</Button>}
           </div>
         </div>
 
@@ -230,7 +246,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
         ) : (
           <LoadState loading={bank.loading} error={bank.error} onRetry={bank.reload}>
             <p className="text-sm text-muted">
-              {shown.length} {VERSIONS.find((v) => v.value === form.version).short} {form.level.toUpperCase()} {form.subject} questions
+              {shown.length} {VERSIONS.find((v) => v.value === form.version).short} {form.level.toUpperCase()} {form.subject} {isCq ? "CQs" : "MCQs"}
             </p>
             {shown.length === 0 && (
               <p className="rounded-xl border border-dashed border-line-strong bg-surface p-8 text-center text-sm text-muted">
@@ -265,6 +281,7 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
 function startingForm(exam) {
   return {
     title: exam?.title ?? "",
+    type: exam?.type ?? "mcq",
     kind: exam?.kind ?? "daily",
     version: exam?.version ?? "bn",
     level: exam?.level ?? "ssc",

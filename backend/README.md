@@ -11,7 +11,7 @@ The API for the Adommo Avash website. The Next.js frontend (the folder above thi
 | `routine` | Weekly class sessions (the admin's draft), published copies, clash check (`routine/clash.py`) |
 | `availability` | Availability requests, one reply per teacher, free time slots |
 | `questions` | Question bank (MCQ and CQ, versions, SSC/HSC sections, measured difficulty) |
-| `exams` | Exams built from the bank, published to batches; students' attempts, marks, ranks and leaderboard (rules in `exams/services.py`) |
+| `exams` | Exams built from the bank, published to batches; students' attempts, CQ papers as PDF, marks, ranks and leaderboard (rules in `exams/services.py`) |
 | `notifications` | In-app notifications (bell icon) |
 
 ## First-time setup (Windows, PowerShell)
@@ -65,12 +65,21 @@ One question per line; an MCQ has the letter of the correct option in `answer`, 
 `questions/0002` to `0009` put them on the live site. New questions go in a new file with its own migration. Math goes between `$` signs. A figure is a file in the frontend's
 `public/question-figures/`, written in a question or an option as `![what it shows](/question-figures/ssc-higher-math/49.png)`.
 
-A CQ has a stem and 3 or 4 parts. Each part has its marks and a model answer, and the marks add up to 10. For now CQs are only in the
-bank: students do not get them, and exams take MCQs only.
+A CQ has a stem and 3 or 4 parts. Each part has its marks and a model answer, and the marks add up to 10. Students get
+them only in CQ exams, never in practice.
+
+## CQ exams
+
+An exam has only MCQs or only CQs. In a CQ exam the student reads the questions on the site and writes on paper. They can send photos until
+15 minutes after the end (`UPLOAD_TIME` in `exams/models.py`), 3 per question at most. `exams/pdf.py` makes one PDF of them when somebody opens it.
+A teacher of the subject, the one who made the exam or the admin gives marks for every part under **CQ review**. Only then the student sees
+the marks and the model answers. CQ marks have no rank and do not count for the leaderboard, the mistake book or question numbers.
+
+The photos are in the database, up to 300 KB each. When all papers of an exam are marked, the admin can delete its photos in CQ review; the marks stay.
 
 ## CQ marking trial
 
-Before students can send CQ answers, `cq_trial` shows how close three Claude models come to a teacher's marks. It reads the CQs from the
+Before AI helps with the marks, `cq_trial` shows how close three Claude models come to a teacher's marks. It reads the CQs from the
 database in `.env` and changes nothing there.
 
 1. `pip install -r requirements-trial.txt`

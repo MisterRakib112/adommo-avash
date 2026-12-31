@@ -2,9 +2,11 @@ from django.db import transaction
 from rest_framework import serializers
 
 from academics.models import Batch, Subject
-from questions.models import Question
+from accounts.serializers import PhotoSerializer
+from questions.models import CQ_TOTAL, Question
 
 from .models import LONGEST_EXAM, Exam, ExamQuestion
+from .pdf import jpeg_size
 
 
 class ExamSerializer(serializers.ModelSerializer):
@@ -19,7 +21,7 @@ class ExamSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Exam
-        fields = ["id", "title", "kind", "version", "level", "subject", "batches", "batch_names", "start_at",
+        fields = ["id", "type", "title", "kind", "version", "level", "subject", "batches", "batch_names", "start_at",
                   "duration_minutes", "shuffle_questions", "shuffle_options", "status", "question_ids", "questions",
                   "total_marks", "created_by", "created_by_name", "created_at", "published_at"]
         read_only_fields = ["status", "created_by", "created_at", "published_at"]
@@ -42,7 +44,7 @@ class ExamSerializer(serializers.ModelSerializer):
         if self.instance and self.instance.status == Exam.Status.PUBLISHED:
             raise serializers.ValidationError({"detail": "A published exam cannot be changed."})
         get = lambda f: attrs.get(f, getattr(self.instance, f, None))
-        version, level, subject = get("version"), get("level"), get("subject")
+        exam_type, version, level, subject = get("type") or Question.Type.MCQ, get("version"), get("level"), get("subject")
 
         # Every batch must match the exam's level and version
         for b in attrs.get("batches", []):
@@ -51,6 +53,8 @@ class ExamSerializer(serializers.ModelSerializer):
 
         # Every question must exist and match the exam
         ids = attrs.get("question_ids")
+        if ids is None and self.instance:
+            ids = self.get_questions(self.instance)
         if ids is not None:
             if len(ids) != len(set(ids)):
                 raise serializers.ValidationError({"question_ids": "A question was added twice."})
@@ -59,8 +63,8 @@ class ExamSerializer(serializers.ModelSerializer):
                 q = found.get(qid)
                 if q is None:
                     raise serializers.ValidationError({"question_ids": f"Question {qid} does not exist."})
-                if q.type != Question.Type.MCQ:
-                    raise serializers.ValidationError({"question_ids": f"Question {qid} is a CQ. Exams can only have MCQs."})
+                if q.type != exam_type:
+                    raise serializers.ValidationError({"question_ids": f"Question {qid} is {'a CQ' if q.type == 'cq' else 'an MCQ'}. This exam takes only {exam_type.upper()}s."})
                 if (q.version, q.level, q.subject_id) != (version, level, subject.id):
                     raise serializers.ValidationError({"question_ids": f"Question {qid} is not a {level.upper()} {subject.name} question in this version."})
 
@@ -71,7 +75,8 @@ class ExamSerializer(serializers.ModelSerializer):
 
     def _save_questions(self, exam, ids):
         exam.exam_questions.all().delete()
-        ExamQuestion.objects.bulk_create([ExamQuestion(exam=exam, question_id=qid, order=i + 1) for i, qid in enumerate(ids)])
+        marks = CQ_TOTAL if exam.is_cq else 1
+        ExamQuestion.objects.bulk_create([ExamQuestion(exam=exam, question_id=qid, order=i + 1, marks=marks) for i, qid in enumerate(ids)])
 
     @transaction.atomic
     def create(self, data):
@@ -103,3 +108,23 @@ class PickSerializer(serializers.Serializer):
 
 class SaveAnswersSerializer(serializers.Serializer):
     answers = PickSerializer(many=True, allow_empty=False)
+
+
+class PageSerializer(PhotoSerializer):
+    """{image: "<base64>"} -> validated_data["photo"], a JPEG that fits in the PDF"""
+
+    def validate_image(self, value):
+        data = super().validate_image(value)
+        if jpeg_size(data) is None:
+            raise serializers.ValidationError("Use a JPG photo.")
+        return data
+
+
+class PartMarksSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    part = serializers.CharField(max_length=1)
+    marks = serializers.IntegerField(min_value=0)
+
+
+class GiveMarksSerializer(serializers.Serializer):
+    marks = PartMarksSerializer(many=True, allow_empty=False)

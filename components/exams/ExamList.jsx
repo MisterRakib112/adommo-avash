@@ -64,7 +64,7 @@ export default function ExamList({ basePath }) {
         <div className="min-w-40">
           <p className="font-medium text-ink">{e.title}</p>
           <p className="text-xs text-muted">
-            {e.kind[0].toUpperCase() + e.kind.slice(1)} · {e.subject} · {e.level.toUpperCase()} {VERSIONS.find((v) => v.value === e.version)?.short}
+            {e.kind[0].toUpperCase() + e.kind.slice(1)} {e.type?.toUpperCase()} · {e.subject} · {e.level.toUpperCase()} {VERSIONS.find((v) => v.value === e.version)?.short}
             {user.role === "admin" && e.createdByName && ` · by ${e.createdByName}`}
           </p>
           {/* On phones the last column is off the screen */}
@@ -118,6 +118,7 @@ export default function ExamList({ basePath }) {
           <p className="text-sm text-muted">
             <b>{toPublish.title}</b> ({toPublish.questions.length} questions, {toPublish.durationMinutes} minutes) will be shown to{" "}
             {toPublish.batchNames.join(", ")} from {formatExamTime(toPublish.startAt)}. After publishing it cannot be changed.
+            {toPublish.type === "cq" && " Students write on paper and have 15 more minutes after the end to send photos."}
           </p>
         )}
       </Modal>

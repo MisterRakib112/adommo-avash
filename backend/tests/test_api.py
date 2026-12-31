@@ -336,6 +336,19 @@ class ExamTests(Base):
         a_cq = self.client.post("/api/questions/", cq(), format="json").json()["id"]
         self.assertIn("is a CQ", self.exam(questionIds=[a_cq]).json()["questionIds"][0])
 
+    def test_cq_exam(self):
+        self.login(ADMIN)
+        an_mcq, a_cq = (self.client.post("/api/questions/", q, format="json").json()["id"] for q in (mcq(), cq()))
+        self.assertIn("is an MCQ", self.exam(type="cq", questionIds=[a_cq, an_mcq]).json()["questionIds"][0])
+        exam = self.exam(type="cq", questionIds=[a_cq]).json()
+        self.assertEqual((exam["type"], exam["totalMarks"]), ("cq", 10))
+        path = f"/api/exams/{exam['id']}/"
+        self.assertIn("questionIds", self.client.patch(path, {"type": "mcq"}, format="json").json())
+        self.assertEqual(self.client.put(f"/api/questions/{a_cq}/", cq(marks=(2, 4, 4)), format="json").status_code, 200)
+        self.assertEqual(self.client.post(path + "publish/").status_code, 200)
+        self.assertIn("published exam", self.client.put(f"/api/questions/{a_cq}/", cq(), format="json").json()["parts"][0])
+        self.assertEqual(self.client.put(f"/api/questions/{a_cq}/", cq(marks=(2, 4, 4), text="A bus moves."), format="json").status_code, 200)
+
     def test_publish_rules(self):
         self.login(ADMIN)
         empty = self.exam(questionIds=[]).json()["id"]
