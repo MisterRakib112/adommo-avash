@@ -51,20 +51,21 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
       {q.type === "cq" && (
         <ol className="mt-3 space-y-2">
           {q.parts.map((p) => (
-            <li key={p.label} className="flex gap-2 text-sm">
-              <span className="font-semibold">{p.label}.</span>
-              <div className="min-w-0 flex-1">
-                <MathText text={p.text} />
-                {showAnswer && p.modelAnswer && (
-                  <p className="mt-1 rounded-lg bg-success/10 px-3 py-2">
-                    <span className="font-medium text-success">Model answer: </span>
-                    <MathText text={p.modelAnswer} />
-                  </p>
-                )}
+            <li key={p.label} className="text-sm">
+              <div className="flex gap-2">
+                <span className="font-semibold">{p.label}.</span>
+                <MathText text={p.text} className="min-w-0 flex-1" />
+                <span className="whitespace-nowrap text-xs text-muted">
+                  {q.parts.length === 4 && `${CQ_PART_NAMES[p.label]} · `}{p.marks} {p.marks === 1 ? "mark" : "marks"}
+                </span>
               </div>
-              <span className="whitespace-nowrap text-xs text-muted">
-                {q.parts.length === 4 && `${CQ_PART_NAMES[p.label]} · `}{p.marks} {p.marks === 1 ? "mark" : "marks"}
-              </span>
+              {showAnswer && p.modelAnswer && (
+                // Scrolls sideways: a truth table can be wider than a phone
+                <p className="mt-1 overflow-x-auto rounded-lg bg-success/10 px-3 py-2">
+                  <span className="font-medium text-success">Model answer: </span>
+                  <MathText text={p.modelAnswer} />
+                </p>
+              )}
             </li>
           ))}
         </ol>
