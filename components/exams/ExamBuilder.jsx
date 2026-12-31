@@ -134,9 +134,9 @@ export default function ExamBuilder({ exam, basePath, subjects }) {
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
       {/* ---- Left: exam details + chosen questions ---- */}
-      <div className="space-y-4 xl:sticky xl:top-4 xl:self-start">
+      <div className="space-y-4 xl:sticky xl:top-20 xl:-m-1 xl:max-h-[calc(100dvh-6rem)] xl:self-start xl:overflow-y-auto xl:p-1">
         <Card title="Exam details">
           <div className="space-y-3">
             <Input label="Title" name="title" value={form.title} onChange={(e) => set("title", e.target.value)} error={errors.title}
