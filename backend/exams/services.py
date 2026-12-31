@@ -6,6 +6,9 @@
 - Render's free plan has no background worker. Marks and ranks are read straight from the attempts, so they are
   right without one. Activity, mistake book and question numbers are added by count_finished_exams, which the
   student pages call before they show anything.
+- A CQ exam is written on paper. The student sends photos until closes_at (the end + UPLOAD_TIME); photos that were sent but
+  not handed in count too. A teacher gives marks after that, and only then the student gets a result. CQ marks have no rank
+  and are not on the leaderboard, because they come in one by one.
 """
 import random
 import re
@@ -16,13 +19,14 @@ from django.db.models import Case, Count, F, IntegerField, OuterRef, Subquery, S
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, ValidationError
 
+from notifications.models import notify
 from progress.models import Mistake
 from progress.services import record_activity
 from questions.models import Question
 
-from .models import Exam, ExamAnswer, ExamAttempt, ExamQuestion, open_exam_ids
+from .models import PAGES_PER_QUESTION, AnswerPage, CqMark, Exam, ExamAnswer, ExamAttempt, ExamQuestion, open_exam_ids
 
 COUNT_LIMIT = 20  # attempts counted in one request, so no student waits long for the others
 LEADERBOARD_SIZE = 10
@@ -87,15 +91,47 @@ def submit(exam, student, auto=False):
     if auto and now < exam.end_at:
         return
     if not attempt.submitted_at and now < exam.closes_at:
+        if exam.is_cq and not attempt.pages.exists():
+            raise ValidationError({"detail": "Add the photos of your answers first."})
         attempt.submitted_at = min(now, exam.end_at)
         attempt.save(update_fields=["submitted_at"])
+
+
+def open_paper(exam, student):
+    """The locked attempt of a CQ exam, while photos can still be added or removed."""
+    attempt = locked_attempt(exam, student)
+    if not exam.is_cq:
+        raise ExamClosed("This exam takes no photos.")
+    if attempt.submitted_at:
+        raise ExamClosed("You have already handed in this exam.")
+    if timezone.now() >= exam.closes_at:
+        raise ExamClosed("The time for photos is over. The photos sent before that are counted.")
+    return attempt
+
+
+@transaction.atomic
+def add_page(exam, student, photo):
+    attempt = open_paper(exam, student)
+    if attempt.pages.filter(photo=photo).exists():  # sent again because the reply got lost
+        return
+    limit = PAGES_PER_QUESTION * exam.exam_questions.count()
+    if attempt.pages.count() >= limit:
+        raise ValidationError({"image": [f"You can send {limit} photos in this exam. Remove one first."]})
+    AnswerPage.objects.create(attempt=attempt, photo=photo)
+    attempt.last_saved_at = timezone.now()
+    attempt.save(update_fields=["last_saved_at"])
+
+
+@transaction.atomic
+def remove_page(exam, student, page_id):
+    open_paper(exam, student).pages.filter(id=page_id).delete()
 
 
 def in_order(attempt, rows):
     """[(exam question, its options)] in this student's order. The attempt's id is the seed, so a refresh, another
     device and the result show the same order."""
     rows = list(rows)
-    if attempt.exam.shuffle_questions:
+    if attempt.exam.shuffle_questions and not attempt.exam.is_cq:  # CQ: students write the question numbers on paper
         random.Random(f"{attempt.id}").shuffle(rows)
     ordered = []
     for row in rows:
@@ -104,6 +140,34 @@ def in_order(attempt, rows):
             random.Random(f"{attempt.id}-{row.id}").shuffle(options)
         ordered.append((row, options))
     return ordered
+
+
+# ---- Marking a CQ exam ----
+
+@transaction.atomic
+def give_marks(attempt, marks, teacher):
+    """marks = {(question id, part label): marks}, for every part. Giving marks again replaces them. The student is told
+    the first time."""
+    attempt = ExamAttempt.objects.select_for_update().get(pk=attempt.pk)
+    exam = attempt.exam
+    if timezone.now() < exam.closes_at:
+        raise ExamClosed("Students can still send photos. Marking opens after that.")
+    parts = {(row.question_id, part.label): (row, part.marks)
+             for row in exam.exam_questions.prefetch_related("question__parts") for part in row.question.parts.all()}
+    if set(marks) != set(parts):
+        raise ValidationError({"marks": ["Give marks for every part of every question, 0 if there is no answer."]})
+    for key, given in marks.items():
+        row, full = parts[key]
+        if given > full:
+            raise ValidationError({"marks": [f"Question {row.order}, part {key[1]} has {full} marks at most."]})
+    attempt.cq_marks.all().delete()
+    CqMark.objects.bulk_create([CqMark(attempt=attempt, exam_question=parts[key][0], part=key[1], marks=given)
+                                for key, given in marks.items()])
+    first_time = not attempt.marked_at
+    attempt.score, attempt.marked_at, attempt.marked_by = sum(marks.values()), timezone.now(), teacher
+    attempt.save(update_fields=["score", "marked_at", "marked_by"])
+    if first_time:
+        notify([attempt.student], "Your CQ marks are ready", f"{exam.title}: see your marks for every part.", f"/student/results/{exam.id}")
 
 
 # ---- Correcting a question ----
@@ -116,6 +180,8 @@ def regrading(question):
         attempts = ExamAttempt.objects.filter(exam__in=ExamQuestion.objects.filter(question=question).values("exam"))
         list(attempts.select_for_update().order_by("id").values_list("id"))
         yield
+        if question.type == Question.Type.CQ:  # its marks come from a teacher, not from the options
+            return
         right = list(question.options.filter(is_correct=True).values_list("label", flat=True))
         answers = ExamAnswer.objects.filter(exam_question__question=question)
         answers.filter(chosen__in=right).update(is_correct=True)
@@ -167,10 +233,11 @@ def count_attempt(attempt):
 def finished_attempts(student):
     """This student's attempts that are over, newest first, with rank, takers and total marks.
     Ties: equal marks share a rank and the next rank is skipped (1, 1, 3). Only students of the same batch who took
-    the exam are ranked."""
+    the exam are ranked. A CQ exam is here once a teacher gave the marks."""
     same_batch = ExamAttempt.objects.filter(exam=OuterRef("exam"), batch=OuterRef("batch")).order_by().values("exam")
     count = lambda rows: Coalesce(Subquery(rows.annotate(n=Count("id")).values("n"), output_field=IntegerField()), 0)
     return (ExamAttempt.objects.filter(student=student).exclude(exam__in=open_exam_ids())
+            .exclude(exam__type=Question.Type.CQ, marked_at=None)
             .select_related("exam__subject", "batch").order_by("-exam__start_at", "-id")
             .annotate(rank=count(same_batch.filter(score__gt=OuterRef("score"))) + Value(1), takers=count(same_batch),
                       total_marks=Subquery(Exam.objects.filter(pk=OuterRef("exam")).order_by()
@@ -185,11 +252,11 @@ def first_name(name):
 
 
 def leaderboard(student, batch, first_day, last_day):
-    """The marks of all finished exams that started in these days (Dhaka), added up, for active students of the same
+    """The marks of all finished MCQ exams that started in these days (Dhaka), added up, for active students of the same
     level and version, because they take the same kind of exams. Ties share a rank as in the results.
     Students without marks are not listed. Returns (the first rows, the row of this student or None)."""
     totals = (ExamAttempt.objects.exclude(exam__in=open_exam_ids())
-              .filter(exam__level=batch.level, exam__version=batch.version, student__is_active=True,
+              .filter(exam__type=Question.Type.MCQ, exam__level=batch.level, exam__version=batch.version, student__is_active=True,
                       exam__start_at__date__gte=first_day, exam__start_at__date__lte=last_day)
               .values("student_id", "student__name", "student__student_profile__batch__name")
               .annotate(marks=Sum("score"), exams=Count("id")).filter(marks__gt=0).order_by("-marks", "student__name"))

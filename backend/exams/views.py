@@ -55,5 +55,6 @@ class ExamViewSet(viewsets.ModelViewSet):
         exam.save(update_fields=["status", "published_at"])
         students = User.objects.filter(role=User.Role.STUDENT, is_active=True, student_profile__batch__in=exam.batches.all())
         local_start = timezone.localtime(exam.start_at)
-        notify(students, f"New exam: {exam.title}", f"Starts {local_start:%d %b, %I:%M %p}, {exam.duration_minutes} minutes.", "/student/exams")
+        notify(students, f"New exam: {exam.title}", f"Starts {local_start:%d %b, %I:%M %p}, {exam.duration_minutes} minutes."
+               + (" CQ: write on paper, then send photos." if exam.is_cq else ""), "/student/exams")
         return Response({**self.get_serializer(exam).data, "notified": students.count()})

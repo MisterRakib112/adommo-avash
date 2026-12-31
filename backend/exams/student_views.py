@@ -1,6 +1,7 @@
 """Exams, results and leaderboard for students. Nothing here sends a correct answer, a mark or a rank of an exam that
-is not over; services.py has the rules."""
+is not over, or a model answer before the student has marks; services.py has the rules."""
 from django.db.models import Count, Prefetch, Q, Sum
+from django.http import Http404, HttpResponse
 from django.utils import timezone
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import ValidationError
@@ -12,8 +13,9 @@ from progress.services import correct_answer, saturday_of
 from progress.views import batch_of, bookmarked_ids
 
 from . import services
-from .models import Exam, ExamAttempt, open_exam_ids
-from .serializers import SaveAnswersSerializer
+from .models import PAGES_PER_QUESTION, Exam, ExamAttempt, open_exam_ids
+from .pdf import photos_to_pdf
+from .serializers import PageSerializer, SaveAnswersSerializer
 
 # shortcut: the lists show the newest 100 exams and 50 results, add pages when students have more than that
 EXAM_LIMIT = 100
@@ -28,31 +30,38 @@ def my_exams(user, batch):
     ids = Exam.objects.filter(mine, status=Exam.Status.PUBLISHED).values("id")
     return (Exam.objects.filter(id__in=ids).select_related("subject")
             .annotate(question_count=Count("exam_questions"), total_marks=Sum("exam_questions__marks"))
-            .prefetch_related(Prefetch("attempts", ExamAttempt.objects.filter(student=user), to_attr="mine"))
+            .prefetch_related(Prefetch("attempts", ExamAttempt.objects.filter(student=user).annotate(page_count=Count("pages")), to_attr="mine"))
             .order_by("-start_at", "-id"))
 
 
 def exam_data(exam):
     now = timezone.now()
     attempt = next(iter(exam.mine), None)
+    # Who started a CQ exam has some minutes after the end to send the photos
+    open_until = exam.closes_at if exam.is_cq and attempt else exam.end_at
     return {
-        "id": exam.id, "title": exam.title, "kind": exam.kind, "subject": exam.subject.name,
+        "id": exam.id, "type": exam.type, "title": exam.title, "kind": exam.kind, "subject": exam.subject.name,
         "start_at": exam.start_at, "end_at": exam.end_at, "duration_minutes": exam.duration_minutes,
         "question_count": exam.question_count, "total_marks": exam.total_marks,
-        "status": "upcoming" if now < exam.start_at else "running" if now < exam.end_at else "finished",
+        "status": "upcoming" if now < exam.start_at else "running" if now < open_until else "finished",
+        "open_until": open_until, "photos_until": exam.closes_at if exam.is_cq else None,
+        "page_count": attempt.page_count if attempt else 0, "page_limit": PAGES_PER_QUESTION * exam.question_count,
         "started": bool(attempt), "submitted": bool(attempt and attempt.submitted_at),
-        "results_at": exam.closes_at, "has_result": bool(attempt) and now >= exam.closes_at,
+        "results_at": None if exam.is_cq else exam.closes_at,  # a CQ exam: when the teacher is done
+        "has_result": bool(attempt) and now >= exam.closes_at and bool(attempt.marked_at or not exam.is_cq),
     }
 
 
 def question_rows(attempt):
-    """The questions as this student sees them in the exam. The correct option is not in here."""
+    """The questions as this student sees them in the exam. The correct option and the model answers are not in here."""
     chosen = {a.exam_question_id: a.chosen for a in attempt.answers.all()}
-    rows = attempt.exam.exam_questions.select_related("question__subject").prefetch_related("question__options")
+    rows = attempt.exam.exam_questions.select_related("question__subject").prefetch_related(
+        "question__options", *(["question__parts"] if attempt.exam.is_cq else []))
     return [(row.question, {
         "id": row.question_id, "version": row.question.version, "subject": row.question.subject.name,
         "chapter": row.question.chapter, "text": row.question.text, "marks": row.marks,
-        "options": [{"id": o.label, "text": o.text} for o in options], "chosen": chosen.get(row.id),
+        **({"parts": [{"label": p.label, "text": p.text, "marks": p.marks} for p in row.question.parts.all()]} if attempt.exam.is_cq else
+           {"options": [{"id": o.label, "text": o.text} for o in options], "chosen": chosen.get(row.id)}),
     }) for row, options in services.in_order(attempt, rows)]
 
 
@@ -62,7 +71,8 @@ def exam_state(request, pk):
     data = exam_data(exam)
     taking = data["status"] == "running" and data["started"] and not data["submitted"]
     questions = [q for _, q in question_rows(exam.mine[0])] if taking else None
-    return Response({"now": timezone.now(), **data, "questions": questions})
+    pages = list(exam.mine[0].pages.values_list("id", flat=True)) if taking and exam.is_cq else []
+    return Response({"now": timezone.now(), **data, "questions": questions, "pages": pages})
 
 
 @api_view(["GET"])
@@ -116,10 +126,45 @@ def exam_submit(request, pk):
     return exam_state(request, pk)
 
 
+@api_view(["POST"])
+@permission_classes([IsStudent])
+def exam_pages(request, pk):
+    """POST /api/student/exams/{id}/pages/  {image: "<base64 JPEG>"}  -> add a photo of the paper, or 409 when it is too late"""
+    exam = started_exam(request, pk)
+    serializer = PageSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    services.add_page(exam, request.user, serializer.validated_data["photo"])
+    return exam_state(request, pk)
+
+
+@api_view(["DELETE"])
+@permission_classes([IsStudent])
+def exam_page(request, pk, page_id):
+    """DELETE /api/student/exams/{id}/pages/{page id}/  -> take a photo out again"""
+    services.remove_page(started_exam(request, pk), request.user, page_id)
+    return exam_state(request, pk)
+
+
+def answer_pdf(attempt):
+    """All photos of one attempt as one PDF. No name in it: the page around it says whose it is."""
+    photos = [bytes(p) for p in attempt.pages.values_list("photo", flat=True)]
+    if not photos:
+        raise Http404
+    return HttpResponse(photos_to_pdf(photos), content_type="application/pdf", headers={"Cache-Control": "no-store"})
+
+
+@api_view(["GET"])
+@permission_classes([IsStudent])
+def exam_pdf(request, pk):
+    """GET /api/student/exams/{id}/pdf/  -> the student's own photos as one PDF"""
+    return answer_pdf(get_object_or_404(ExamAttempt, exam=pk, student=request.user))
+
+
 def result_data(attempt):
+    """A CQ exam has no rank: the marks of the others may still come."""
     exam = attempt.exam
-    return {"id": exam.id, "title": exam.title, "kind": exam.kind, "subject": exam.subject.name, "start_at": exam.start_at,
-            "score": attempt.score, "total_marks": attempt.total_marks, "rank": attempt.rank, "takers": attempt.takers}
+    return {"id": exam.id, "type": exam.type, "title": exam.title, "kind": exam.kind, "subject": exam.subject.name, "start_at": exam.start_at,
+            "score": attempt.score, "total_marks": attempt.total_marks, "rank": None if exam.is_cq else attempt.rank, "takers": attempt.takers}
 
 
 @api_view(["GET"])
@@ -130,15 +175,30 @@ def results(request):
     return Response([result_data(a) for a in services.finished_attempts(request.user)[:RESULT_LIMIT]])
 
 
+def cq_result_rows(attempt, hidden):
+    given = {(m.exam_question.question_id, m.part): m.marks for m in attempt.cq_marks.select_related("exam_question")}
+    rows = question_rows(attempt)
+    for question, data in rows:
+        answers = {p.label: p.model_answer for p in question.parts.all()}
+        for part in data["parts"]:
+            part["given"] = given.get((question.id, part["label"]))
+            part["model_answer"] = None if question.id in hidden else answers[part["label"]]
+    return [data for _, data in rows]
+
+
 @api_view(["GET"])
 @permission_classes([IsStudent])
 def result(request, pk):
-    """GET /api/student/results/{exam id}/  -> marks, rank and every question with the correct answer.
+    """GET /api/student/results/{exam id}/  -> marks, rank and every question with the correct answer, or for a CQ exam
+    the marks and the model answer of every part.
     `answer` is null while the same question is in another exam that is not over."""
     services.count_finished_exams(request.user)
     attempt = get_object_or_404(services.finished_attempts(request.user), exam=pk)
     bookmarked = bookmarked_ids(request.user)
     hidden = set(Exam.objects.filter(id__in=open_exam_ids()).values_list("exam_questions__question", flat=True))
+    if attempt.exam.is_cq:
+        return Response({**result_data(attempt), "batch": attempt.batch.name, "page_count": attempt.pages.count(),
+                         "questions": cq_result_rows(attempt, hidden)})
     is_correct = {a.exam_question.question_id: a.is_correct
                   for a in attempt.answers.select_related("exam_question")}
     return Response({

@@ -26,7 +26,7 @@ export default function Results() {
                   <div className="min-w-0">
                     <p className="font-semibold wrap-break-word">{r.title}</p>
                     <p className="mt-1 text-sm text-muted">{r.subject} · {formatExamTime(r.startAt)}</p>
-                    <p className="mt-1 text-sm text-muted">Rank {r.rank} of {r.takers} in your batch</p>
+                    <p className="mt-1 text-sm text-muted">{r.rank ? `Rank ${r.rank} of ${r.takers} in your batch` : "CQ exam"}</p>
                   </div>
                   <p className="shrink-0 text-right">
                     <span className="block text-2xl font-bold tabular-nums text-(--metric-exams)">{r.score}<span className="text-base font-semibold text-muted"> / {r.totalMarks}</span></span>

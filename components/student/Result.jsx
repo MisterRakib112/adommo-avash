@@ -6,6 +6,7 @@ import EmptyState from "@/components/EmptyState";
 import LoadState from "@/components/LoadState";
 import Icon from "@/components/landing/Icon";
 import { RingProgress } from "@/components/charts";
+import CqResult from "@/components/student/CqResult";
 import PracticeQuestion, { Explanation, letterOf } from "@/components/student/PracticeQuestion";
 import { formatExamTime } from "@/lib/time";
 import { useApi } from "@/lib/useApi";
@@ -21,8 +22,9 @@ export default function Result() {
       {missing && <Card><EmptyState icon="clock" text="There is no result here yet. Results open when the exam is over for everyone." action={{ href: "/student/exams", label: "My exams" }} /></Card>}
       {!missing && (
         <LoadState loading={!data} error={data ? null : error} onRetry={reload}>
-          {data && <Summary result={data} />}
-          {data && (
+          {data?.type === "cq" && <CqResult result={data} />}
+          {data && data.type !== "cq" && <Summary result={data} />}
+          {data && data.type !== "cq" && (
             <section aria-label="Questions and answers" className="space-y-4">
               <h2 className="text-xl font-bold">Questions and answers</h2>
               {data.questions.map((q, i) => <ReviewQuestion key={q.id} question={q} number={i + 1} />)}

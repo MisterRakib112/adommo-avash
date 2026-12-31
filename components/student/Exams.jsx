@@ -11,8 +11,11 @@ import { useNow } from "@/lib/useNow";
 const ms = (iso) => new Date(iso).getTime();
 
 // Something on the list starts, ends or gets its result
-const changesAt = (e) => ms(e.status === "upcoming" ? e.startAt : e.status === "running" ? e.endAt : e.resultsAt);
-const canChange = (e) => e.status !== "finished" || (e.started && !e.hasResult);
+const changesAt = (e) => ms(e.status === "upcoming" ? e.startAt : e.status === "running" ? e.openUntil ?? e.endAt : e.resultsAt);
+// A finished CQ exam waits for a teacher, so nobody knows when (resultsAt is null)
+const canChange = (e) => e.status !== "finished" || (e.started && !e.hasResult && Boolean(e.resultsAt));
+const isCq = (e) => e.type === "cq";
+const count = (e) => `${e.questionCount} ${isCq(e) ? (e.questionCount === 1 ? "CQ" : "CQs") : "questions"}`;
 
 export default function Exams() {
   const now = useNow();
@@ -31,7 +34,7 @@ export default function Exams() {
     <div className="mx-auto max-w-3xl space-y-4 md:space-y-6">
       <div>
         <h1 className="text-2xl font-bold md:text-3xl">Exams</h1>
-        <p className="mt-1 text-sm text-muted">One try per exam. Marks and correct answers open when it is over.</p>
+        <p className="mt-1 text-sm text-muted">One try per exam. Marks and correct answers open when it is over, for CQ exams when your teacher has marked your paper.</p>
       </div>
       <LoadState loading={!data} error={data ? null : error} onRetry={reload}>
         {data && (
@@ -61,14 +64,17 @@ export default function Exams() {
 }
 
 function RunningExam({ exam: e }) {
+  let text = `Open until ${formatClock(e.endAt)} for everyone.`;
+  if (isCq(e)) text = e.submitted ? "Handed in. We tell you when your marks are ready." : `Write until ${formatClock(e.endAt)}, send photos until ${formatClock(e.photosUntil)}.`;
+  else if (e.submitted) text = `Handed in. Your result opens at ${formatClock(e.resultsAt)}.`;
   return (
     <Card className="border-(--metric-exams)">
       <div className="flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-xl font-bold wrap-break-word">{e.title}</h2>
         <Badge color="yellow" className="shrink-0"><span className="live-dot mr-1" aria-hidden="true" />Live now</Badge>
       </div>
-      <p className="mt-1 text-sm text-muted">{e.subject} · {e.questionCount} questions</p>
-      <p className="mt-3 font-semibold">{e.submitted ? `Handed in. Your result opens at ${formatClock(e.resultsAt)}.` : `Open until ${formatClock(e.endAt)} for everyone.`}</p>
+      <p className="mt-1 text-sm text-muted">{e.subject} · {count(e)}</p>
+      <p className="mt-3 font-semibold">{text}</p>
       {!e.submitted && <Link href={`/student/exams/${e.id}`} className={buttonClass("primary", "lg", "mt-4 w-full sm:w-auto")}>{e.started ? "Go on with the exam" : "Open the exam"}</Link>}
     </Card>
   );
@@ -76,6 +82,7 @@ function RunningExam({ exam: e }) {
 
 function FinishedExam({ exam: e }) {
   if (e.hasResult) return <ExamRow exam={e} href={`/student/results/${e.id}`} badge={<Badge color="green" className="shrink-0">See result</Badge>} />;
+  if (e.started && isCq(e)) return <ExamRow exam={e} href={`/student/exams/${e.id}`} badge={<Badge color={e.pageCount ? "yellow" : "gray"} className="shrink-0">{e.pageCount ? "Being marked" : "No photos"}</Badge>} />;
   if (e.started) return <ExamRow exam={e} href={`/student/exams/${e.id}`} badge={<Badge color="yellow" className="shrink-0">Result soon</Badge>} />;
   return <ExamRow exam={e} badge={<Badge className="shrink-0">Not taken</Badge>} />;
 }
@@ -89,7 +96,7 @@ function ExamRow({ exam: e, href, badge }) {
           <p className="min-w-0 font-semibold wrap-break-word">{e.title}</p>
           {badge}
         </div>
-        <p className="mt-1 text-sm text-muted">{e.subject} · {e.questionCount} questions · {e.durationMinutes} min</p>
+        <p className="mt-1 text-sm text-muted">{e.subject} · {count(e)} · {e.durationMinutes} min</p>
         <p className="mt-1 text-sm text-muted">{formatExamTime(e.startAt)}</p>
       </Row>
     </li>
