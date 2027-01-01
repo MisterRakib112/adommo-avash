@@ -83,7 +83,8 @@ With `GROQ_API_KEY` set (on Render under **Environment**, locally in `.env`), CQ
 suggests marks with a reason for every part (`exams/ai.py`). The teacher decides: nothing counts until they save the marks, and students never see
 the suggestions. The photos, questions and model answers are sent, but no name, phone number or id. Students are told not to write those on the paper.
 
-- Groq's free plan allows 100 requests and 200,000 tokens a day, 8,000 tokens a minute. A paper needs one request per photo and one per question.
+- Groq's free plan allows 100 requests and 200,000 tokens a day, 8,000 tokens a minute. A paper needs one request per photo, one per question, and one to
+  find out which question each answer belongs to, when the student did not write every number.
   When the minute is used up the page waits and goes on; what is done is kept.
 - Turn on **Zero Data Retention** in Groq's Data Controls, because these are papers of students.
 - The model `qwen/qwen3.8-27b` is a preview model. Groq can stop it at short notice; then change `MODEL`.

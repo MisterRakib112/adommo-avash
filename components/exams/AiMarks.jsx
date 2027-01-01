@@ -4,18 +4,25 @@ import MathText from "@/components/MathText";
 
 // The AI's help for one paper: ask for suggestions, see how far it is, and put the suggested marks into the form.
 export function AiCard({ paper, full, ai, onUse }) {
-  const { pages, pagesDone, questions, questionsDone, marks, lost } = paper.ai;
+  const { pages, pagesDone, matched, questions, questionsDone, marks, lost } = paper.ai;
   const running = ai.running === paper.id;
-  const finished = questionsDone === questions;
-  const started = pagesDone + questionsDone > 0;
-  const step = pagesDone < pages ? `Reading photo ${pagesDone + 1} of ${pages}...` : `Checking question ${questionsDone + 1} of ${questions}...`;
+  const done = questionsDone === questions;
+  const finished = done && !running;
+  const started = pagesDone > 0;
+  const step = done ? "Starting again..."
+    : pagesDone < pages ? `Reading photo ${pagesDone + 1} of ${pages}...`
+    : !matched ? "Finding which question each answer belongs to..."
+    : `Checking question ${questionsDone + 1} of ${questions}...`;
   return (
     <Card title="AI suggestion">
       {finished ? (
         <>
           <p className="text-lg font-bold">{marks.reduce((sum, m) => sum + m.marks, 0)} of {full}</p>
           <p className="mt-1 text-sm text-muted">The AI can misread handwriting. Compare it with the photos, then change what is wrong. Nothing counts until you save.</p>
-          <Button type="button" variant="outline" className="mt-3" onClick={onUse}>Fill in these marks</Button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button type="button" variant="outline" onClick={onUse}>Fill in these marks</Button>
+            <Button type="button" variant="outline" disabled={ai.running !== null} onClick={() => ai.ask(paper.id, true)}>Ask the AI again</Button>
+          </div>
         </>
       ) : (
         <>
