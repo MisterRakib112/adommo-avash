@@ -134,6 +134,16 @@ class AiTests(CqExamBase):
         first, second = self.exam.exam_questions.values_list("question_id", flat=True)
         self.assertEqual((read_at[first, "a"], read_at[second, "a"], read_at[second, "b"]), ("", "একক", "$F=ma$"))
 
+    def test_bangla_letters_become_our_parts(self):
+        letters = ["ক", "খ", "গ", "ঘ", "c"]
+        self.groq.change = lambda r: {"pieces": [{"question": 1, "part": x, "text": x} for x in letters]}
+        self.step()
+        allowed = self.groq.requests[0]["response_format"]["json_schema"]["schema"]["properties"]["pieces"]["items"]["properties"]["part"]["enum"]
+        self.assertEqual(allowed, ["a", "b", "c", "d", "ক", "খ", "গ", "ঘ", "?"])
+        self.paper.refresh_from_db()
+        (pieces,) = self.paper.ai["pages"].values()
+        self.assertEqual([p["part"] for p in pieces], ["a", "b", "c", "d", "c"])
+
     def test_ask_again_starts_from_the_first_photo(self):
         for _ in range(5):
             self.step()
