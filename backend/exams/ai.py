@@ -31,6 +31,7 @@ MODEL = "qwen/qwen3.8-27b"  # the only model of Groq's free plan that reads imag
 # What we send and the longest reply together must stay under 8,000 tokens, or Groq refuses the request
 READ_TOKENS, MATCH_TOKENS, MARK_TOKENS = 3_500, 2_500, 3_000
 MATCH_CHARS = 2_800  # shortcut: to match them, all questions and all answers are cut to this many letters each, raise it on a bigger plan
+LETTERS = {"ক": "a", "খ": "b", "গ": "c", "ঘ": "d"}  # the AI mixed these up when it had to translate them itself
 LONGEST_WAIT = 120  # seconds. A longer wait means the limit of the day is used up, not the one of the minute
 
 READ = """You copy a handwritten exam page into text. The page is part of a student's answers to creative questions (CQ) of \
@@ -39,8 +40,8 @@ the SSC or HSC exam in Bangladesh, mostly in Bangla.
 Return the pieces of the page from top to bottom, one for every part the student answers:
 - question: the number of the question if the student wrote it on this page, for example 1 in "1 (a)" or "১ নং ক". Use 0 when \
 there is only a letter, as in "ক নং প্রশ্নের উত্তর". Never guess it. The number of the page is not the number of a question.
-- part: the letter of the part if it is on this page. ক খ গ ঘ are a b c d. Use "?" when there is none, for example when the page \
-starts in the middle of an answer.
+- part: the letter of the part, exactly as it is on this page: ক খ গ ঘ or a b c d. Never turn one into the other. Use "?" when \
+there is none, for example when the page starts in the middle of an answer.
 - text: exactly what the student wrote, in the student's language and with every mistake. Never correct or complete it. Put math \
 between $ signs as LaTeX. Describe a drawing in short words between [ ]. Write [?] for each piece you cannot read. Leave out what \
 is crossed out.
@@ -142,13 +143,15 @@ def an_object(**properties):
 def read_page(photo, rows):
     """rows = [(question, its parts)] in the order of the exam"""
     labels = sorted({p.label for _, parts in rows for p in parts})
+    written = [*labels, *(letter for letter, label in LETTERS.items() if label in labels), "?"]
     reply = ask(READ, [
         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64.b64encode(photo).decode()}"}},
         {"type": "text", "text": "Copy this page."},
     ], an_object(pieces={"type": "array", "items": an_object(
-        question={"type": "integer", "enum": list(range(len(rows) + 1))}, part={"type": "string", "enum": [*labels, "?"]},
+        question={"type": "integer", "enum": list(range(len(rows) + 1))}, part={"type": "string", "enum": written},
         text={"type": "string"})}), READ_TOKENS, "none")
-    return [{**place(piece, rows), "text": str(piece["text"])} for piece in reply["pieces"]]
+    return [{**place({**piece, "part": LETTERS.get(piece["part"], piece["part"])}, rows), "text": str(piece["text"])}
+            for piece in reply["pieces"]]
 
 
 def match_pieces(rows, pieces):
