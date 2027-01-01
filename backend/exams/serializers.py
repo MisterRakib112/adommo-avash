@@ -52,7 +52,7 @@ class ExamSerializer(serializers.ModelSerializer):
         exam_type, version, level, subject = get("type") or Question.Type.MCQ, get("version"), get("level"), get("subject")
 
         # Every batch must match the exam's level and version
-        for b in attrs.get("batches", []):
+        for b in attrs.get("batches") or (self.instance.batches.all() if self.instance else []):
             if b.level != level or b.version != version:
                 raise serializers.ValidationError({"batches": f"{b.name} is not a {level.upper()} {dict(Batch._meta.get_field('version').choices)[version]} batch."})
 
@@ -74,7 +74,7 @@ class ExamSerializer(serializers.ModelSerializer):
                     raise serializers.ValidationError({"question_ids": f"Question {qid} is not a {level.upper()} {subject.name} question in this version."})
 
         user = self.context["request"].user
-        if user.role == "teacher" and subject and not user.teacher_profile.subjects.filter(id=subject.id).exists():
+        if user.role == "teacher" and subject and not subject.teachers.filter(user=user).exists():
             raise serializers.ValidationError({"subject": f"You do not teach {subject.name}."})
         return attrs
 

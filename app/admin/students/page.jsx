@@ -33,7 +33,7 @@ export default function StudentsPage() {
           { name: "phone", label: "Phone", type: "tel", placeholder: "01XXXXXXXXX" },
           { name: "batch", label: "Batch", type: "select", numeric: true, options: batchOptions },
           { name: "guardianPhone", label: "Guardian phone", type: "tel", optional: true, placeholder: "01XXXXXXXXX", hint: "Optional. Used later for parent notifications." },
-          { name: "password", label: "Password", type: "password", hint: "At least 6 characters. Tell the student their password." },
+          { name: "password", label: "Password", type: "password", hint: "At least 6 characters, not an easy one like 123456. Tell the student their password." },
         ]}
       />
     </div>
