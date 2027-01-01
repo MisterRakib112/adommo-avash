@@ -53,7 +53,7 @@ python manage.py runserver
 | Command | What it does |
 |---|---|
 | `python manage.py test` | Runs the API tests (`tests/`) |
-| `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again |
+| `python manage.py seed_demo --reset` | Deletes ALL data and loads the demo data again. Only on a database on this computer |
 | `python manage.py seed_activity_demo` | 60 days of made-up study activity for the demo students. Local SQLite only |
 | `python manage.py seed_exam_demo --minutes 10` | Made-up exams and marks for the demo students, one running now. After `seed_activity_demo`. Local SQLite only |
 | `python manage.py cq_trial` | Compares AI marks with a teacher's marks on real CQ answers, see below |

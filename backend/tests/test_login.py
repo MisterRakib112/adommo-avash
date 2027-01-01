@@ -69,6 +69,14 @@ class LoginLimitTests(LoginBase):
         cache.clear()
         self.assertEqual(enter(ADMIN[1]), 302)
 
+    @override_settings(STORAGES=PLAIN_STATIC)
+    def test_nobody_can_lock_out_someone_else(self):
+        with patch("django.contrib.auth.backends.ModelBackend.authenticate", return_value=None):
+            for _ in range(60):
+                self.client.post("/django-admin/login/", {"username": ADMIN[0], "password": "wrong"}, headers={"CF-Connecting-IP": "1.1.1.1"})
+        self.assertEqual(self.try_login(ADMIN).status_code, 429)
+        self.assertEqual(self.try_login(ADMIN, ip="2.2.2.2").status_code, 200)
+
     def test_sign_ups(self):
         for _ in range(100):  # wrong ones count too: they can be used to find out who has an account
             self.assertEqual(self.client.post("/api/auth/register/", {}, format="json").status_code, 400)

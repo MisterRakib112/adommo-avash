@@ -42,7 +42,10 @@ class LoginLimitBackend(BaseBackend):
 
 @receiver(user_login_failed)
 def count_wrong_password(sender, credentials, request=None, **kwargs):
-    for key, _ in limits(request, credentials.get("phone") or credentials.get("username")):
+    phone = credentials.get("phone") or credentials.get("username")
+    if is_blocked(request, phone):  # refused without a look at the password. Counting it would lock the owner out everywhere
+        return
+    for key, _ in limits(request, phone):
         cache.add(key, 0, WINDOW)
         try:
             cache.incr(key)
