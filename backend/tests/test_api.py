@@ -54,6 +54,12 @@ class Base(APITestCase):
         return b, s, r
 
 
+class HealthTests(Base):
+    def test_health_does_not_use_the_database(self):
+        with self.assertNumQueries(0):
+            self.assertEqual(self.client.get("/api/health/").status_code, 200)
+
+
 class SeedDemoTests(Base):
     def test_reset_refuses_a_database_elsewhere(self):
         with (patch.object(connection, "vendor", "postgresql"), patch.dict(connection.settings_dict, HOST="db.example.com"),

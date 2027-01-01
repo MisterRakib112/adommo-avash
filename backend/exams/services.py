@@ -17,11 +17,12 @@ from contextlib import contextmanager
 
 from django.db import transaction
 from django.db.models import Case, Count, F, IntegerField, OuterRef, Subquery, Sum, Value, When
-from django.db.models.functions import Coalesce
+from django.db.models.functions import Coalesce, Length
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import APIException, ValidationError
 
+from doubts.models import Doubt
 from notifications.models import notify
 from progress.models import Mistake
 from progress.services import record_activity
@@ -37,6 +38,11 @@ class ExamClosed(APIException):
     """409: the exam is not open for this. The website then loads the exam again."""
 
     status_code = status.HTTP_409_CONFLICT
+
+
+def photo_mb():
+    """How much of the database the photos of CQ papers and of questions to teachers fill."""
+    return sum(model.objects.aggregate(size=Sum(Length("photo")))["size"] or 0 for model in (AnswerPage, Doubt)) / 1024 ** 2
 
 
 # ---- Taking an exam ----

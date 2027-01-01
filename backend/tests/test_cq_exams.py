@@ -3,8 +3,11 @@ to 13:30, so photos are taken until 13:45."""
 import base64
 import json
 import struct
+from unittest.mock import patch
 
 from accounts.models import User
+from doubts.models import Doubt
+from exams import services
 from exams.models import AnswerPage, ExamAttempt
 from exams.pdf import jpeg_size, photos_to_pdf
 from exams.services import count_finished_exams
@@ -235,6 +238,21 @@ class ReviewTests(CqExamBase):
         self.assertEqual(self.review(), [])
         self.review(f"{self.exam.id}/", 404)
         self.mark(status=404)
+
+    def test_no_new_exam_when_photos_fill_the_database(self):
+        self.hand_in("one", "two")
+        Doubt.objects.create(student=self.sara, subject=self.physics, text="?", photo=b"x" * 1000, photo_type="image/webp")
+        Doubt.objects.create(student=self.sara, subject=self.physics, text="No photo")
+        bytes_used = len(jpeg("one")) + len(jpeg("two")) + 1000
+        self.assertAlmostEqual(services.photo_mb() * 1024 ** 2, bytes_used)
+        self.staff(ADMIN)
+        cq, mcq = (self.make_exam(type=kind, count=1, status="draft", start=dhaka(WED)) for kind in ("cq", "mcq"))
+        with patch("exams.views.MAX_PHOTO_MB", 0):
+            res = self.client.post(f"/api/exams/{cq.id}/publish/")
+            self.assertEqual(res.status_code, 400)
+            self.assertIn("delete the photos", res.json()["detail"])
+            self.assertEqual(self.client.post(f"/api/exams/{mcq.id}/publish/").status_code, 200)
+        self.assertEqual(self.client.post(f"/api/exams/{cq.id}/publish/").status_code, 200)
 
     def test_photos_go_only_when_all_are_marked(self):
         self.hand_in("one")
