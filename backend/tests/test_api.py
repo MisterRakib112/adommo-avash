@@ -3,8 +3,10 @@
 Each test starts from the demo data (seed_demo) in a fresh test database.
 """
 from datetime import datetime, timedelta
+from unittest.mock import patch
 
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
+from django.db import connection
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
@@ -50,6 +52,14 @@ class Base(APITestCase):
         s = {x["name"]: x["id"] for x in self.client.get("/api/subjects/").json()}
         r = {x["name"]: x["id"] for x in self.client.get("/api/rooms/").json()}
         return b, s, r
+
+
+class SeedDemoTests(Base):
+    def test_reset_refuses_a_database_elsewhere(self):
+        with (patch.object(connection, "vendor", "postgresql"), patch.dict(connection.settings_dict, HOST="db.example.com"),
+              self.assertRaisesMessage(CommandError, "on this computer")):
+            call_command("seed_demo", reset=True)
+        self.assertTrue(Question.objects.filter(chapter="Force").exists())  # not part of seed_demo, so nothing was deleted
 
 
 class AuthTests(Base):
@@ -174,6 +184,17 @@ class RoutineTests(Base):
         status = self.client.get("/api/routine/status/").json()
         self.assertEqual(status["sessionCount"], count)
         self.assertFalse(status["hasChanges"])
+
+    def test_discard_after_a_room_was_deleted(self):
+        self.login(ADMIN)
+        room = ClassSession.objects.first().room
+        ClassSession.objects.filter(room=room).delete()
+        left = ClassSession.objects.count()
+        self.assertEqual(self.client.delete(f"/api/rooms/{room.id}/").status_code, 204)
+        res = self.client.post("/api/routine/discard/")
+        self.assertEqual(res.status_code, 400)
+        self.assertIn(f"a room that was deleted: {room.name}.", res.json()["detail"])
+        self.assertEqual(ClassSession.objects.count(), left)
 
     def test_student_sees_only_own_batch(self):
         self.login(RAFI)

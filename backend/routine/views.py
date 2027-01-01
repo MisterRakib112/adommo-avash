@@ -3,6 +3,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 
+from academics.models import Batch, Room, Subject
 from accounts.models import User
 from accounts.permissions import IsAdmin
 from notifications.models import notify
@@ -65,6 +66,13 @@ def discard_changes(request):
     latest = RoutinePublication.objects.first()
     if latest is None:
         return Response({"detail": "Nothing has been published yet."}, status=400)
+    for key, model in (("batch", Batch), ("subject", Subject), ("teacher", User), ("room", Room)):
+        names = {s[key]: s[f"{key}_name"] for s in latest.sessions}
+        gone = names.keys() - set(model.objects.filter(id__in=names).values_list("id", flat=True))
+        if gone:
+            deleted = ", ".join(sorted(names[i] for i in gone))
+            return Response({"detail": f"The published routine uses a {key} that was deleted: {deleted}. "
+                                       "It cannot be put back. Change the classes yourself, then publish."}, status=400)
     ClassSession.objects.all().delete()
     ClassSession.objects.bulk_create([
         ClassSession(id=s["id"], day=s["day"], start_time=s["start_time"], end_time=s["end_time"],

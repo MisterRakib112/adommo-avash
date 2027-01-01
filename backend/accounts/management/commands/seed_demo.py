@@ -2,7 +2,7 @@
 
 Fills an empty database with the demo data used in the frontend: the demo accounts,
 batches, subjects, rooms, the weekly routine (published), questions and an availability request.
---reset deletes ALL existing data first (only use it on a development database).
+--reset deletes ALL existing data first. It only works on a database on this computer, so it can never empty the live one.
 """
 import json
 from datetime import datetime
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from django.db import connection, transaction
 from django.utils import timezone
 
 from academics.models import Batch, Room, Subject
@@ -42,6 +42,8 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         if options["reset"]:
+            if connection.vendor != "sqlite" and connection.settings_dict["HOST"] not in ("localhost", "127.0.0.1", "::1"):
+                raise CommandError("--reset only works on a database on this computer. Nothing was changed.")
             call_command("flush", interactive=False)
         elif User.objects.exists():
             raise CommandError("The database already has users. Run with --reset to start again (this deletes all data).")
