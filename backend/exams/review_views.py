@@ -105,7 +105,8 @@ def paper_marks(request, pk):
 def paper_ai(request, pk):
     """POST /api/cq-review/papers/{id}/ai/  -> let the AI do one step, see ai.py. The website sends this again until every
     photo is read and every question has a suggestion. `wait` = seconds to wait before that, when the limit of the minute is
-    reached. This gives no marks: the teacher saves them with PUT .../marks/."""
+    reached. This gives no marks: the teacher saves them with PUT .../marks/.
+    {"again": true} forgets what the AI did with this paper and starts from the first photo."""
     attempt = paper(request, pk)
     if not settings.GROQ_API_KEY:
         raise ai.AiError("The AI is not set up. The admin can add GROQ_API_KEY on the server.")
@@ -114,6 +115,9 @@ def paper_ai(request, pk):
     pages = list(attempt.pages.values_list("id", flat=True))
     if not pages:
         raise ValidationError({"detail": "There are no photos to read."})
+    if request.data.get("again") is True:
+        attempt.ai = {}
+        attempt.save(update_fields=["ai"])
     wait = 0
     try:
         ai.next_step(attempt)
