@@ -117,6 +117,7 @@ export default function CqPaper({ exam, addPage, removePage, submit, onClosed, r
 
         <Card title="Photos of your answers" action={<span className="text-sm text-muted">{pages.length} of {exam.pageLimit}</span>}>
           <p className="text-sm text-muted">Take one photo per page, in the right order, with good light. All photos become one PDF for your teacher.</p>
+          <p className="mt-2 text-sm text-muted">Do not write your name, roll or phone number on the paper. Your teacher gives the marks, and an AI may help to read your answers.</p>
           {pages.length > 0 && (
             <ol className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
               {pages.map((id, i) => (

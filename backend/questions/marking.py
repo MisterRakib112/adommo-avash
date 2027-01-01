@@ -1,4 +1,4 @@
-"""Asks Claude to mark one handwritten CQ answer. The only file that talks to the AI.
+"""Asks Claude to mark one handwritten CQ answer, for the trial (manage.py cq_trial). CQ review uses exams/ai.py.
 
 What it returns is a suggestion for the teacher, never a final mark. Only the question and the photos are sent:
 no name, phone number or id of the student.
@@ -50,7 +50,7 @@ def question_text(question, parts):
     rows = [f"<question>\n{question.text}\n</question>"]
     for p in parts:
         rows.append(f'<part label="{p.label}" full_marks="{p.marks}">\n{p.text}\n<model_answer>\n{p.model_answer}\n</model_answer>\n</part>')
-    return "\n\n".join([*rows, "Mark the answer in the photos."])
+    return "\n\n".join(rows)
 
 
 def mark(client, model, question, parts, photos):
@@ -62,7 +62,7 @@ def mark(client, model, question, parts, photos):
         max_tokens=MAX_TOKENS,
         system=SYSTEM,
         output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": reply_schema(parts)}},
-        messages=[{"role": "user", "content": [*images, {"type": "text", "text": question_text(question, parts)}]}],
+        messages=[{"role": "user", "content": [*images, {"type": "text", "text": question_text(question, parts) + "\n\nMark the answer in the photos."}]}],
     )
     if response.stop_reason != "end_turn":  # refusal, max_tokens, schema_enforcement_failed
         raise MarkingError(f"no marks came back ({response.stop_reason})")

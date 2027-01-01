@@ -16,6 +16,7 @@ load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-insecure-key-change-me")
 DEBUG = os.getenv("DEBUG", "True") == "True"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()  # empty = CQ review has no AI suggestions
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 # Render tells the app its public address in this variable
 if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
