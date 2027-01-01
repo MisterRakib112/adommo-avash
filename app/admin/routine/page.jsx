@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button, Badge, Select, Modal, useToast } from "@/components/ui";
 import SessionCard from "@/components/routine/SessionCard";
 import ClassFormModal from "@/components/routine/ClassFormModal";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { DAYS, byStartTime, formatTime, formatDateTime } from "@/lib/time";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";

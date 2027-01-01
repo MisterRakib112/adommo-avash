@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, m } from "motion/react";
 import { buttonClass, Container } from "@/components/ui";
 import { ease, dur, exit } from "@/lib/motion";
-import { ColorButton, ColorSwatches } from "@/components/ColorPicker";
+import { ColorButton, ColorSwatches } from "@/components/shared/ColorPicker";
 import Logo from "./Logo";
 import { useFees, useTeachers } from "./WebsiteProvider";
 

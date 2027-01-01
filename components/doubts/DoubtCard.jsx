@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Badge, Button, Card, Modal, useToast } from "@/components/ui";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 import { api } from "@/lib/api";
 import { formatDateTime } from "@/lib/time";
 

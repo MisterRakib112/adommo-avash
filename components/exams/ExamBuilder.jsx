@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Card, Input, Select, useToast } from "@/components/ui";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 import LongList from "@/components/questions/LongList";
 import QuestionCard from "@/components/questions/QuestionCard";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { api, fieldErrors, withQuery } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { toLocalInput } from "@/lib/time";

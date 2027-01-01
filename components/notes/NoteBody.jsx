@@ -1,5 +1,5 @@
 import Link from "next/link";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 
 const boxes = [
   [/^Example/, "rounded-2xl border-l-4 border-success bg-success/8 p-4 sm:p-5"],

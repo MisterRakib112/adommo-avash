@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { Card, Table } from "@/components/ui";
-import StatCard from "@/components/StatCard";
-import LoadState from "@/components/LoadState";
+import StatCard from "@/components/teacher/StatCard";
+import LoadState from "@/components/shared/LoadState";
 import { useApi } from "@/lib/useApi";
 import { formatTime, DAYS } from "@/lib/time";
 
 // The teacher's home page. The admin has AdminHome, students have StudentHome.
-export default function DashboardHome() {
+export default function TeacherHome() {
   const { user } = useAuth();
   const { data, loading, error, reload } = useApi("/dashboard/");
 

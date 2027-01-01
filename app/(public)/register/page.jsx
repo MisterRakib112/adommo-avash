@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Button, Input, Select, Card, useToast } from "@/components/ui";
-import { DASHBOARD_PATH } from "@/lib/mockData";
+import { DASHBOARD_PATH } from "@/lib/navConfig";
 import { fieldErrors } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import AuthShell, { authLink, formError } from "@/components/landing/AuthShell";

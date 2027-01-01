@@ -2,12 +2,12 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { Badge, Card } from "@/components/ui";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
 import Icon from "@/components/landing/Icon";
 import { BarChart } from "@/components/charts";
 import RoomBoard from "@/components/admin/RoomBoard";
-import ScrollReveal from "@/components/ScrollReveal";
+import ScrollReveal from "@/components/shared/ScrollReveal";
 import { useAuth } from "@/context/AuthContext";
 import { dhakaClock, formatDay, formatExamTime, partOfDay, timeUntil, toMinutes } from "@/lib/time";
 import { useApi } from "@/lib/useApi";

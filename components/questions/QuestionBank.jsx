@@ -5,7 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import LongList from "@/components/questions/LongList";
 import QuestionCard from "@/components/questions/QuestionCard";
 import QuestionForm from "@/components/questions/QuestionForm";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { VERSIONS, LEVELS, QUESTION_TYPES, BOARDS, YEARS, levelOf, subjectAtLevel } from "@/lib/questionConfig";

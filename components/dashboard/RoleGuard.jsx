@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { Spinner } from "@/components/ui";
-import { DASHBOARD_PATH } from "@/lib/mockData";
+import { DASHBOARD_PATH } from "@/lib/navConfig";
 
 // Wrap any protected page:  <RoleGuard role="admin"> ... </RoleGuard>
 // - not logged in      -> goes to /login

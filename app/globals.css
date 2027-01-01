@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* =========================================================
-   Colour themes: data-color on <html>, picked in components/ColorPicker.jsx
+   Colour themes: data-color on <html>, picked in components/shared/ColorPicker.jsx
    ========================================================= */
 /* Violet is the default, from design/eduhero.html. The names are violet's own; in another theme
    the same variable holds that theme's colour for the same job:

@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui";
 import AnswerPdf from "@/components/exams/AnswerPdf";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 import { RingProgress } from "@/components/charts";
 import { formatExamTime } from "@/lib/time";
 

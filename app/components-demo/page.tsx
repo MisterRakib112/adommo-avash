@@ -7,7 +7,7 @@ import {
   buttonClass, ToastProvider, useToast,
 } from "@/components/ui";
 import { BarChart, Heatmap, LineChart, RingProgress, WeekStrip } from "@/components/charts";
-import EmptyState from "@/components/EmptyState";
+import EmptyState from "@/components/shared/EmptyState";
 
 const columns = [
   { key: "rank", header: "Rank" },

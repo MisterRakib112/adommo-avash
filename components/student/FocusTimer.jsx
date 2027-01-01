@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Button, Card, Chip, Modal, useToast } from "@/components/ui";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { formatCountdown, useSecondsLeft } from "@/lib/useSecondsLeft";

@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 import { CQ_PART_NAMES, VERSIONS, sourceLabel, levelOf } from "@/lib/questionConfig";
 import { getDifficulty } from "@/lib/difficulty";
 

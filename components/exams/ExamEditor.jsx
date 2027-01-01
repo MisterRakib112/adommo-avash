@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import ExamBuilder from "@/components/exams/ExamBuilder";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { useAuth } from "@/context/AuthContext";
 import { useApi } from "@/lib/useApi";
 

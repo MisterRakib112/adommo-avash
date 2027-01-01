@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Button, Badge, Card, useToast } from "@/components/ui";
 import CreateRequestModal from "@/components/availability/CreateRequestModal";
 import AvailabilityTable from "@/components/availability/AvailabilityTable";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 import { DAYS, formatDateTime } from "@/lib/time";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Sora, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/Providers";
+import Providers from "@/components/shared/Providers";
 
 // Latin headings and UI text. Variable font, so no weight list is needed.
 const sora = Sora({
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  // The script sets the visitor's colour theme (components/ColorPicker.jsx) before the first paint;
+  // The script sets the visitor's colour theme (components/shared/ColorPicker.jsx) before the first paint;
   // suppressHydrationWarning because React did not put that attribute there.
   // data-scroll-behavior: a new page opens at the top at once, only same-page links scroll smoothly
   return (

@@ -2,8 +2,8 @@
 import { useRef, useState } from "react";
 import { Button, Card, Select, Textarea, useToast } from "@/components/ui";
 import DoubtCard from "@/components/doubts/DoubtCard";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
 import { useAuth } from "@/context/AuthContext";
 import { api, fieldErrors } from "@/lib/api";
 import { pagePhoto } from "@/lib/photo";

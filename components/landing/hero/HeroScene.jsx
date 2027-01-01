@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
-import { useColor } from "@/components/ColorPicker";
+import { useColor } from "@/components/shared/ColorPicker";
 
 const SPIN = (Math.PI * 2) / 30; // idle auto-rotation: one turn in 30 s
 const TILT = THREE.MathUtils.degToRad(15); // most the scene turns towards the cursor

@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Badge, Button, buttonClass, Card, Switch, useToast } from "@/components/ui";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { TeacherPhoto } from "@/components/landing/TeacherCard";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";

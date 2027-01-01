@@ -1,5 +1,5 @@
-import DashboardShell from "@/components/DashboardShell";
-import ThemeScope from "@/components/ThemeScope";
+import DashboardShell from "@/components/dashboard/DashboardShell";
+import ThemeScope from "@/components/dashboard/ThemeScope";
 import { ToastProvider } from "@/components/ui";
 
 // These pages only appear after login, so Next.js cannot pre-check them for
