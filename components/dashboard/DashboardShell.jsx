@@ -2,17 +2,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import RoleGuard from "@/components/RoleGuard";
+import RoleGuard from "@/components/dashboard/RoleGuard";
 import { useAuth } from "@/context/AuthContext";
 import { Badge, Button } from "@/components/ui";
 import { NAV, ROLE_LABEL } from "@/lib/navConfig";
-import NotificationBell from "@/components/NotificationBell";
+import NotificationBell from "@/components/dashboard/NotificationBell";
 import Logo from "@/components/landing/Logo";
 import Icon from "@/components/landing/Icon";
 import { TeacherPhoto } from "@/components/landing/TeacherCard";
 import TabBar from "@/components/student/TabBar";
-import { useTheme } from "@/components/ThemeScope";
-import { ColorButton } from "@/components/ColorPicker";
+import { useTheme } from "@/components/dashboard/ThemeScope";
+import { ColorButton } from "@/components/shared/ColorPicker";
 
 // The frame around every dashboard page: sidebar + top bar.
 // Used by app/admin/layout.jsx, app/teacher/layout.jsx and app/student/layout.jsx.

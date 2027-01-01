@@ -1,6 +1,6 @@
 "use client";
 import { Button, Card, Spinner } from "@/components/ui";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 
 // The AI's help for one paper: ask for suggestions, see how far it is, and put the suggested marks into the form.
 export function AiCard({ paper, full, ai, onUse }) {

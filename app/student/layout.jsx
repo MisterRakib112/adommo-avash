@@ -1,4 +1,4 @@
-import DashboardShell from "@/components/DashboardShell";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 import StudyTracker from "@/components/student/StudyTracker";
 import { ToastProvider } from "@/components/ui";
 

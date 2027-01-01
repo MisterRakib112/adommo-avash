@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Badge, Card, buttonClass } from "@/components/ui";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
 import Icon from "@/components/landing/Icon";
 import { Heatmap, RingProgress, WeekStrip } from "@/components/charts";
 import ProgressTabs from "@/components/student/ProgressTabs";

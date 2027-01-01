@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Card, Chip } from "@/components/ui";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
 import VideoRow from "@/components/student/VideoRow";
 import { useApi } from "@/lib/useApi";
 import { WATCH_EVENT } from "@/lib/youtube";

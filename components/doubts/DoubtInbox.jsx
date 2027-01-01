@@ -2,9 +2,9 @@
 import { useRef, useState } from "react";
 import { Button, Card, Chip, Textarea, useToast } from "@/components/ui";
 import DoubtCard from "@/components/doubts/DoubtCard";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
-import MathText from "@/components/MathText";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
+import MathText from "@/components/shared/MathText";
 import SymbolToolbar from "@/components/math/SymbolToolbar";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";

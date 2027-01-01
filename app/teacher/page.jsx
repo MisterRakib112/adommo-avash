@@ -1,5 +1,5 @@
-import DashboardHome from "@/components/DashboardHome";
+import TeacherHome from "@/components/teacher/TeacherHome";
 
 export default function Page() {
-  return <DashboardHome />;
+  return <TeacherHome />;
 }

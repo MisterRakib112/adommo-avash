@@ -2,8 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Card, Chip, Spinner } from "@/components/ui";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
 import Icon from "@/components/landing/Icon";
 import PracticeSet, { usePractice } from "@/components/student/PracticeSet";
 import { useApi } from "@/lib/useApi";

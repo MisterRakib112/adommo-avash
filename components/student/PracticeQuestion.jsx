@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Spinner, useToast } from "@/components/ui";
-import MathText from "@/components/MathText";
+import MathText from "@/components/shared/MathText";
 import Icon from "@/components/landing/Icon";
 import { api } from "@/lib/api";
 

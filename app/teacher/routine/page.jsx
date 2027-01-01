@@ -1,6 +1,6 @@
 "use client";
 import RoutineView from "@/components/routine/RoutineView";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { useApi } from "@/lib/useApi";
 import { formatDateTime } from "@/lib/time";
 

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Badge, Button, Input, Modal, Select, Table, useToast } from "@/components/ui";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { api, fieldErrors } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
 

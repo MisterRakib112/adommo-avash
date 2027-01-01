@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Button, Card, Input, useToast } from "@/components/ui";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import Icon from "@/components/landing/Icon";
 import { TeacherPhoto } from "@/components/landing/TeacherCard";
 import { useAuth } from "@/context/AuthContext";

@@ -2,8 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Badge, Button, Card, Modal, buttonClass, useToast } from "@/components/ui";
-import EmptyState from "@/components/EmptyState";
-import LoadState from "@/components/LoadState";
+import EmptyState from "@/components/shared/EmptyState";
+import LoadState from "@/components/shared/LoadState";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
 import { formatExamTime } from "@/lib/time";

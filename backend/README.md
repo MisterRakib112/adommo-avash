@@ -13,6 +13,10 @@ The API for the Adommo Avash website. The Next.js frontend (the folder above thi
 | `questions` | Question bank (MCQ and CQ, versions, SSC/HSC sections, measured difficulty) |
 | `exams` | Exams built from the bank, published to batches; students' attempts, CQ papers as PDF, marks, ranks and leaderboard (rules in `exams/services.py`) |
 | `notifications` | In-app notifications (bell icon) |
+| `progress` | Daily goals, streaks, study time, focus timer, practice, mistake book, bookmarks |
+| `videos` | YouTube videos for students and how much each one watched |
+| `doubts` | Questions students ask teachers |
+| `website` | Courses and fees, and the teachers shown on the public website |
 
 ## First-time setup (Windows, PowerShell)
 

@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Badge, Button, Modal, Table, useToast } from "@/components/ui";
-import LoadState from "@/components/LoadState";
+import LoadState from "@/components/shared/LoadState";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/useApi";
