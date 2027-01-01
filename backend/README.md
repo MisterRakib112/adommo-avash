@@ -76,6 +76,7 @@ A teacher of the subject, the one who made the exam or the admin gives marks for
 also before the exam is over. The student sees the marks and the model answers when the time for photos is over for everyone. CQ marks have no rank and do not count for the leaderboard, the mistake book or question numbers.
 
 The photos are in the database, up to 300 KB each. When all papers of an exam are marked, the admin can delete its photos in CQ review; the marks stay.
+Neon's free database holds 1 GB, so no new CQ exam can be published while photos fill more than 600 MB (`MAX_PHOTO_MB` in `exams/models.py`).
 
 ### AI suggestions
 
@@ -111,6 +112,13 @@ database in `.env` and changes nothing there.
 It prints how often each model gave the teacher's marks. `cq_trial/results.csv` has every mark, comment and what the AI read. Answers in
 that file are not paid for again: delete it to start over, for example after changing a model answer. The folder is never put in git.
 
+## Keeping the live API awake
+
+Render's free plan stops the API after 15 minutes without visitors, and the next visitor then waits about a minute. To prevent that, let a free
+service such as [cron-job.org](https://cron-job.org) open `https://adommo-avash-api.onrender.com/api/health/` every 10 minutes. (A GitHub Actions
+schedule did not work: GitHub ran it about 4 times a day.) That address does not use the database, so Neon can still sleep and its free hours last.
+Render gives 750 free hours a month, enough for one API that is always awake.
+
 ## Demo accounts (from `seed_demo`)
 
 | Role | Phone | Password |
@@ -127,6 +135,7 @@ All start with `/api/`. Every request except login, register and the batch list 
 | Address | Who | What |
 |---|---|---|
 | `POST auth/login/`, `POST auth/register/`, `GET auth/me/`, `POST auth/refresh/` | anyone / logged in | Login with phone + password, JWT tokens. 429 after too many wrong passwords (`accounts/login_limit.py`). A new password logs out every device |
+| `health/` | anyone | "ok" while the server runs, without using the database |
 | `students/`, `teachers/` | admin | List, add, edit; DELETE deactivates |
 | `public/teachers/`, `public/fees/` | anyone | What the website shows |
 | `fees/` (+ `reorder/`, `{id}/duplicate/`) | admin | Courses and fees on the website |

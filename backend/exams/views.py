@@ -9,7 +9,8 @@ from accounts.models import User
 from accounts.permissions import IsAdminOrTeacher
 from notifications.models import notify
 
-from .models import Exam, ExamAttempt
+from . import services
+from .models import MAX_PHOTO_MB, Exam, ExamAttempt
 from .serializers import ExamSerializer
 
 
@@ -57,6 +58,9 @@ class ExamViewSet(viewsets.ModelViewSet):
             return Response({"detail": "Add at least one question before publishing."}, status=status.HTTP_400_BAD_REQUEST)
         if exam.start_at <= timezone.now():
             return Response({"detail": "The start time has already passed. Change it first."}, status=status.HTTP_400_BAD_REQUEST)
+        if exam.is_cq and (used := services.photo_mb()) > MAX_PHOTO_MB:
+            return Response({"detail": f"Old photos fill {used:.0f} MB of the database, so there is no safe room for a new CQ exam. "
+                                       "The admin can delete the photos of marked exams in CQ review."}, status=status.HTTP_400_BAD_REQUEST)
         exam.status = Exam.Status.PUBLISHED
         exam.published_at = timezone.now()
         exam.save(update_fields=["status", "published_at"])

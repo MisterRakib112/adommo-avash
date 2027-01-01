@@ -12,6 +12,9 @@ from questions.models import CQ_TOTAL, Question
 GRACE = timedelta(seconds=30)
 UPLOAD_TIME = timedelta(minutes=15)  # CQ exams: after the end, to photograph the paper and send it
 PAGES_PER_QUESTION = 3  # CQ exams: how many photos a student can send, times the number of questions
+# No new CQ exam is published above this. Neon's free database holds 1 GB and then refuses to save anything, exam answers too.
+# One exam can add about 225 MB (50 students, 5 questions).
+MAX_PHOTO_MB = 600
 LONGEST_EXAM = timedelta(minutes=240)  # also the limit in the exam builder
 
 

@@ -1,6 +1,7 @@
 """Taking exams, results, ranks and the leaderboard. Uses the fixed clock of test_progress."""
 import json
 from datetime import timedelta
+from unittest import skipUnless
 from unittest.mock import patch
 
 from django.core.management import CommandError, call_command
@@ -555,6 +556,7 @@ class ExamQueryCountTests(ExamBase):
 
 
 class SeedExamTests(ExamBase):
+    @skipUnless(connection.vendor == "sqlite", "the command only works on SQLite")
     def test_makes_exams_and_can_run_again(self):
         Exam.objects.all().delete()
         for _ in range(2):

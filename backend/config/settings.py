@@ -82,6 +82,7 @@ DATABASES = {
     "default": dj_database_url.config(
         default="postgres://postgres:postgres@localhost:5432/adommo_avash",
         conn_max_age=600,
+        conn_health_checks=True,  # Neon closes connections when it goes to sleep: look before using an old one
     )
 }
 

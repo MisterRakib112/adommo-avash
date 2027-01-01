@@ -1,5 +1,6 @@
 """All API addresses start with /api/. The Django admin site is at /django-admin/."""
 from django.contrib import admin
+from django.http import HttpResponse
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
@@ -36,6 +37,8 @@ router.register("videos", VideoViewSet, basename="video")
 router.register("doubts", DoubtViewSet, basename="doubt")
 
 api = [
+    # Render and the uptime pinger ask this all day, so it must not touch the database: Neon only sleeps when nothing does
+    path("health/", lambda request: HttpResponse("ok")),
     path("auth/login/", LoginView.as_view()),
     path("auth/refresh/", TokenRefreshView.as_view()),
     path("auth/register/", RegisterView.as_view()),
