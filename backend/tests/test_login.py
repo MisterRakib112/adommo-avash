@@ -96,17 +96,17 @@ class NewPasswordTests(LoginBase):
         rafi = f"/api/students/{User.objects.get(phone=RAFI[0]).id}/"
         self.client.patch(rafi, {"name": "Rafi"}, format="json")
         self.assertEqual(phone.get("/api/auth/me/").status_code, 200)  # any other change keeps the login
-        self.client.patch(rafi, {"password": "brandnew1"}, format="json")
+        self.client.patch(rafi, {"password": "river-boat-9"}, format="json")
 
         self.assertEqual(phone.get("/api/auth/me/").status_code, 401)
         phone.credentials()
         access = phone.post("/api/auth/refresh/", {"refresh": tokens["refresh"]}, format="json").json().get("access")
         phone.credentials(HTTP_AUTHORIZATION=f"Bearer {access}")
         self.assertEqual(phone.get("/api/auth/me/").status_code, 401)
-        self.login((RAFI[0], "brandnew1"))
+        self.login((RAFI[0], "river-boat-9"))
 
     def test_new_student_stays_logged_in(self):
         batch = self.client.get("/api/batches/").json()[0]["id"]
-        res = self.client.post("/api/auth/register/", {"name": "New", "phone": "01811111111", "password": "secret1", "batch": batch}, format="json")
+        res = self.client.post("/api/auth/register/", {"name": "New", "phone": "01811111111", "password": "mango-tree-7", "batch": batch}, format="json")
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {res.json()['access']}")
         self.assertEqual(self.client.get("/api/auth/me/").status_code, 200)

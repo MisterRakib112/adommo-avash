@@ -10,7 +10,7 @@ class SubjectSerializer(serializers.ModelSerializer):
 
 
 class BatchSerializer(serializers.ModelSerializer):
-    student_count = serializers.IntegerField(read_only=True)
+    student_count = serializers.IntegerField(read_only=True)  # left out unless the view adds it (admin only)
 
     class Meta:
         model = Batch

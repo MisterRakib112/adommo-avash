@@ -83,16 +83,25 @@ class AuthTests(Base):
 
     def test_register_creates_student(self):
         batch = self.client.get("/api/batches/").json()[0]["id"]  # public list
-        res = self.client.post("/api/auth/register/", {"name": "New", "phone": "01811111111", "password": "secret1", "batch": batch}, format="json")
+        res = self.client.post("/api/auth/register/", {"name": "New", "phone": "01811111111", "password": "mango-tree-7", "batch": batch}, format="json")
         self.assertEqual(res.status_code, 201, res.content)
         self.assertEqual(res.json()["user"]["role"], "student")
 
     def test_register_bad_phone_and_duplicate(self):
         batch = self.client.get("/api/batches/").json()[0]["id"]
-        bad = self.client.post("/api/auth/register/", {"name": "X", "phone": "12345", "password": "secret1", "batch": batch}, format="json")
+        bad = self.client.post("/api/auth/register/", {"name": "X", "phone": "12345", "password": "mango-tree-7", "batch": batch}, format="json")
         self.assertIn("phone", bad.json())
-        dup = self.client.post("/api/auth/register/", {"name": "X", "phone": ADMIN[0], "password": "secret1", "batch": batch}, format="json")
+        dup = self.client.post("/api/auth/register/", {"name": "X", "phone": ADMIN[0], "password": "mango-tree-7", "batch": batch}, format="json")
         self.assertIn("phone", dup.json())
+
+    def test_common_password_is_refused(self):
+        batch = self.client.get("/api/batches/").json()[0]["id"]
+        person = {"name": "X", "phone": "01811111111", "password": "123456", "batch": batch}
+        self.assertIn("password", self.client.post("/api/auth/register/", person, format="json").json())
+        self.login(ADMIN)
+        self.assertIn("password", self.client.post("/api/students/", person, format="json").json())
+        self.assertIn("password", self.client.post("/api/teachers/", {**person, "subjects": []}, format="json").json())
+        self.assertFalse(User.objects.filter(phone=person["phone"]).exists())
 
     def test_needs_login(self):
         self.assertEqual(self.client.get("/api/students/").status_code, 401)
@@ -106,7 +115,7 @@ class PeopleTests(Base):
     def test_admin_adds_edits_and_deactivates_student(self):
         self.login(ADMIN)
         batches, _, _ = self.ids()
-        res = self.client.post("/api/students/", {"name": "Mim", "phone": "01922222222", "password": "pass123", "batch": batches["SSC 26 - Section A"]}, format="json")
+        res = self.client.post("/api/students/", {"name": "Mim", "phone": "01922222222", "password": "mango-tree-7", "batch": batches["SSC 26 - Section A"]}, format="json")
         self.assertEqual(res.status_code, 201, res.content)
         sid = res.json()["id"]
         self.client.patch(f"/api/students/{sid}/", {"name": "Mim Akter"}, format="json")
@@ -114,15 +123,27 @@ class PeopleTests(Base):
         self.client.delete(f"/api/students/{sid}/")
         self.assertFalse(User.objects.get(id=sid).is_active)  # kept, only deactivated
         # a deactivated student cannot log in
-        res = self.client.post("/api/auth/login/", {"phone": "01922222222", "password": "pass123"}, format="json")
+        res = self.client.post("/api/auth/login/", {"phone": "01922222222", "password": "mango-tree-7"}, format="json")
         self.assertEqual(res.status_code, 401)
 
     def test_admin_adds_teacher_with_subjects(self):
         self.login(ADMIN)
         _, subjects, _ = self.ids()
-        res = self.client.post("/api/teachers/", {"name": "Mr. Rahim", "phone": "01933333333", "password": "pass123", "subjects": [subjects["Biology"]]}, format="json")
+        res = self.client.post("/api/teachers/", {"name": "Mr. Rahim", "phone": "01933333333", "password": "mango-tree-7", "subjects": [subjects["Biology"]]}, format="json")
         self.assertEqual(res.status_code, 201, res.content)
         self.assertEqual(res.json()["subjectNames"], ["Biology"])
+
+    def test_student_list_by_batch(self):
+        self.login(ADMIN)
+        batches, _, _ = self.ids()
+        everyone = len(self.client.get("/api/students/").json())
+        self.assertLess(len(self.client.get(f"/api/students/?batch={batches['HSC 26 - Section A']}").json()), everyone)
+        self.assertEqual(len(self.client.get("/api/students/?batch=abc").json()), everyone)  # not a batch, so no filter
+
+    def test_only_the_admin_sees_student_counts(self):
+        self.assertNotIn("studentCount", self.client.get("/api/batches/").json()[0])
+        self.login(ADMIN)
+        self.assertIn("studentCount", self.client.get("/api/batches/").json()[0])
 
     def test_batch_with_students_cannot_be_deleted(self):
         self.login(ADMIN)
@@ -262,6 +283,15 @@ def cq(marks=(1, 2, 3, 4), **change):
 
 
 class QuestionTests(Base):
+    def test_teacher_made_in_django_admin_has_no_subjects_yet(self):
+        User.objects.create_user("01955555555", "mango-tree-7", name="No Profile", role="teacher")
+        self.login(("01955555555", "mango-tree-7"))
+        self.assertIn("subject", self.client.post("/api/questions/", mcq(), format="json").json())
+        batches, _, _ = self.ids()
+        exam = {"title": "x", "kind": "daily", "version": "en", "level": "ssc", "subject": "Physics", "durationMinutes": 20,
+                "batches": [batches["SSC 26 - English Version"]], "startAt": timezone.now().isoformat()}
+        self.assertIn("subject", self.client.post("/api/exams/", exam, format="json").json())
+
     def test_create_and_rules(self):
         self.login(KARIM)
         self.assertEqual(self.client.post("/api/questions/", mcq(), format="json").status_code, 201)
@@ -365,6 +395,8 @@ class ExamTests(Base):
         self.login(ADMIN)
         batches, _, _ = self.ids()
         self.assertIn("batches", self.exam(batches=[batches["HSC 26 - Section A"]]).json())
+        draft = self.exam(questionIds=[]).json()["id"]  # a new level must fit the batches it already has
+        self.assertEqual(self.client.patch(f"/api/exams/{draft}/", {"level": "hsc"}, format="json").status_code, 400)
         bangla_q = Question.objects.filter(version="bn").first().id
         self.assertIn("questionIds", self.exam(questionIds=[bangla_q]).json())
         a_cq = self.client.post("/api/questions/", cq(), format="json").json()["id"]

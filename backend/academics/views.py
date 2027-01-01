@@ -32,10 +32,10 @@ class BatchViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):
         return [IsAdminOrReadOnly()]
 
     def get_queryset(self):
-        qs = Batch.objects.annotate(student_count=Count("students", filter=Q(students__user__is_active=True)))
-        if not (self.request.user.is_authenticated and self.request.user.role == "admin"):
-            qs = qs.filter(is_active=True)
-        return qs
+        user = self.request.user
+        if user.is_authenticated and user.role == "admin":
+            return Batch.objects.annotate(student_count=Count("students", filter=Q(students__user__is_active=True)))
+        return Batch.objects.filter(is_active=True)
 
 
 class SubjectViewSet(ProtectedDeleteMixin, viewsets.ModelViewSet):

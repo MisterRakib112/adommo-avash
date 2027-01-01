@@ -38,7 +38,7 @@ export default function TeachersPage() {
           { name: "name", label: "Full name", type: "text", placeholder: "e.g. Mr. Karim" },
           { name: "phone", label: "Phone", type: "tel", placeholder: "01XXXXXXXXX" },
           { name: "subjects", label: "Subjects taught", type: "multi", options: subjectOptions },
-          { name: "password", label: "Password", type: "password", hint: "At least 6 characters." },
+          { name: "password", label: "Password", type: "password", hint: "At least 6 characters, not an easy one like 123456." },
         ]}
       />
     </div>

@@ -25,7 +25,7 @@ export default function QuestionCard({ question: q, showAnswer = true, showMeta 
           <p className="text-xs text-muted">
             {q.subject} · {q.chapter} · by {q.createdByName || "Admin"}
             {q.attempts > 0 &&
-              ` · answered by ${q.attempts} students, ${Math.round((q.correct / q.attempts) * 100)}% correct`}
+              ` · ${q.attempts} ${q.attempts === 1 ? "answer" : "answers"}, ${Math.round((q.correct / q.attempts) * 100)}% correct`}
           </p>
         </div>
       )}

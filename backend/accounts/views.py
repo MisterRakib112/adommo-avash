@@ -65,7 +65,7 @@ class StudentViewSet(SoftDeleteMixin, viewsets.ModelViewSet):
     def get_queryset(self):
         qs = User.objects.filter(role=User.Role.STUDENT).select_related("student_profile__batch")
         params = self.request.query_params
-        if params.get("batch"):
+        if params.get("batch", "").isdecimal():
             qs = qs.filter(student_profile__batch_id=params["batch"])
         if params.get("active") in ("true", "false"):
             qs = qs.filter(is_active=params["active"] == "true")

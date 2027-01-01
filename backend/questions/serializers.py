@@ -63,7 +63,7 @@ class QuestionSerializer(serializers.ModelSerializer):
 
         # A teacher may only write questions for subjects they teach
         user = self.context["request"].user
-        if user.role == "teacher" and subject and not user.teacher_profile.subjects.filter(id=subject.id).exists():
+        if user.role == "teacher" and subject and not subject.teachers.filter(user=user).exists():
             raise serializers.ValidationError({"subject": f"You do not teach {subject.name}."})
 
         if qtype == "cq":

@@ -99,7 +99,7 @@ export default function RegisterPage() {
               label="Password"
               name="password"
               type="password"
-              hint="At least 6 characters"
+              hint="At least 6 characters, not an easy one like 123456"
               value={form.password}
               onChange={handleChange}
               error={errors.password}

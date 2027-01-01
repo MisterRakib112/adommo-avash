@@ -50,7 +50,7 @@ class RegisterSerializer(serializers.Serializer):
 
     name = serializers.CharField(max_length=100)
     phone = serializers.RegexField(r"^01[3-9]\d{8}$", error_messages={"invalid": "Enter a valid 11-digit Bangladeshi mobile number."})
-    password = serializers.CharField(write_only=True, min_length=6)
+    password = serializers.CharField(write_only=True, validators=[validate_password])
     batch = serializers.PrimaryKeyRelatedField(queryset=Batch.objects.filter(is_active=True))
 
     def validate_phone(self, value):
@@ -71,7 +71,7 @@ class StudentSerializer(serializers.ModelSerializer):
     batch = serializers.PrimaryKeyRelatedField(source="student_profile.batch", queryset=Batch.objects.all())
     batch_name = serializers.CharField(source="student_profile.batch.name", read_only=True)
     guardian_phone = serializers.CharField(source="student_profile.guardian_phone", required=False, allow_blank=True)
-    password = serializers.CharField(write_only=True, required=False, min_length=6)
+    password = serializers.CharField(write_only=True, required=False, validators=[validate_password])
 
     class Meta:
         model = User
@@ -81,8 +81,6 @@ class StudentSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         if self.instance is None and not attrs.get("password"):
             raise serializers.ValidationError({"password": "Set a password for the new student."})
-        if attrs.get("password"):
-            validate_password(attrs["password"])
         return attrs
 
     @transaction.atomic
@@ -161,7 +159,7 @@ class TeacherSerializer(serializers.ModelSerializer):
 
     subjects = serializers.PrimaryKeyRelatedField(source="teacher_profile.subjects", queryset=Subject.objects.all(), many=True)
     subject_names = serializers.SerializerMethodField()
-    password = serializers.CharField(write_only=True, required=False, min_length=6)
+    password = serializers.CharField(write_only=True, required=False, validators=[validate_password])
     designation = serializers.CharField(source="teacher_profile.designation", required=False, allow_blank=True, max_length=80)
     education = serializers.CharField(source="teacher_profile.education", required=False, allow_blank=True, max_length=120)
     experience_years = serializers.IntegerField(source="teacher_profile.experience_years", required=False, allow_null=True, min_value=1, max_value=60)
@@ -182,8 +180,6 @@ class TeacherSerializer(serializers.ModelSerializer):
     def validate(self, attrs):
         if self.instance is None and not attrs.get("password"):
             raise serializers.ValidationError({"password": "Set a password for the new teacher."})
-        if attrs.get("password"):
-            validate_password(attrs["password"])
         return attrs
 
     @transaction.atomic
